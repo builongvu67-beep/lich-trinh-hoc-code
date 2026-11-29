@@ -1,10 +1,13 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020">
-<meta name="description" content="Lộ trình học lập trình 42 tuần từ Python Beginner đến Full-stack, Automation, Game Development và AI.">
-<title>CodePath — Lộ trình học lập trình</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060b17">
+<meta name="description" content="Market Lab — terminal học dữ liệu thị trường, đọc biểu đồ và thực hành phân tích bằng dữ liệu mô phỏng.">
+<title>CODEPATH Market Lab — Educational Terminal</title>
 <style>
+
 :root{color-scheme:dark;--bg:#090e1b;--panel:#111a2c;--panel2:#15223a;--text:#eef3ff;--muted:#98a8c4;--line:rgba(160,180,220,.14);--blue:#8da9ff;--mint:#5ce1c2;--purple:#b79aff;--shadow:0 18px 55px #0005}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#4c6fd22b,transparent 38%),radial-gradient(ellipse at 90% 5%,#2dbca415,transparent 32%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
 .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--line);background:#090e1bdc;backdrop-filter:blur(18px);display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 26px}.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--mint));display:grid;place-items:center;color:#07101e;font-size:19px;font-weight:900}.brand strong{display:block;font-size:16px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px}.nav-label{font-size:10px;letter-spacing:1.5px;color:#687b9b;font-weight:800;padding:10px 12px}.nav{display:grid;gap:5px}.nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;color:#aab8d1;font-size:13px}.nav a:hover,.nav a.active{background:linear-gradient(90deg,#7c9cff2e,#7c9cff0c);color:white}.nav-icon{width:20px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto}.goal-card{padding:15px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#7c9cff20,#5ce1c20c)}.goal-card b{font-size:13px}.goal-card p{margin:5px 0 0;color:var(--muted);font-size:11px}
@@ -44,20 +47,423 @@
 .quiz-feedback.warn{background:#ffbd780d;color:#ffd5aa}
 @media(max-width:700px){.quiz-choices{grid-template-columns:1fr}}
 
+
+
+:root{--app-bg:#060b17;--app-panel:#0b1426;--app-panel-2:#101d34;--app-line:#1c2e4b;--app-muted:#8194b4;--app-text:#e8f0ff;--app-cyan:#35e0e8;--app-pink:#ff3dbd;--app-yellow:#f2d45c;--app-green:#4ce0b3;--app-red:#ff6b9c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--app-bg);color:var(--app-text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app-shell{display:grid;grid-template-columns:252px minmax(0,1fr);height:100vh;min-height:650px;background:radial-gradient(ellipse at 75% -10%,#163d6b40,transparent 42%),#060b17}
+#sidebar.sidebar{position:relative;top:auto;height:100vh;min-height:650px;width:auto;padding:20px 14px 14px;background:linear-gradient(180deg,#091326 0%,#08101f 100%);border-right:1px solid #1a2a45;display:flex;flex-direction:column;z-index:20;backdrop-filter:none;overflow:auto}
+.app-brand{display:flex;align-items:center;gap:11px;padding:5px 9px 20px;border-bottom:1px solid #17263e}
+.brand-symbol{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#031018;font-size:17px;font-weight:950;background:linear-gradient(140deg,#32e2e8,#a4fff0);box-shadow:0 0 24px #35e0e833}
+.app-brand b{display:block;font-size:14px;letter-spacing:1.8px}
+.app-brand small{display:block;color:#7186a7;font-size:9px;letter-spacing:1.5px;margin-top:2px}
+.side-caption{font-size:9px;color:#526783;letter-spacing:1.7px;font-weight:900;padding:18px 10px 7px}
+.side-nav{display:grid;gap:4px}
+.nav-link{width:100%;display:flex;align-items:center;gap:11px;padding:10px 11px;text-align:left;border:1px solid transparent;border-radius:10px;background:transparent;color:#91a4c2;font-size:11px;font-weight:700;transition:.18s}
+.nav-link:hover{background:#13233b;color:#f0f6ff}
+.nav-link.active{background:linear-gradient(90deg,#12354a,#12203a);border-color:#2a6372;color:#efffff;box-shadow:inset 2px 0 #35e0e8}
+.nav-ico{width:20px;height:20px;display:grid;place-items:center;color:#80a4c9;font-size:15px;flex:none}
+.nav-link.active .nav-ico{color:#4fe4ea}
+.sidebar-bottom{margin-top:auto;padding:12px 5px 3px}
+.mode-card{border:1px solid #24455a;background:linear-gradient(145deg,#0b2632,#0c1a2e);border-radius:13px;padding:12px}
+.mode-head{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:900;color:#b8f8ef}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#42e3ba;box-shadow:0 0 10px #42e3ba}
+.mode-card p{color:#7894ad;font-size:9px;line-height:1.55;margin:7px 0 0}
+.side-foot{color:#536783;font-size:8px;letter-spacing:1.1px;padding:12px 8px 0}
+.workspace{height:100vh;min-width:0;overflow:auto;scrollbar-color:#253a59 #091222;scrollbar-width:thin}
+.app-topbar{height:62px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 28px;border-bottom:1px solid #1a2a45;background:#081121eF;backdrop-filter:blur(15px)}
+.top-left{display:flex;align-items:center;gap:12px;min-width:0}
+.breadcrumb{font-size:10px;color:#6e83a3;white-space:nowrap}
+.breadcrumb strong{color:#cad8ec;font-weight:750}
+.top-right{display:flex;align-items:center;gap:9px}
+.status-chip,.top-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #20334f;border-radius:99px;background:#0c1729;color:#9db0ca;font-size:9px;font-weight:800;letter-spacing:.4px}
+.status-chip .live-dot{width:6px;height:6px}
+.top-chip{color:#a5c7da}
+.top-icon{width:31px;height:31px;border-radius:9px;border:1px solid #233652;background:#0c1729;color:#a9bdd7}
+.mobile-toggle{display:none}
+.page{display:none;max-width:1680px;margin:0 auto;padding:26px 28px 48px;animation:pageEnter .22s ease}
+.page.active{display:block}
+#page-learning{padding:20px 28px 45px}
+@keyframes pageEnter{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:3px 0 18px}
+.page-eyebrow{font-size:9px;letter-spacing:1.8px;color:#45dbe4;font-weight:950}
+.page-title{font-size:clamp(24px,3.4vw,36px);font-weight:850;letter-spacing:-1.4px;margin:5px 0 4px}
+.page-subtitle{font-size:11px;line-height:1.65;color:#8194b2;margin:0;max-width:720px}
+.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn-app{border:1px solid #28405f;background:#101d32;color:#c4d4eb;padding:9px 12px;border-radius:9px;font-size:10px;font-weight:800}
+.btn-app:hover{border-color:#3e8793;color:#e9ffff}
+.btn-app.primary{background:linear-gradient(120deg,#1f8e9b,#2abda8);border-color:#42c9c2;color:#031519}
+.btn-app.ghost{background:#0b1424}
+.panel-app{border:1px solid #1b2c47;border-radius:14px;background:linear-gradient(145deg,#0b1527,#091321);box-shadow:0 12px 35px #0003;min-width:0}
+.panel-pad{padding:15px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.panel-head h3{font-size:11px;font-weight:850;letter-spacing:.3px;margin:0}
+.panel-head small{font-size:8px;color:#7286a4;letter-spacing:1.2px}
+.grid-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}
+.metric{padding:13px 14px;border:1px solid #1a2b46;border-radius:12px;background:linear-gradient(145deg,#0e1b30,#0a1424);min-width:0}
+.metric-label{display:flex;justify-content:space-between;align-items:center;color:#8296b5;font-size:9px}
+.metric-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#163345;color:#4be1e4;font-size:13px}
+.metric strong{display:block;font-size:23px;letter-spacing:-.8px;margin:6px 0 0;color:#eaf4ff}
+.metric small{display:block;color:#6e86a6;font-size:9px;margin-top:2px}
+.market-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,.7fr);gap:12px}
+.chart-panel{overflow:hidden}
+.chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid #172844}
+.chart-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+.instrument-mark{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#14374e,#172342);color:#58e6e9;font-size:13px;font-weight:950;border:1px solid #28546a}
+.instrument-name b{display:block;font-size:11px;letter-spacing:.5px}
+.instrument-name small{display:block;color:#7186a7;font-size:8px;margin-top:2px}
+.demo-badge{padding:4px 7px;border-radius:5px;border:1px solid #6d5d2c;background:#3b321a;color:#f1d77d;font-size:8px;font-weight:950;letter-spacing:.8px}
+.range-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.range-btn{border:1px solid transparent;background:transparent;color:#7187a7;padding:6px 8px;border-radius:6px;font-size:9px;font-weight:850}
+.range-btn.active,.range-btn:hover{color:#c8ffff;background:#123441;border-color:#276171}
+.chart-wrap{position:relative;padding:0;background:radial-gradient(ellipse at 55% 0%,#14264a66,transparent 65%),#080f20;overflow:hidden}
+.chart-wrap:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0,transparent 29px,#14305224 30px),repeating-linear-gradient(90deg,transparent 0,transparent 69px,#14305222 70px)}
+.market-svg{position:relative;display:block;width:100%;height:auto;min-height:280px;touch-action:pan-y;z-index:1}
+.chart-tooltip{position:absolute;display:none;pointer-events:none;z-index:3;min-width:130px;padding:8px 10px;border:1px solid #31536d;border-radius:8px;background:#071323ed;box-shadow:0 8px 25px #0008;font-size:9px;color:#dbeaff}
+.chart-tooltip b{display:block;color:#55e3e6;margin-bottom:3px}
+.chart-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #172843;color:#8397b6;font-size:8px}
+.legend-item{display:inline-flex;align-items:center;gap:6px}
+.legend-line{width:17px;height:2px;background:var(--c)}
+.chart-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid #172843;color:#6c83a3;font-size:8px}
+.side-stack{display:grid;gap:12px;align-content:start}
+.data-list{display:grid;gap:0}
+.data-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #15243b;font-size:9px}
+.data-row:last-child{border:0}
+.data-row span{color:#7f94b4}.data-row b{color:#d6e4f7;font-weight:800;text-align:right}
+.spark-mini{width:82px;height:28px}
+.alert-note{display:flex;gap:9px;padding:11px;border:1px solid #5c4a27;background:#2d2718;border-radius:10px;color:#d9c58b;font-size:9px;line-height:1.55}
+.market-lower{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:12px}
+.table-wrap{overflow:auto}
+.data-table{width:100%;border-collapse:collapse;min-width:460px}
+.data-table th{font-size:8px;letter-spacing:1px;color:#7085a5;text-align:left;padding:10px;border-bottom:1px solid #1c2c46}
+.data-table td{font-size:9px;color:#b9c9df;padding:10px;border-bottom:1px solid #13223a}
+.data-table tr:last-child td{border:0}
+.data-table .dim{color:#7186a5}
+.tag-demo{color:#f0d47c;background:#3a3019;border:1px solid #5d4f29;padding:3px 6px;border-radius:5px;font-size:8px;font-weight:900}
+.asset-list{display:grid;gap:8px}
+.asset-row{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #1b2a43;border-radius:11px;background:#0c182a}
+.asset-symbol{width:34px;height:34px;border-radius:10px;background:#152a44;display:grid;place-items:center;color:#52e1e5;font-weight:900;font-size:10px}
+.asset-copy{min-width:0;flex:1}
+.asset-copy b{display:block;font-size:10px}
+.asset-copy small{display:block;font-size:8px;color:#7186a5;margin-top:2px}
+.asset-price{text-align:right}
+.asset-price b{display:block;font-size:10px;color:#d6e6f8}
+.asset-price small{display:block;font-size:8px;color:#c9b16a}
+.asset-disabled{opacity:.66}
+.callout{border:1px solid #285268;border-radius:12px;padding:13px;background:linear-gradient(140deg,#0d2837,#0b172a);color:#9dbacb;font-size:9px;line-height:1.7}
+.callout b{color:#c5fbf2}
+.two-col{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:12px}
+.form-stack{display:grid;gap:10px}
+.field-app{display:grid;gap:5px}
+.field-app label{font-size:9px;color:#94a7c4;font-weight:800;letter-spacing:.5px}
+.input-app,.select-app,.textarea-app{width:100%;background:#071222;border:1px solid #223752;border-radius:8px;padding:10px 11px;color:#e2edff;outline:none;font-size:10px}
+.input-app:focus,.select-app:focus,.textarea-app:focus{border-color:#2fa4b0;box-shadow:0 0 0 3px #35e0e814}
+.textarea-app{min-height:130px;resize:vertical;line-height:1.65}
+.code-block{position:relative;white-space:pre-wrap;overflow:auto;background:#050c18;border:1px solid #1a2e49;border-radius:10px;padding:13px;color:#8fe5d5;font:10px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+.code-block .muted-code{color:#7186a5}
+.lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lesson-card{padding:14px;border:1px solid #20324f;border-radius:12px;background:linear-gradient(145deg,#0e1b30,#0a1424);display:flex;flex-direction:column;min-height:172px}
+.lesson-card .lesson-num{font-size:8px;color:#45d9df;font-weight:950;letter-spacing:1.3px}
+.lesson-card h3{font-size:12px;margin:9px 0 6px}
+.lesson-card p{font-size:9px;color:#8296b5;line-height:1.65;margin:0 0 12px;flex:1}
+.lesson-card button{align-self:flex-start}
+.mission-list{display:grid;gap:8px}
+.mission-item{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #1d2f4a;border-radius:10px;background:#0c1728}
+.mission-item input{margin:2px 0 0;accent-color:#42d9c6;width:15px;height:15px}
+.mission-item b{display:block;font-size:10px}
+.mission-item small{display:block;color:#7f94b3;font-size:9px;margin-top:3px;line-height:1.5}
+.mission-item.done{border-color:#27675d;background:#0c2829}
+.mission-item.done b{color:#8cebd6;text-decoration:line-through}
+.progress-track-app{height:6px;background:#1a2b43;border-radius:99px;overflow:hidden}
+.progress-track-app span{display:block;height:100%;width:0;background:linear-gradient(90deg,#31bcca,#5ce1b2);border-radius:99px;transition:width .2s}
+.notebook-list{display:grid;gap:8px}
+.note-row{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid #1c2c46;border-radius:10px;background:#0c1727}
+.note-row b{font-size:10px}.note-row small{display:block;color:#7388a8;font-size:8px;margin-top:3px}.note-row p{color:#a5b6cf;font-size:9px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0}
+.terminal{background:#050a13;border:1px solid #1b2b43;border-radius:13px;overflow:hidden}
+.terminal-head{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #1b2b43;color:#8195b3;font-size:9px}
+.terminal-head i{width:7px;height:7px;border-radius:50%;background:#ff647f}.terminal-head i:nth-child(2){background:#f2ce61}.terminal-head i:nth-child(3){background:#52d5ab}
+.terminal-output{height:290px;overflow:auto;padding:13px;color:#a8c5c5;font:10px/1.75 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.terminal-form{display:flex;gap:8px;padding:10px;border-top:1px solid #1b2b43}
+.terminal-form span{color:#52d9cb;font:11px/2 ui-monospace,Consolas,monospace}
+.terminal-form input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#e2efff;font:10px ui-monospace,Consolas,monospace}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #17263e}
+.setting-row:last-child{border:0}.setting-row b{display:block;font-size:10px}.setting-row small{display:block;color:#778ba9;font-size:8px;margin-top:3px}
+.toast-app{position:fixed;left:50%;bottom:20px;transform:translate(-50%,18px);padding:10px 14px;background:#112c39;border:1px solid #36727a;border-radius:9px;color:#c9fff3;font-size:10px;opacity:0;pointer-events:none;transition:.2s;z-index:50;box-shadow:0 10px 30px #0008}
+.toast-app.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:#020611c9;z-index:40;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.show{display:flex}
+.modal-card{max-width:690px;width:100%;max-height:88vh;overflow:auto;border:1px solid #29425f;border-radius:16px;background:#0b1628;box-shadow:0 24px 80px #000c;padding:20px}
+.modal-card h2{font-size:20px;margin:5px 0 8px}.modal-card p,.modal-card li{font-size:10px;color:#a4b7d1;line-height:1.8}
+.learning-divider{height:1px;background:#1d304b;margin:15px 0}
+.notice{border:1px solid #6b542d;background:#2a2418;border-radius:10px;padding:11px;color:#e4d09a;font-size:9px;line-height:1.6}
+#page-learning .topbar{position:relative;top:auto;border-radius:11px;border:1px solid #1a2a45;padding:0 14px;background:#091425}
+#page-learning .section{margin-top:30px}
+#page-learning .hero{border-radius:17px}
+#page-learning .stats{margin:12px 0 20px}
+#page-learning .section-head{align-items:center}
+#page-learning .footer{padding-bottom:15px}
+@media(max-width:1100px){.app-shell{grid-template-columns:220px minmax(0,1fr)}.market-layout{grid-template-columns:minmax(0,1.4fr) minmax(220px,.7fr)}.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){body{overflow:hidden}.app-shell{grid-template-columns:1fr}.sidebar{position:fixed!important;left:0;top:0;bottom:0;height:100dvh!important;min-height:0!important;width:260px!important;transform:translateX(-105%);transition:transform .22s;box-shadow:18px 0 40px #0008}.sidebar.show{transform:translateX(0)}.mobile-toggle{display:inline-grid;place-items:center}.app-topbar{height:55px;padding:0 13px}.page{padding:19px 13px 34px}#page-learning{padding:13px 10px 30px}.top-chip{display:none}.market-layout,.market-lower,.two-col{grid-template-columns:1fr}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-head{align-items:flex-start;flex-direction:column}.range-tabs{width:100%}.chart-toolbar{align-items:flex-start;flex-direction:column}.chart-foot{font-size:7px}}
+@media(max-width:520px){.side-stack,.lesson-grid,.grid-stats{grid-template-columns:1fr 1fr}.metric{padding:10px}.metric strong{font-size:19px}.page-title{font-size:25px}.chart-legend{gap:9px}.market-svg{min-height:210px}.head-actions{width:100%}.btn-app{font-size:9px;padding:8px 9px}.two-col{gap:9px}.app-topbar .breadcrumb{font-size:9px}}
+
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="app-shell">
 <aside class="sidebar" id="sidebar">
-<a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span><span><strong>CODEPATH</strong><small>LEARN • BUILD • GROW</small></span></a>
-<div class="nav-label">KHÔNG GIAN HỌC TẬP</div>
-<nav class="nav">
-<a class="active" href="#home"><span class="nav-icon">⌂</span>Tổng quan</a><a href="#progress"><span class="nav-icon">◉</span>Tiến độ của tôi</a><a href="#curriculum"><span class="nav-icon">▤</span>Lộ trình 42 tuần</a><a href="#tools"><span class="nav-icon">▦</span>Phần mềm & công cụ</a><a href="#daily"><span class="nav-icon">◷</span>Lịch học mỗi ngày</a><a href="#rules"><span class="nav-icon">✦</span>Quy tắc lập trình</a><a href="#projects"><span class="nav-icon">⌘</span>Dự án thực hành</a><a href="#resources"><span class="nav-icon">↗</span>Tài liệu học</a>
-<div class="nav-label" style="margin-top:14px">DIGITAL SAFETY</div><a href="#safety-lab"><span class="nav-icon">⬡</span>Digital Safety Lab</a>
-</nav>
-<div class="sidebar-bottom"><div class="goal-card"><b>🎯 Mục tiêu của bạn</b><p>Python Beginner → Full-stack → Automation → Game → AI</p><p style="margin-top:9px;color:#a9bcff">120 phút học mỗi ngày</p></div><div style="padding:14px 10px 0;color:#687b9b;font-size:10px">CODEPATH · BẢN HỌC TẬP CÁ NHÂN</div></div>
+  <a class="app-brand" href="#" data-page-link="dashboard">
+    <span class="brand-symbol">M</span>
+    <span><b>MARKET LAB</b><small>CODEPATH RESEARCH TERMINAL</small></span>
+  </a>
+  <div class="side-caption">MARKET WORKSPACE</div>
+  <nav class="side-nav" aria-label="Market Lab navigation">
+    <button class="nav-link active" data-page-link="dashboard"><span class="nav-ico">▦</span>Overview</button>
+    <button class="nav-link" data-page-link="chart"><span class="nav-ico">▥</span>Chart Studio</button>
+    <button class="nav-link" data-page-link="assets"><span class="nav-ico">◈</span>Asset Directory</button>
+    <button class="nav-link" data-page-link="data"><span class="nav-ico">⌁</span>Data Playground</button>
+  </nav>
+  <div class="side-caption">LEARNING & RESEARCH</div>
+  <nav class="side-nav" aria-label="Learning navigation">
+    <button class="nav-link" data-page-link="academy"><span class="nav-ico">▤</span>Learning Academy</button>
+    <button class="nav-link" data-page-link="missions"><span class="nav-ico">✓</span>Missions & Tasks</button>
+    <button class="nav-link" data-page-link="notebook"><span class="nav-ico">▧</span>Research Notebook</button>
+    <button class="nav-link" data-page-link="terminal"><span class="nav-ico">⌘</span>Command Console</button>
+    <button class="nav-link" data-page-link="learning"><span class="nav-ico">⌂</span>Learning Center · 42 tuần</button>
+  </nav>
+  <div class="side-caption">SYSTEM</div>
+  <nav class="side-nav">
+    <button class="nav-link" data-page-link="settings"><span class="nav-ico">⚙</span>Settings & Backup</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="mode-card">
+      <div class="mode-head"><span class="live-dot"></span> EDUCATION MODE</div>
+      <p>Chart đang dùng dữ liệu mô phỏng. Không có kết nối giá XWorld, BUILD, USDT hoặc hệ thống giao dịch.</p>
+    </div>
+    <div class="side-foot">SINGLE FILE · INDEX.HTML · V1.0</div>
+  </div>
 </aside>
-<main class="main" id="home">
+
+<div class="workspace" id="workspace">
+<header class="app-topbar">
+  <div class="top-left">
+    <button class="top-icon mobile-toggle" id="mobileToggle" aria-label="Mở thanh bên">☰</button>
+    <div class="breadcrumb">CODEPATH <span style="color:#38506e">/</span> <strong id="breadcrumbTitle">Overview</strong></div>
+  </div>
+  <div class="top-right">
+    <span class="top-chip">⌁ LOCAL DATA WORKSPACE</span>
+    <span class="status-chip"><span class="live-dot"></span> DEMO FEED</span>
+  </div>
+</header>
+
+<section class="page active" id="page-dashboard">
+  <div class="page-head">
+    <div><div class="page-eyebrow">MARKET INTELLIGENCE WORKSPACE</div><h1 class="page-title">Market overview</h1><p class="page-subtitle">Một terminal trực quan để học cách đọc dữ liệu, hiểu biến động và xây dựng quy trình phân tích. Biểu đồ bên dưới sử dụng dữ liệu mô phỏng, không phải giá giao dịch.</p></div>
+    <div class="head-actions"><button class="btn-app" data-page-link="academy">Mở khóa học →</button><button class="btn-app primary" data-page-link="chart">Mở Chart Studio ↗</button></div>
+  </div>
+  <div class="notice">CHẾ ĐỘ HỌC TẬP: Các con số và nến trên biểu đồ là dữ liệu giả lập để thực hành. Không dùng chúng làm căn cứ giao dịch hoặc dự đoán tài sản thật.</div>
+  <div class="grid-stats">
+    <div class="metric"><div class="metric-label">DEMO INDEX <span class="metric-icon">⌁</span></div><strong id="overviewLast">104.28</strong><small>Điểm chỉ số mô phỏng</small></div>
+    <div class="metric"><div class="metric-label">DEMO RANGE <span class="metric-icon">↕</span></div><strong id="overviewRange">—</strong><small>Khoảng cao – thấp của bộ dữ liệu</small></div>
+    <div class="metric"><div class="metric-label">SAMPLE VOLUME <span class="metric-icon">▥</span></div><strong id="overviewVolume">—</strong><small>Đơn vị khối lượng giả lập</small></div>
+    <div class="metric"><div class="metric-label">LEARNING PROGRESS <span class="metric-icon">✓</span></div><strong id="overviewProgress">0%</strong><small>Tiến độ nhiệm vụ Market Lab</small></div>
+  </div>
+  <div class="market-layout">
+    <div class="panel-app chart-panel">
+      <div class="chart-toolbar">
+        <div class="chart-title-wrap"><span class="instrument-mark">ML</span><span class="instrument-name"><b>MARKET LAB COMPOSITE</b><small>SIMULATED OHLCV · EDUCATIONAL DATA</small></span><span class="demo-badge">DEMO</span></div>
+        <div class="range-tabs" data-range-group="overviewChart"><button class="range-btn active" data-range="1D">1D</button><button class="range-btn" data-range="1W">1W</button><button class="range-btn" data-range="1M">1M</button></div>
+      </div>
+      <div class="chart-wrap"><svg class="market-svg" id="overviewChart" viewBox="0 0 1100 440" role="img" aria-label="Biểu đồ nến mô phỏng Market Lab"></svg><div class="chart-tooltip" id="overviewTooltip"></div></div>
+      <div class="chart-legend"><span class="legend-item"><i class="legend-line" style="--c:#ff3dbd"></i>MA 7</span><span class="legend-item"><i class="legend-line" style="--c:#f2d45c"></i>MA 18</span><span class="legend-item"><i class="legend-line" style="--c:#35e0e8"></i>MA 32</span><span class="legend-item">▮ Volume</span><span class="legend-item"><span style="color:#42dfb1">●</span> Up candle</span><span class="legend-item"><span style="color:#ff4cb5">●</span> Down candle</span></div>
+      <div class="chart-foot"><span>DATASET: MARKET-LAB-SAMPLE-01</span><span>NOT A LIVE MARKET FEED</span><span id="overviewChartCount">84 BARS</span></div>
+    </div>
+    <div class="side-stack">
+      <div class="panel-app panel-pad">
+        <div class="panel-head"><h3>DATA SNAPSHOT</h3><small>SIMULATED</small></div>
+        <div class="data-list">
+          <div class="data-row"><span>Open</span><b id="snapOpen">—</b></div>
+          <div class="data-row"><span>High</span><b id="snapHigh">—</b></div>
+          <div class="data-row"><span>Low</span><b id="snapLow">—</b></div>
+          <div class="data-row"><span>Close</span><b id="snapClose">—</b></div>
+          <div class="data-row"><span>Volume</span><b id="snapVolume">—</b></div>
+          <div class="data-row"><span>Change</span><b id="snapChange">—</b></div>
+        </div>
+      </div>
+      <div class="panel-app panel-pad">
+        <div class="panel-head"><h3>WATCHLIST STATUS</h3><small>SOURCE CHECK</small></div>
+        <div class="asset-list">
+          <div class="asset-row"><span class="asset-symbol">ML</span><span class="asset-copy"><b>Market Lab Index</b><small>Sample dataset · chart available</small></span><span class="asset-price"><b>DEMO</b><small>SIMULATED</small></span></div>
+          <div class="asset-row asset-disabled"><span class="asset-symbol">B</span><span class="asset-copy"><b>BUILD · XWorld</b><small>Chưa có nguồn giá xác minh</small></span><span class="asset-price"><b>—</b><small>NOT CONNECTED</small></span></div>
+          <div class="asset-row asset-disabled"><span class="asset-symbol">₮</span><span class="asset-copy"><b>USDT</b><small>Không có feed giá trong ứng dụng</small></span><span class="asset-price"><b>—</b><small>NOT CONNECTED</small></span></div>
+        </div>
+        <div class="alert-note" style="margin-top:10px">ⓘ Không tự lấy giá từ trang không rõ nguồn. Chỉ hiển thị số liệu khi có nguồn dữ liệu hợp lệ, có thể kiểm chứng và được phép sử dụng.</div>
+      </div>
+    </div>
+  </div>
+  <div class="market-lower">
+    <div class="panel-app panel-pad">
+      <div class="panel-head"><h3>RECENT SAMPLE BARS</h3><small>LAST 8 RECORDS</small></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>BAR</th><th>OPEN</th><th>HIGH</th><th>LOW</th><th>CLOSE</th><th>VOLUME</th></tr></thead><tbody id="recentBars"></tbody></table></div>
+    </div>
+    <div class="panel-app panel-pad">
+      <div class="panel-head"><h3>CONTINUE LEARNING</h3><small>RECOMMENDED</small></div>
+      <div class="data-list">
+        <div class="data-row"><span>01 · Chart anatomy</span><b><button class="btn-app" data-open-course="chart-basics">Start →</button></b></div>
+        <div class="data-row"><span>02 · OHLCV data</span><b><button class="btn-app" data-open-course="ohlcv">Open →</button></b></div>
+        <div class="data-row"><span>03 · Data validation</span><b><button class="btn-app" data-open-course="quality">Open →</button></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-chart">
+  <div class="page-head"><div><div class="page-eyebrow">ADVANCED CHART WORKSPACE</div><h1 class="page-title">Chart Studio</h1><p class="page-subtitle">Phân tích nến OHLC, đường trung bình và khối lượng bằng bộ dữ liệu mô phỏng hoặc CSV do bạn tự cung cấp.</p></div><div class="head-actions"><span class="demo-badge">SIMULATED DATA</span><button class="btn-app" id="restoreDemo">↻ Restore demo</button></div></div>
+  <div class="panel-app chart-panel">
+    <div class="chart-toolbar">
+      <div class="chart-title-wrap"><span class="instrument-mark">ML</span><span class="instrument-name"><b>MARKET LAB COMPOSITE · DEMO</b><small id="chartSubtitle">84 CANDLES · SYNTHETIC SAMPLE</small></span></div>
+      <div class="range-tabs" data-range-group="mainChart"><button class="range-btn active" data-range="1D">1D</button><button class="range-btn" data-range="1W">1W</button><button class="range-btn" data-range="1M">1M</button><button class="range-btn" data-range="3M">3M</button></div>
+    </div>
+    <div class="chart-wrap"><svg class="market-svg" id="mainChart" viewBox="0 0 1100 500" role="img" aria-label="Biểu đồ nến mô phỏng tương tác"></svg><div class="chart-tooltip" id="mainTooltip"></div></div>
+    <div class="chart-legend"><span class="legend-item"><i class="legend-line" style="--c:#ff3dbd"></i>MA 7</span><span class="legend-item"><i class="legend-line" style="--c:#f2d45c"></i>MA 18</span><span class="legend-item"><i class="legend-line" style="--c:#35e0e8"></i>MA 32</span><span class="legend-item">▮ Volume histogram</span></div>
+    <div class="chart-foot"><span>OHLC: OPEN · HIGH · LOW · CLOSE</span><span>HOVER CHART TO INSPECT SAMPLE BAR</span><span>NO ORDER / NO EXECUTION</span></div>
+  </div>
+  <div class="market-lower">
+    <div class="panel-app panel-pad"><div class="panel-head"><h3>INDICATOR NOTES</h3><small>EDUCATION</small></div><div class="data-row"><span>MA 7</span><b>Trung bình 7 nến gần nhất</b></div><div class="data-row"><span>MA 18</span><b>Trung bình 18 nến gần nhất</b></div><div class="data-row"><span>MA 32</span><b>Trung bình 32 nến gần nhất</b></div><div class="data-row"><span>Volume</span><b>Khối lượng giả lập theo mỗi nến</b></div></div>
+    <div class="panel-app panel-pad"><div class="panel-head"><h3>HOW TO READ THE CHART</h3><small>QUICK GUIDE</small></div><p class="page-subtitle">Thân nến biểu diễn khoảng mở–đóng; bóng nến thể hiện biên độ cao–thấp. Màu sắc chỉ mô tả close cao hơn hoặc thấp hơn open trong bộ dữ liệu mẫu, không phải tín hiệu hành động.</p><div class="learning-divider"></div><p class="page-subtitle">Di chuột lên biểu đồ để xem OHLCV của từng thanh. Đổi khung thời gian để xem một tập con dữ liệu mô phỏng khác.</p></div>
+  </div>
+</section>
+
+<section class="page" id="page-assets">
+  <div class="page-head"><div><div class="page-eyebrow">INSTRUMENT DIRECTORY</div><h1 class="page-title">Asset Directory</h1><p class="page-subtitle">Danh mục tài sản và trạng thái nguồn dữ liệu. Mục không có feed đã xác minh sẽ không hiển thị mức giá giả.</p></div></div>
+  <div class="notice">BUILD / XWorld và USDT hiện chưa được kết nối nguồn dữ liệu giá có thể xác minh trong ứng dụng. Các thẻ bên dưới chỉ thể hiện trạng thái nguồn, không phải báo giá.</div>
+  <div class="panel-app panel-pad" style="margin-top:13px"><div class="panel-head"><h3>INSTRUMENTS & DATA AVAILABILITY</h3><small>NO LIVE PRICE QUOTE</small></div>
+    <div class="table-wrap"><table class="data-table" style="min-width:580px"><thead><tr><th>ASSET / DATASET</th><th>TYPE</th><th>DATA SOURCE</th><th>STATUS</th><th>CHART</th></tr></thead><tbody>
+      <tr><td><b>Market Lab Composite</b><br><span class="dim">ML-DEMO-01</span></td><td>Educational index</td><td>Generated locally</td><td><span class="tag-demo">DEMO DATA</span></td><td><button class="btn-app" data-page-link="chart">Open</button></td></tr>
+      <tr><td><b>BUILD · XWorld</b><br><span class="dim">Unverified instrument</span></td><td>External project reference</td><td>Not connected</td><td><span class="tag-demo">NO VERIFIED FEED</span></td><td>—</td></tr>
+      <tr><td><b>USDT</b><br><span class="dim">Stablecoin reference</span></td><td>External market asset</td><td>Not connected</td><td><span class="tag-demo">NO VERIFIED FEED</span></td><td>—</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="two-col" style="margin-top:12px">
+    <div class="panel-app panel-pad"><div class="panel-head"><h3>DATA SOURCE CHECKLIST</h3><small>BEFORE DISPLAY</small></div><div class="mission-list">
+      <label class="mission-item"><input type="checkbox" disabled><span><b>Official API or documented data endpoint</b><small>Need a public, documented and permitted source.</small></span></label>
+      <label class="mission-item"><input type="checkbox" disabled><span><b>Timestamp and quote currency</b><small>Every observation should include time, units and timezone.</small></span></label>
+      <label class="mission-item"><input type="checkbox" disabled><span><b>Historical data provenance</b><small>Know whether values are exchange trades, indicative quotes or user imports.</small></span></label>
+    </div></div>
+    <div class="callout"><b>Data integrity first.</b><br>A chart is only as trustworthy as its source. Do not mix a screenshot, an indicative quote and an exchange trade as if they were the same measurement.</div>
+  </div>
+</section>
+
+<section class="page" id="page-data">
+  <div class="page-head"><div><div class="page-eyebrow">DATA ENGINEERING PLAYGROUND</div><h1 class="page-title">Data Playground</h1><p class="page-subtitle">Nhập CSV để học cách kiểm tra và trực quan hóa OHLCV. Dữ liệu chỉ được xử lý ngay trên trình duyệt, không tải lên máy chủ.</p></div></div>
+  <div class="two-col">
+    <div class="panel-app panel-pad">
+      <div class="panel-head"><h3>IMPORT A CSV DATASET</h3><small>CLIENT-SIDE ONLY</small></div>
+      <div class="notice">Định dạng yêu cầu: time,open,high,low,close,volume. Mỗi hàng là một thanh dữ liệu. Công cụ dùng để học xử lý dữ liệu, không thực hiện giao dịch.</div>
+      <div class="form-stack" style="margin-top:12px">
+        <div class="field-app"><label>CSV CONTENT</label><textarea class="textarea-app" id="csvInput" placeholder="time,open,high,low,close,volume&#10;2026-01-01,100,105,98,103,1200&#10;2026-01-02,103,107,101,104,1500"></textarea></div>
+        <div class="head-actions"><label class="btn-app" for="csvFile">↑ Chọn tệp CSV</label><input id="csvFile" type="file" accept=".csv,text/csv" hidden><button class="btn-app primary" id="analyzeCsv">Validate & analyze</button><button class="btn-app" id="loadSampleCsv">Load sample</button></div>
+        <div id="csvStatus" class="callout">Chưa có tệp nào được phân tích.</div>
+      </div>
+    </div>
+    <div class="panel-app panel-pad">
+      <div class="panel-head"><h3>VALIDATION RULES</h3><small>OHLCV</small></div>
+      <div class="data-list">
+        <div class="data-row"><span>Required columns</span><b>time, open, high, low, close, volume</b></div>
+        <div class="data-row"><span>Numeric values</span><b>Must be finite numbers</b></div>
+        <div class="data-row"><span>High / Low</span><b>High ≥ Open, Close, Low</b></div>
+        <div class="data-row"><span>Volume</span><b>Volume ≥ 0</b></div>
+        <div class="data-row"><span>Missing values</span><b>Reject incomplete rows</b></div>
+      </div>
+      <div class="learning-divider"></div>
+      <p class="page-subtitle" id="csvSummary">Sau khi kiểm tra, số lượng hàng hợp lệ và thống kê cơ bản sẽ xuất hiện ở đây.</p>
+    </div>
+  </div>
+  <div class="panel-app chart-panel" style="margin-top:12px">
+    <div class="chart-toolbar"><div class="chart-title-wrap"><span class="instrument-mark">CSV</span><span class="instrument-name"><b>IMPORTED DATA PREVIEW</b><small id="csvChartMeta">WAITING FOR DATASET</small></span></div><button class="btn-app" id="clearCsv">Clear preview</button></div>
+    <div class="chart-wrap"><svg class="market-svg" id="csvChart" viewBox="0 0 1100 440" role="img" aria-label="Biểu đồ dữ liệu CSV đã nhập"></svg></div>
+  </div>
+</section>
+
+<section class="page" id="page-academy">
+  <div class="page-head"><div><div class="page-eyebrow">STRUCTURED LEARNING PATH</div><h1 class="page-title">Learning Academy</h1><p class="page-subtitle">Các khóa học ngắn, có phần đọc, lệnh mẫu, ví dụ và nhiệm vụ thực hành. Hoàn thành từng khóa theo thứ tự.</p></div><span class="demo-badge">6 COURSES</span></div>
+  <div class="lesson-grid" id="courseGrid">
+    <article class="lesson-card"><span class="lesson-num">COURSE 01 · FOUNDATION</span><h3>Đọc cấu trúc biểu đồ</h3><p>Hiểu trục thời gian, trục giá, thân nến, bóng nến, màu nến và khung thời gian.</p><button class="btn-app" data-open-course="chart-basics">Mở bài học →</button></article>
+    <article class="lesson-card"><span class="lesson-num">COURSE 02 · DATA MODEL</span><h3>OHLCV là gì?</h3><p>Đọc Open, High, Low, Close và Volume. Hiểu mỗi thanh dữ liệu nói điều gì và không nói điều gì.</p><button class="btn-app" data-open-course="ohlcv">Mở bài học →</button></article>
+    <article class="lesson-card"><span class="lesson-num">COURSE 03 · QUALITY</span><h3>Kiểm tra độ tin cậy dữ liệu</h3><p>Timestamp, timezone, đơn vị, dữ liệu thiếu, dữ liệu trùng và nguồn gốc dữ liệu.</p><button class="btn-app" data-open-course="quality">Mở bài học →</button></article>
+    <article class="lesson-card"><span class="lesson-num">COURSE 04 · STATISTICS</span><h3>Biến động và phần trăm</h3><p>Học chênh lệch tuyệt đối, phần trăm thay đổi, min, max và độ biến động bằng ví dụ giả lập.</p><button class="btn-app" data-open-course="stats">Mở bài học →</button></article>
+    <article class="lesson-card"><span class="lesson-num">COURSE 05 · PYTHON</span><h3>Phân tích CSV bằng Python</h3><p>Dùng pandas để đọc bảng OHLCV, làm sạch dữ liệu và tạo cột thống kê.</p><button class="btn-app" data-open-course="python">Mở bài học →</button></article>
+    <article class="lesson-card"><span class="lesson-num">COURSE 06 · PROJECT</span><h3>Xây dựng dashboard biểu đồ</h3><p>Kết hợp dữ liệu, kiểm tra hợp lệ và biểu đồ trong một sản phẩm web nhỏ.</p><button class="btn-app" data-open-course="project">Mở bài học →</button></article>
+  </div>
+  <div class="panel-app panel-pad" style="margin-top:12px"><div class="panel-head"><h3>COURSE COMPLETION</h3><small id="courseCompletionText">0 / 6 COMPLETE</small></div><div class="progress-track-app"><span id="courseProgress"></span></div><p class="page-subtitle" style="margin-top:9px">Tiến độ được lưu trên trình duyệt này. Mỗi khóa có một bài đọc, lệnh tham khảo và nhiệm vụ thực hành.</p></div>
+</section>
+
+<section class="page" id="page-missions">
+  <div class="page-head"><div><div class="page-eyebrow">PRACTICE & BUILD</div><h1 class="page-title">Missions & Tasks</h1><p class="page-subtitle">Nhiệm vụ thực hành giúp chuyển kiến thức thành kỹ năng lập trình và phân tích dữ liệu.</p></div></div>
+  <div class="grid-stats">
+    <div class="metric"><div class="metric-label">MISSIONS COMPLETED</div><strong id="missionDone">0</strong><small>Nhiệm vụ hoàn thành</small></div>
+    <div class="metric"><div class="metric-label">TOTAL MISSIONS</div><strong>8</strong><small>Trong lộ trình mẫu</small></div>
+    <div class="metric"><div class="metric-label">COURSES COMPLETED</div><strong id="missionCourses">0</strong><small>Khóa học hoàn thành</small></div>
+    <div class="metric"><div class="metric-label">OVERALL PROGRESS</div><strong id="missionPercent">0%</strong><small>Tiến độ nhiệm vụ</small></div>
+  </div>
+  <div class="panel-app panel-pad"><div class="panel-head"><h3>YOUR MISSION BOARD</h3><small>LOCAL CHECKLIST</small></div><div class="progress-track-app"><span id="missionProgress"></span></div><div class="mission-list" id="missionList" style="margin-top:13px"></div></div>
+</section>
+
+<section class="page" id="page-notebook">
+  <div class="page-head"><div><div class="page-eyebrow">PERSONAL RESEARCH LOG</div><h1 class="page-title">Research Notebook</h1><p class="page-subtitle">Ghi chú khái niệm, lỗi dữ liệu, kết quả bài tập và câu hỏi cần tìm hiểu thêm.</p></div></div>
+  <div class="two-col">
+    <div class="panel-app panel-pad"><div class="panel-head"><h3>NEW NOTE</h3><small>LOCAL STORAGE</small></div><form class="form-stack" id="noteForm">
+      <div class="field-app"><label>NOTE TITLE</label><input class="input-app" id="noteTitle" maxlength="100" placeholder="Ví dụ: Phân biệt nến tăng và nến giảm" required></div>
+      <div class="field-app"><label>CATEGORY</label><select class="select-app" id="noteCategory"><option>Chart reading</option><option>Data quality</option><option>Python</option><option>Project idea</option><option>Question</option></select></div>
+      <div class="field-app"><label>CONTENT</label><textarea class="textarea-app" id="noteContent" maxlength="4000" placeholder="Ghi chú bài học, lệnh đã thử và điều cần kiểm tra..." required></textarea></div>
+      <button class="btn-app primary" type="submit">＋ Save note</button>
+    </form></div>
+    <div class="panel-app panel-pad"><div class="panel-head"><h3>SAVED NOTES</h3><small id="noteCount">0 NOTES</small></div><div class="notebook-list" id="noteList"><div class="callout">Chưa có ghi chú. Hãy lưu bài học đầu tiên.</div></div></div>
+  </div>
+</section>
+
+<section class="page" id="page-terminal">
+  <div class="page-head"><div><div class="page-eyebrow">COMMAND INTERFACE</div><h1 class="page-title">Command Console</h1><p class="page-subtitle">Một terminal nhỏ để điều hướng, xem trợ giúp và chạy các lệnh học tập cục bộ.</p></div></div>
+  <div class="two-col">
+    <div class="terminal">
+      <div class="terminal-head"><i></i><i></i><i></i><span style="margin-left:8px">market-lab / local-shell</span></div>
+      <div class="terminal-output" id="terminalOutput">MARKET LAB TERMINAL v1.0
+Educational environment · no broker · no trading
+Type "help" to list supported commands.
+
+$ status
+Mode: DEMO
+Source: deterministic local sample
+BUILD / XWorld: no verified feed
+USDT: not connected
+
+</div>
+      <form class="terminal-form" id="terminalForm"><span>marketlab $</span><input id="terminalInput" autocomplete="off" placeholder="help" aria-label="Nhập lệnh"><button class="btn-app" type="submit">Run</button></form>
+    </div>
+    <div class="panel-app panel-pad"><div class="panel-head"><h3>SUPPORTED COMMANDS</h3><small>HELP</small></div><div class="data-list">
+      <div class="data-row"><span>help</span><b>Danh sách lệnh</b></div><div class="data-row"><span>status</span><b>Trạng thái nguồn</b></div><div class="data-row"><span>show demo</span><b>Dữ liệu biểu đồ mẫu</b></div><div class="data-row"><span>open chart</span><b>Mở Chart Studio</b></div><div class="data-row"><span>open academy</span><b>Mở khóa học</b></div><div class="data-row"><span>mission list</span><b>Xem nhiệm vụ</b></div><div class="data-row"><span>clear</span><b>Xóa màn hình console</b></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="page" id="page-settings">
+  <div class="page-head"><div><div class="page-eyebrow">PREFERENCES & DATA</div><h1 class="page-title">Settings & Backup</h1><p class="page-subtitle">Tùy chỉnh không gian học tập và quản lý bản sao dữ liệu cục bộ.</p></div></div>
+  <div class="two-col">
+    <div class="panel-app panel-pad"><div class="panel-head"><h3>WORKSPACE SETTINGS</h3><small>LOCAL</small></div>
+      <div class="setting-row"><span><b>Data mode</b><small>Biểu đồ demo, không phải feed trực tiếp</small></span><span class="demo-badge">DEMO ONLY</span></div>
+      <div class="setting-row"><span><b>Reduced motion</b><small>Giảm chuyển động giao diện</small></span><input type="checkbox" id="reducedMotion" style="accent-color:#42d9c6"></div>
+      <div class="setting-row"><span><b>Supabase cloud sync</b><small>Chưa có dự án Supabase được cấu hình</small></span><span class="demo-badge">NOT CONNECTED</span></div>
+      <div class="setting-row"><span><b>External market feed</b><small>Không tải dữ liệu BUILD/XWorld/USDT</small></span><span class="demo-badge">DISABLED</span></div>
+    </div>
+    <div class="panel-app panel-pad"><div class="panel-head"><h3>BACKUP & RESTORE</h3><small>JSON</small></div><p class="page-subtitle">Xuất nhiệm vụ, khóa học đã hoàn thành, ghi chú và cài đặt thành một tệp JSON. Nhập bản sao sẽ thay thế dữ liệu Market Lab đang có trên trình duyệt.</p><div class="head-actions" style="margin-top:14px"><button class="btn-app primary" id="exportBackup">↓ Export JSON</button><label class="btn-app" for="importBackup">↑ Import JSON</label><input type="file" id="importBackup" accept=".json,application/json" hidden></div><div class="learning-divider"></div><button class="btn-app" id="resetMarketLab">Reset Market Lab local data</button></div>
+  </div>
+  <div class="callout" style="margin-top:12px"><b>Privacy:</b> Ghi chú, checklist và tiến độ chỉ lưu trong LocalStorage của trình duyệt này. Không nhập mật khẩu, OTP, API secret hoặc thông tin tài khoản vào ứng dụng. Khi chưa có Supabase project, dữ liệu không thể đồng bộ giữa thiết bị.</div>
+</section>
+
+<section class="page" id="page-learning">
 <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Mở menu">☰</button><div class="crumb">Không gian học tập <span style="color:#536581"> / </span> <b style="color:#dce6fa">Tổng quan</b></div></div><div class="top-actions"><span class="pill">● Lộ trình cá nhân</span><button class="icon-btn" id="resetBtn" title="Đặt lại tiến độ">↺</button></div></header>
 <section class="hero"><div class="eyebrow">YOUR CODING JOURNEY STARTS HERE</div><h1>Học lập trình. <span class="gradient">Xây điều lớn lao.</span></h1><p>Lộ trình học từ con số 0 đến khả năng tự xây dựng sản phẩm: ứng dụng Python, website Full-stack, công cụ tự động hóa, game và AI. Học theo từng chặng, thực hành bằng dự án thật.</p><div class="hero-actions"><a class="btn btn-primary" href="#curriculum">Khám phá lộ trình →</a><a class="btn btn-secondary" href="#daily">Xem thời khóa biểu</a></div></section>
 <section class="stats"><div class="stat"><div class="stat-top"><span>THỜI LƯỢNG DỰ KIẾN</span><span>◷</span></div><strong>42 tuần</strong><small>Khoảng 10 tháng, tùy tốc độ tiếp thu</small></div><div class="stat"><div class="stat-top"><span>THỜI GIAN MỖI NGÀY</span><span>⌛</span></div><strong>120 phút</strong><small>Học đều, có thời gian nghỉ</small></div><div class="stat"><div class="stat-top"><span>CHẶNG HỌC</span><span>▥</span></div><strong>7 chặng</strong><small>Từ Python đến dự án AI</small></div><div class="stat"><div class="stat-top"><span>DỰ ÁN GỢI Ý</span><span>✧</span></div><strong>15+</strong><small>Bài tập nhỏ và sản phẩm tổng kết</small></div></section>
@@ -96,157 +502,108 @@
 <div class="command"><b>PyCharm / VS Code</b><code>Ctrl + Space — Gọi gợi ý code</code></div><div class="command"><b>PyCharm / VS Code</b><code>Ctrl + S — Lưu tệp</code></div><div class="command"><b>PyCharm</b><code>Shift + F10 — Chạy cấu hình hiện tại</code></div><div class="command"><b>VS Code</b><code>Ctrl + ` — Mở terminal tích hợp</code></div><div class="command"><b>Python</b><code>python --version — Kiểm tra phiên bản</code></div><div class="command"><b>Python</b><code>python main.py — Chạy tệp Python</code></div><div class="command"><b>Git</b><code>git status — Xem trạng thái thay đổi</code></div><div class="command"><b>Git</b><code>git add . && git commit -m "message"</code></div>
 </div></section>
 
-<section class="section" id="safety-lab">
-  <div class="safety-intro">
-    <div><div class="section-kicker">DIGITAL SAFETY • PRIVACY • AWARENESS</div><h2>Digital Safety Lab</h2><p class="section-desc">Không gian thực hành an toàn số: kiểm tra cấu trúc liên kết, học cách nhận diện lừa đảo, quản lý ghi chú và tự đánh giá thói quen bảo vệ tài khoản.</p></div>
-    <span class="safety-tag">⬡ &nbsp; DIGITAL SAFETY WORKSPACE</span>
-  </div>
-  <div class="safety-layout">
-    <aside class="safety-rail" aria-label="Điều hướng Digital Safety Lab">
-      <div class="safety-rail-label">WORKSPACE</div>
-      <button class="safety-tab active" data-lab-tab="overview"><span class="safety-tab-icon">◈</span>Overview</button>
-      <button class="safety-tab" data-lab-tab="inspector"><span class="safety-tab-icon">⌕</span>Link Inspector</button>
-      <button class="safety-tab" data-lab-tab="threats"><span class="safety-tab-icon">⚑</span>Threat Library</button>
-      <button class="safety-tab" data-lab-tab="journal"><span class="safety-tab-icon">▤</span>Incident Journal</button>
-      <div class="safety-rail-label">INTELLIGENCE</div>
-      <button class="safety-tab" data-lab-tab="sources"><span class="safety-tab-icon">◎</span>Source Library</button>
-      <button class="safety-tab" data-lab-tab="data"><span class="safety-tab-icon">▦</span>Data Center</button>
-      <button class="safety-tab" data-lab-tab="alerts"><span class="safety-tab-icon">◉</span>Alert Center</button>
-      <button class="safety-tab" data-lab-tab="security"><span class="safety-tab-icon">⬡</span>Security Center</button>
-    </aside>
-    <div class="safety-content">
-      <section class="lab-view active" id="lab-overview">
-        <div class="lab-heading"><div><div class="lab-kicker">SAFETY INTELLIGENCE</div><h3>Security Overview</h3><p>The signals you record, the sources you trust, and the habits that keep your information safe.</p></div><span class="safety-tag">LOCAL WORKSPACE</span></div>
-        <div class="lab-grid">
-          <div class="lab-stat"><div class="lab-stat-label"><span>LINK CHECKS</span><span class="lab-stat-icon">⌕</span></div><strong id="labStatChecks">0</strong><small>Kiểm tra trên thiết bị này</small></div>
-          <div class="lab-stat"><div class="lab-stat-label"><span>RESEARCH NOTES</span><span class="lab-stat-icon">▤</span></div><strong id="labStatNotes">0</strong><small>Ghi chú đã lưu</small></div>
-          <div class="lab-stat"><div class="lab-stat-label"><span>OPEN ITEMS</span><span class="lab-stat-icon">⚑</span></div><strong id="labStatOpen">0</strong><small>Mục cần xem lại</small></div>
-          <div class="lab-stat"><div class="lab-stat-label"><span>CHECKLIST</span><span class="lab-stat-icon">✓</span></div><strong id="labStatChecklist">0%</strong><small>Thói quen đã đánh dấu</small></div>
-        </div>
-        <div class="lab-columns">
-          <div class="lab-card"><div class="lab-card-head"><b>Recent Activity</b><span id="labActivityCount">LOCAL HISTORY</span></div><div class="lab-feed" id="labRecent"><div class="lab-empty">Chưa có hoạt động. Bắt đầu bằng Link Inspector hoặc Incident Journal.</div></div></div>
-          <div class="lab-card"><div class="lab-card-head"><b>Safety Pulse</b><span>QUICK REMINDERS</span></div><div class="lab-feed">
-            <div class="lab-feed-item"><span class="lab-feed-icon">🔐</span><div><b>Không chia sẻ thông tin bí mật</b><p>Không nhập mật khẩu, mã OTP, private key hoặc cụm từ khôi phục vào công cụ kiểm tra hay ghi chú.</p></div></div>
-            <div class="lab-feed-item"><span class="lab-feed-icon">🔎</span><div><b>Kiểm tra nguồn độc lập</b><p>Tự gõ địa chỉ chính thức hoặc dùng nguồn đã lưu; không tin liên kết gửi bất ngờ.</p></div></div>
-            <div class="lab-feed-item"><span class="lab-feed-icon">⏸</span><div><b>Đừng vội phản hồi</b><p>Thông điệp thúc giục, đe dọa hoặc hứa phần thưởng bất thường cần được kiểm tra cẩn thận.</p></div></div>
-          </div></div>
-        </div>
-        <div class="lab-card" style="margin-top:11px" id="safetyQuizCard">
-          <div class="lab-card-head"><b>Quick Safety Check</b><span>3 CÂU HỎI · LUYỆN TẬP</span></div>
-          <div class="quiz-meta"><span id="quizProgress">Câu 1 / 3</span><span id="quizBest">Điểm tốt nhất: 0/3</span></div>
-          <h4 class="quiz-question" id="quizQuestion">Một tài khoản lạ tự nhận là nhân viên hỗ trợ và xin mã OTP. Bạn nên làm gì?</h4>
-          <div class="quiz-choices" id="quizChoices"></div>
-          <div class="quiz-feedback" id="quizFeedback" aria-live="polite">Chọn một phương án để xem giải thích.</div>
-          <div class="lab-actions" style="margin-top:10px"><button class="lab-button secondary" type="button" id="quizNext" disabled>Câu tiếp theo →</button></div>
-        </div>
-        <div class="lab-card" style="margin-top:11px"><div class="lab-card-head"><b>Explore Modules</b><span>8 SAFETY AREAS</span></div><div class="lab-tiles">
-          <button class="lab-tile" data-open-tab="inspector"><span class="lab-tile-icon">⌕</span><b>Link Inspector</b><small>Phân tích định dạng URL</small></button>
-          <button class="lab-tile" data-open-tab="threats"><span class="lab-tile-icon">⚑</span><b>Threat Library</b><small>Nhận diện chiêu trò</small></button>
-          <button class="lab-tile" data-open-tab="journal"><span class="lab-tile-icon">▤</span><b>Incident Journal</b><small>Ghi chép sự việc</small></button>
-          <button class="lab-tile" data-open-tab="sources"><span class="lab-tile-icon">◎</span><b>Source Library</b><small>Nguồn hướng dẫn</small></button>
-          <button class="lab-tile" data-open-tab="data"><span class="lab-tile-icon">▦</span><b>Data Center</b><small>Xuất và quản lý dữ liệu</small></button>
-          <button class="lab-tile" data-open-tab="alerts"><span class="lab-tile-icon">◉</span><b>Alert Center</b><small>Mục cần xem lại</small></button>
-          <button class="lab-tile" data-open-tab="security"><span class="lab-tile-icon">⬡</span><b>Security Center</b><small>Checklist bảo mật</small></button>
-          <button class="lab-tile" data-open-tab="overview"><span class="lab-tile-icon">◈</span><b>Overview</b><small>Quay lại tổng quan</small></button>
-        </div></div>
-      </section>
 
-      <section class="lab-view" id="lab-inspector">
-        <div class="lab-heading"><div><div class="lab-kicker">LOCAL URL REVIEW</div><h3>Link Inspector</h3><p>Kiểm tra một số dấu hiệu bất thường trong cấu trúc URL ngay trên trình duyệt. Công cụ không mở website và không tra cứu danh tiếng tên miền.</p></div><span class="safety-tag">CLIENT-SIDE ONLY</span></div>
-        <div class="lab-note warn">Không dán mật khẩu, mã OTP, private key, cụm từ khôi phục hoặc dữ liệu riêng tư vào đây. Kết quả chỉ là gợi ý kiểm tra thủ công, không phải chứng nhận website an toàn hay kết luận website lừa đảo.</div>
-        <form class="lab-form" id="urlCheckForm" style="margin-top:13px">
-          <div class="lab-field"><label for="labUrl">ĐỊA CHỈ WEBSITE CẦN XEM XÉT</label><input class="lab-input" id="labUrl" type="url" placeholder="https://example.com" autocomplete="off" required></div>
-          <div class="lab-actions"><button class="lab-button" type="submit">⌕ &nbsp; Phân tích cấu trúc URL</button><button class="lab-button secondary" type="reset">Xóa biểu mẫu</button></div>
-        </form>
-        <div class="lab-result" id="urlCheckResult" aria-live="polite"></div>
-        <div class="lab-card" style="margin-top:13px"><div class="lab-card-head"><b>Recent URL Reviews</b><span id="labCheckHistoryCount">0 RECORDS</span></div><div class="lab-history" id="labCheckHistory"><div class="lab-empty">Chưa có URL nào được kiểm tra.</div></div></div>
-      </section>
-
-      <section class="lab-view" id="lab-threats">
-        <div class="lab-heading"><div><div class="lab-kicker">THREAT KNOWLEDGE BASE</div><h3>Threat Library</h3><p>Các dấu hiệu phổ biến trong tin nhắn, website và lời mời trực tuyến. Hãy xác minh qua kênh độc lập trước khi tin tưởng.</p></div></div>
-        <div class="threat-grid">
-          <article class="threat-card"><span class="threat-icon">🎭</span><b>Giả mạo nhân viên hỗ trợ</b><p>Người lạ chủ động nhắn tin, tự nhận là admin hoặc hỗ trợ kỹ thuật và yêu cầu thông tin riêng tư.</p></article>
-          <article class="threat-card"><span class="threat-icon">🔗</span><b>Liên kết giả mạo</b><p>Tên miền gần giống thương hiệu thật, URL rút gọn hoặc trang đăng nhập có địa chỉ khác thường.</p></article>
-          <article class="threat-card"><span class="threat-icon">⏱</span><b>Gây áp lực thời gian</b><p>Thông báo tài khoản sắp khóa, phần thưởng sắp hết hạn hoặc phải hành động ngay lập tức.</p></article>
-          <article class="threat-card"><span class="threat-icon">🎁</span><b>Quà tặng bất thường</b><p>Hứa tặng thưởng lớn, nhân đôi tài sản hoặc yêu cầu cung cấp dữ liệu để “nhận quà”.</p></article>
-          <article class="threat-card"><span class="threat-icon">🧾</span><b>Yêu cầu thanh toán lạ</b><p>Đòi phí xác minh, phí mở khóa hoặc phí khôi phục trước khi xử lý một vấn đề chưa được xác nhận.</p></article>
-          <article class="threat-card"><span class="threat-icon">📥</span><b>Tệp và ứng dụng không rõ nguồn</b><p>Đính kèm tệp bất ngờ hoặc yêu cầu cài ứng dụng điều khiển thiết bị từ xa.</p></article>
-          <article class="threat-card"><span class="threat-icon">🔑</span><b>Yêu cầu bí mật đăng nhập</b><p>Đòi mật khẩu, OTP, private key hoặc cụm từ khôi phục. Không cung cấp những thông tin này cho người khác.</p></article>
-          <article class="threat-card"><span class="threat-icon">🪞</span><b>Giả mạo cộng đồng</b><p>Tài khoản sao chép tên, ảnh đại diện và bài đăng của một tổ chức hoặc người quen.</p></article>
-        </div>
-        <div class="lab-note" style="margin-top:12px">Một dấu hiệu đơn lẻ không đủ để kết luận. Thu thập bằng chứng an toàn, dừng tương tác đáng ngờ và hỏi người lớn đáng tin cậy khi cần hỗ trợ.</div>
-      </section>
-
-      <section class="lab-view" id="lab-journal">
-        <div class="lab-heading"><div><div class="lab-kicker">PERSONAL RESEARCH LOG</div><h3>Incident Journal</h3><p>Lưu ghi chú về tin nhắn, liên kết hoặc sự việc cần kiểm tra. Không lưu bí mật đăng nhập hoặc dữ liệu nhạy cảm.</p></div></div>
-        <div class="lab-columns">
-          <div class="lab-card"><div class="lab-card-head"><b>Tạo ghi chú mới</b><span>LOCAL NOTE</span></div>
-            <form class="lab-form" id="incidentForm">
-              <div class="lab-field"><label for="incidentTitle">TIÊU ĐỀ</label><input class="lab-input" id="incidentTitle" maxlength="90" placeholder="Ví dụ: Tin nhắn hỗ trợ không mong đợi" required></div>
-              <div class="lab-field"><label for="incidentType">LOẠI SỰ VIỆC</label><select class="lab-select" id="incidentType"><option>Liên kết đáng ngờ</option><option>Giả mạo hỗ trợ</option><option>Yêu cầu thông tin riêng tư</option><option>Tệp hoặc ứng dụng lạ</option><option>Thông tin chưa xác minh</option><option>Khác</option></select></div>
-              <div class="lab-field"><label for="incidentUrl">URL LIÊN QUAN (TÙY CHỌN)</label><input class="lab-input" id="incidentUrl" type="url" placeholder="https://..." autocomplete="off"></div>
-              <div class="lab-field"><label for="incidentStatus">TRẠNG THÁI</label><select class="lab-select" id="incidentStatus"><option value="open">Cần xem lại</option><option value="watch">Đang theo dõi</option><option value="closed">Đã xử lý</option></select></div>
-              <div class="lab-field"><label for="incidentNote">GHI CHÚ</label><textarea class="lab-textarea" id="incidentNote" maxlength="1200" placeholder="Ghi lại nội dung không nhạy cảm, nguồn và điều cần xác minh..."></textarea></div>
-              <div class="lab-actions"><button class="lab-button" type="submit">＋ Lưu ghi chú</button></div>
-            </form>
-          </div>
-          <div class="lab-card"><div class="lab-card-head"><b>Nhật ký đã lưu</b><span id="journalCount">0 NOTES</span></div><div id="journalList" class="lab-history"><div class="lab-empty">Chưa có ghi chú nào.</div></div></div>
-        </div>
-      </section>
-
-      <section class="lab-view" id="lab-sources">
-        <div class="lab-heading"><div><div class="lab-kicker">REFERENCE LIBRARY</div><h3>Source Library</h3><p>Thư viện tài liệu hướng dẫn an toàn từ các tổ chức và trang tài liệu chính thức. Luôn kiểm tra địa chỉ tên miền trước khi sử dụng.</p></div></div>
-        <div class="source-grid">
-          <article class="source-card"><div class="source-top"><span class="source-mark">CISA</span><b>CISA · Secure Our World</b></div><p>Hướng dẫn cơ bản để nhận diện phishing, sử dụng mật khẩu mạnh và bật xác thực nhiều lớp.</p><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">Mở hướng dẫn CISA ↗</a></article>
-          <article class="source-card"><div class="source-top"><span class="source-mark">FTC</span><b>FTC · Phishing awareness</b></div><p>Hướng dẫn nhận diện email và tin nhắn giả mạo, tránh liên kết hoặc tệp đính kèm bất ngờ.</p><a href="https://consumer.ftc.gov/consumer-alerts/2025/04/protect-yourself-phishing-scams" target="_blank" rel="noopener noreferrer">Mở hướng dẫn FTC ↗</a></article>
-          <article class="source-card"><div class="source-top"><span class="source-mark">FTC</span><b>FTC · Signs of a scam</b></div><p>Tìm hiểu các dấu hiệu thường gặp như yêu cầu bất ngờ, tạo áp lực thời gian hoặc đòi thông tin cá nhân.</p><a href="https://consumer.ftc.gov/consumer-alerts/2025/03/what-are-signs-scam" target="_blank" rel="noopener noreferrer">Mở cảnh báo FTC ↗</a></article>
-          <article class="source-card"><div class="source-top"><span class="source-mark">CISA</span><b>CISA · Phishing tip sheet</b></div><p>Tài liệu ngắn về cách nhận biết tin nhắn giả mạo và cách xử lý khi gặp liên kết đáng ngờ.</p><a href="https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf" target="_blank" rel="noopener noreferrer">Mở tài liệu PDF ↗</a></article>
-        </div>
-        <div class="lab-note" style="margin-top:12px">Các liên kết là tài liệu tham khảo bên ngoài, không phải chứng thực cho bất kỳ nền tảng, trò chơi, dự án hay token nào.</div>
-      </section>
-
-      <section class="lab-view" id="lab-data">
-        <div class="lab-heading"><div><div class="lab-kicker">DATA MANAGEMENT</div><h3>Data Center</h3><p>Quản lý dữ liệu nghiên cứu và checklist do bạn tự nhập. Có thể tải bản sao JSON hoặc xóa dữ liệu cục bộ.</p></div></div>
-        <div class="supabase-status"><span>●</span><b>Chưa có Supabase project được kết nối.</b> Hiện có thể dùng đầy đủ trên trình duyệt này; dữ liệu chưa đồng bộ giữa các thiết bị.</div>
-        <div class="lab-grid" style="margin-top:12px">
-          <div class="lab-stat"><div class="lab-stat-label">URL HISTORY</div><strong id="dataChecks">0</strong><small>Bản ghi URL</small></div>
-          <div class="lab-stat"><div class="lab-stat-label">JOURNAL</div><strong id="dataNotes">0</strong><small>Ghi chú</small></div>
-          <div class="lab-stat"><div class="lab-stat-label">CHECKLIST</div><strong id="dataChecklist">0/8</strong><small>Mục đã đánh dấu</small></div>
-          <div class="lab-stat"><div class="lab-stat-label">STORAGE</div><strong style="font-size:16px">LOCAL</strong><small>Trình duyệt hiện tại</small></div>
-        </div>
-        <div class="lab-card" style="margin-top:12px"><div class="lab-card-head"><b>Data Operations</b><span>YOUR DATA</span></div><p style="font-size:10px;color:var(--muted);margin:0 0 12px">Xuất hoặc nhập bản sao của URL Inspector, Incident Journal và checklist. Tệp JSON chỉ chứa dữ liệu do bạn tự nhập.</p><div class="lab-actions"><button class="lab-button" id="exportSafetyData">↓ Xuất JSON</button><label class="lab-button secondary" for="importSafetyDataInput">↑ Nhập JSON</label><input id="importSafetyDataInput" type="file" accept="application/json,.json" hidden><button class="lab-button secondary" id="refreshSafetyData">↻ Làm mới thống kê</button><button class="lab-button danger" id="clearSafetyData">Xóa dữ liệu Digital Safety Lab</button></div></div>
-        <p class="safety-disclaimer">Không đưa mật khẩu, mã xác thực, khóa bí mật hoặc dữ liệu cá nhân vào ghi chú. LocalStorage không phải kho lưu trữ bí mật. Chưa có project Supabase để bật đồng bộ đám mây. Không nhập mật khẩu, mã xác thực hoặc dữ liệu bí mật vào bản sao.</p>
-      </section>
-
-      <section class="lab-view" id="lab-alerts">
-        <div class="lab-heading"><div><div class="lab-kicker">REVIEW QUEUE</div><h3>Alert Center</h3><p>Các mục cần xem lại được tạo từ những lần kiểm tra URL và ghi chú do bạn tự nhập. Không có nguồn cảnh báo thời gian thực.</p></div><span class="safety-tag">LOCAL ALERTS</span></div>
-        <div class="lab-card"><div class="lab-card-head"><b>Items to Review</b><span id="alertCount">0 ITEMS</span></div><div id="alertList" class="lab-feed"><div class="lab-empty">Chưa có mục nào cần xem lại.</div></div></div>
-        <div class="lab-note warn" style="margin-top:12px">Cảnh báo trong trang này không phải kết luận rằng một website hay người dùng cụ thể có hành vi gian lận. Hãy kiểm tra nguồn chính thức và nhờ người đáng tin cậy hỗ trợ khi không chắc chắn.</div>
-      </section>
-
-      <section class="lab-view" id="lab-security">
-        <div class="lab-heading"><div><div class="lab-kicker">PERSONAL SECURITY</div><h3>Security Center</h3><p>Checklist thói quen bảo vệ tài khoản và dữ liệu. Tích chọn khi bạn đã tự kiểm tra mục đó.</p></div></div>
-        <div class="lab-card"><div class="lab-card-head"><b>Security Habits</b><span id="securityProgressText">0 / 8 CHECKED</span></div><div class="safety-meter"><span id="securityProgressBar"></span></div><div class="checklist" id="securityChecklist" style="margin-top:13px">
-          <label class="safety-check"><input type="checkbox" data-security-check="1"><span>Không chia sẻ mật khẩu, mã OTP hoặc mã khôi phục với người khác.</span></label>
-          <label class="safety-check"><input type="checkbox" data-security-check="2"><span>Không nhập private key hoặc cụm từ khôi phục vào website, biểu mẫu hay chat.</span></label>
-          <label class="safety-check"><input type="checkbox" data-security-check="3"><span>Kiểm tra chính xác tên miền và địa chỉ người gửi trước khi tin tưởng.</span></label>
-          <label class="safety-check"><input type="checkbox" data-security-check="4"><span>Không mở liên kết hoặc tệp đính kèm bất ngờ từ người lạ.</span></label>
-          <label class="safety-check"><input type="checkbox" data-security-check="5"><span>Tìm kênh liên hệ chính thức độc lập thay vì trả lời tài khoản tự nhắn trước.</span></label>
-          <label class="safety-check"><input type="checkbox" data-security-check="6"><span>Dùng mật khẩu riêng, mạnh và bật xác thực nhiều yếu tố khi có thể.</span></label>
-          <label class="safety-check"><input type="checkbox" data-security-check="7"><span>Cập nhật trình duyệt, hệ điều hành và phần mềm từ nguồn chính thức.</span></label>
-          <label class="safety-check"><input type="checkbox" data-security-check="8"><span>Trao đổi với người lớn đáng tin cậy nếu bị gây áp lực hoặc không chắc một yêu cầu có hợp lệ.</span></label>
-        </div></div>
-        <div class="lab-note good" style="margin-top:12px">Quy tắc cơ bản: dừng lại, xác minh độc lập, không chia sẻ bí mật và không vội làm theo lời thúc giục.</div>
-      </section>
-    </div>
-  </div>
-  <p class="safety-disclaimer">Digital Safety Lab là không gian giáo dục và ghi chú cá nhân. Link Inspector chỉ phân tích cấu trúc URL bằng quy tắc cơ bản tại trình duyệt; không quét máy chủ, không gọi dịch vụ reputation, không xác nhận an toàn, không kết nối ví, không thực hiện giao dịch và không thay thế tư vấn bảo mật chuyên nghiệp.</p>
 </section>
+</div>
+</div>
 
-<footer class="footer"><span>© 2026 CODEPATH · LỘ TRÌNH HỌC LẬP TRÌNH</span><span>Học chậm mà chắc · Hiểu bản chất · Xây dự án thật</span></footer>
-</main></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+  <div class="modal-card"><div class="panel-head"><span class="page-eyebrow" id="courseModalTag">COURSE</span><button class="btn-app" id="closeCourse">✕ Close</button></div><h2 id="courseModalTitle"></h2><div id="courseModalBody"></div><div class="learning-divider"></div><div class="field-app"><label>COMMAND / CODE REFERENCE</label><div class="code-block" id="courseCode"></div></div><div class="learning-divider"></div><div class="field-app"><label>MISSION</label><p id="courseMission" class="page-subtitle"></p></div><div class="head-actions" style="margin-top:16px"><button class="btn-app primary" id="completeCourse">✓ Mark course complete</button></div></div>
+</div>
+<div class="toast-app" id="appToast" role="status" aria-live="polite"></div>
+
 <script>
+const STORE="market_lab_v1";
+const defaultState={missions:{},courses:{},notes:[],reducedMotion:false};
+let appState=loadState();
+function loadState(){try{const x=JSON.parse(localStorage.getItem(STORE)||"null");return x&&typeof x==="object"?{...defaultState,...x,missions:x.missions||{},courses:x.courses||{},notes:Array.isArray(x.notes)?x.notes:[]}:structuredClone(defaultState)}catch(e){return structuredClone(defaultState)}}
+function saveState(){try{localStorage.setItem(STORE,JSON.stringify(appState));}catch(e){toast("Không thể lưu trên trình duyệt này.");}}
+function toast(text){const el=document.getElementById("appToast");el.textContent=text;el.classList.add("show");clearTimeout(window.__mlToast);window.__mlToast=setTimeout(()=>el.classList.remove("show"),2200);}
+const pageNames={dashboard:"Overview",chart:"Chart Studio",assets:"Asset Directory",data:"Data Playground",academy:"Learning Academy",missions:"Missions & Tasks",notebook:"Research Notebook",terminal:"Command Console",learning:"Learning Center",settings:"Settings & Backup"};
+function openPage(name){if(!pageNames[name])return;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.pageLink===name));document.getElementById("breadcrumbTitle").textContent=pageNames[name];document.getElementById("workspace").scrollTop=0;document.getElementById("sidebar").classList.remove("show");if(name==="missions")renderMissions();if(name==="notebook")renderNotes();if(name==="academy")renderCourses();}
+document.querySelectorAll("[data-page-link]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openPage(el.dataset.pageLink);}));
+document.getElementById("mobileToggle").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("show"));
+const RANGE_COUNTS={"1D":48,"1W":72,"1M":84,"3M":100};
+function generateDemo(n){const bars=[];let previous=103.2;for(let i=0;i<n;i++){const drift=Math.sin(i*.31)*.34+Math.cos(i*.13)*.22+Math.sin(i*.79)*.13;const open=previous;const close=Math.max(90,open+drift);const high=Math.max(open,close)+.18+Math.abs(Math.sin(i*1.7))*.34;const low=Math.min(open,close)-.16-Math.abs(Math.cos(i*1.21))*.31;const volume=380+Math.abs(Math.sin(i*.39)*650)+Math.abs(Math.cos(i*.16)*350);bars.push({time:"S"+String(i+1).padStart(3,"0"),open,high,low,close,volume});previous=close;}return bars;}
+let currentRange="1M",demoBars=generateDemo(84),csvBars=null;
+const fmt=n=>Number(n).toFixed(2);
+function movingAverage(data,period,end){if(end<period-1)return null;let sum=0;for(let i=end-period+1;i<=end;i++)sum+=data[i].close;return sum/period;}
+function renderSvg(svgId,data,height){const svg=document.getElementById(svgId);if(!svg||!data||data.length<2){if(svg)svg.innerHTML="";return;}
+ const W=1100,H=height||440,left=66,right=1060,top=28,priceBottom=H-105,volTop=H-82,volBottom=H-28,plotW=right-left;
+ const lo=Math.min(...data.map(x=>x.low)),hi=Math.max(...data.map(x=>x.high)),pad=(hi-lo)*.12||1,min=lo-pad,max=hi+pad,step=plotW/data.length,candleW=Math.max(3,Math.min(9,step*.58));
+ const y=v=>top+(max-v)/(max-min)*(priceBottom-top),x=i=>left+step*i+step/2,volumeMax=Math.max(...data.map(d=>d.volume))*1.15;
+ let out='<defs><linearGradient id="'+svgId+'vol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35e0e8" stop-opacity=".48"/><stop offset="1" stop-color="#35e0e8" stop-opacity=".04"/></linearGradient><clipPath id="'+svgId+'clip"><rect x="'+left+'" y="'+top+'" width="'+plotW+'" height="'+(priceBottom-top)+'"/></clipPath></defs>';
+ for(let k=0;k<=6;k++){const yy=top+(priceBottom-top)*k/6,val=max-(max-min)*k/6;out+='<line x1="'+left+'" y1="'+yy+'" x2="'+right+'" y2="'+yy+'" stroke="#1d3859" stroke-width="1" opacity=".72"/><text x="'+(right+9)+'" y="'+(yy+3)+'" fill="#7187a8" font-size="10">'+fmt(val)+'</text>';}
+ for(let k=0;k<=10;k++){const xx=left+plotW*k/10;out+='<line x1="'+xx+'" y1="'+top+'" x2="'+xx+'" y2="'+volBottom+'" stroke="#17304e" stroke-width="1" opacity=".58"/>';}
+ out+='<line x1="'+left+'" y1="'+(priceBottom+12)+'" x2="'+right+'" y2="'+(priceBottom+12)+'" stroke="#294260"/><text x="13" y="'+(top+3)+'" fill="#647d9f" font-size="9">PRICE</text><text x="13" y="'+(volTop+10)+'" fill="#647d9f" font-size="9">VOL</text>';
+ out+='<g clip-path="url(#'+svgId+'clip)">';
+ data.forEach((d,i)=>{const xx=x(i),up=d.close>=d.open,color=up?"#38dfb0":"#ff43b8",bodyTop=y(Math.max(d.open,d.close)),bodyBottom=y(Math.min(d.open,d.close)),bodyH=Math.max(2,bodyBottom-bodyTop);out+='<line x1="'+xx+'" y1="'+y(d.high)+'" x2="'+xx+'" y2="'+y(d.low)+'" stroke="'+color+'" stroke-width="1.25"/><rect x="'+(xx-candleW/2)+'" y="'+bodyTop+'" width="'+candleW+'" height="'+bodyH+'" rx=".7" fill="'+color+'" opacity=".94"/>';});
+ const pathFor=p=>{let pts=[];for(let i=0;i<data.length;i++){const m=movingAverage(data,p,i);if(m!==null)pts.push((pts.length?"L":"M")+x(i).toFixed(1)+","+y(m).toFixed(1));}return pts.join(" ");};
+ out+='<path d="'+pathFor(7)+'" fill="none" stroke="#ff39bb" stroke-width="2" opacity=".92"/><path d="'+pathFor(18)+'" fill="none" stroke="#f2d45c" stroke-width="1.6" opacity=".9"/><path d="'+pathFor(32)+'" fill="none" stroke="#35e0e8" stroke-width="1.5" opacity=".88"/>';
+ // Small geometric annotations are visual markers only, not trade signals.
+ [Math.floor(data.length*.22),Math.floor(data.length*.54),Math.floor(data.length*.81)].forEach((i,j)=>{const yy=y(data[i].high)+ (j%2?13:-12);out+='<path d="M'+x(i)+','+(yy-5)+' l5,9 h-10 Z" fill="'+(j===1?"#f2d45c":"#42e6d3")+'" opacity=".9"/>';});
+ out+='</g>';
+ data.forEach((d,i)=>{const xx=x(i),barH=(d.volume/volumeMax)*(volBottom-volTop);out+='<rect x="'+(xx-candleW/2)+'" y="'+(volBottom-barH)+'" width="'+candleW+'" height="'+barH+'" fill="'+(d.close>=d.open?"#35d8b0":"#d844a0")+'" opacity=".42"/>';});
+ for(let k=0;k<6;k++){const index=Math.min(data.length-1,Math.round(k*(data.length-1)/5));out+='<text x="'+x(index)+'" y="'+(H-7)+'" fill="#6d83a4" text-anchor="middle" font-size="9">'+data[index].time+'</text>';}
+ out+='<line x1="'+left+'" y1="'+volTop+'" x2="'+right+'" y2="'+volTop+'" stroke="#203755" stroke-dasharray="3 5"/>';
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML=out;
+ svg.dataset.barCount=String(data.length);
+ svg.onpointermove=ev=>{const tooltip=document.getElementById(svgId==="overviewChart"?"overviewTooltip":"mainTooltip");if(!tooltip)return;const rect=svg.getBoundingClientRect(),frac=Math.max(0,Math.min(.999,(ev.clientX-rect.left)/rect.width));const idx=Math.min(data.length-1,Math.floor(frac*data.length));const d=data[idx];tooltip.style.display="block";tooltip.style.left=Math.min(rect.width-150,Math.max(8,ev.clientX-rect.left+12))+"px";tooltip.style.top=Math.max(7,ev.clientY-rect.top-55)+"px";tooltip.innerHTML="<b>"+d.time+"</b>O "+fmt(d.open)+" · H "+fmt(d.high)+"<br>L "+fmt(d.low)+" · C "+fmt(d.close)+"<br>VOL "+Math.round(d.volume).toLocaleString("vi-VN");};
+ svg.onpointerleave=()=>{const tooltip=document.getElementById(svgId==="overviewChart"?"overviewTooltip":"mainTooltip");if(tooltip)tooltip.style.display="none";};
+}
+function setRange(range){currentRange=range;const count=RANGE_COUNTS[range]||84;demoBars=generateDemo(count);document.querySelectorAll("[data-range-group]").forEach(g=>{g.querySelectorAll(".range-btn").forEach(b=>b.classList.toggle("active",b.dataset.range===range));});renderAllCharts();}
+function renderOverviewStats(){const last=demoBars[demoBars.length-1],high=Math.max(...demoBars.map(x=>x.high)),low=Math.min(...demoBars.map(x=>x.low)),vol=demoBars.reduce((a,b)=>a+b.volume,0);document.getElementById("overviewLast").textContent=fmt(last.close);document.getElementById("overviewRange").textContent=fmt(low)+" – "+fmt(high);document.getElementById("overviewVolume").textContent=Math.round(vol/1000)+"K";document.getElementById("snapOpen").textContent=fmt(last.open);document.getElementById("snapHigh").textContent=fmt(last.high);document.getElementById("snapLow").textContent=fmt(last.low);document.getElementById("snapClose").textContent=fmt(last.close);document.getElementById("snapVolume").textContent=Math.round(last.volume).toLocaleString("vi-VN");document.getElementById("snapChange").textContent=(last.close-last.open>=0?"+":"")+fmt(last.close-last.open);document.getElementById("overviewChartCount").textContent=demoBars.length+" BARS";document.getElementById("chartSubtitle").textContent=demoBars.length+" CANDLES · SYNTHETIC SAMPLE";const rows=demoBars.slice(-8).reverse().map((b,i)=>"<tr><td>"+b.time+"</td><td>"+fmt(b.open)+"</td><td>"+fmt(b.high)+"</td><td>"+fmt(b.low)+"</td><td>"+fmt(b.close)+"</td><td>"+Math.round(b.volume).toLocaleString("vi-VN")+"</td></tr>").join("");document.getElementById("recentBars").innerHTML=rows;}
+function renderAllCharts(){renderSvg("overviewChart",demoBars,440);renderSvg("mainChart",demoBars,500);renderOverviewStats();document.querySelectorAll("[data-range-group]").forEach(g=>g.querySelectorAll(".range-btn").forEach(b=>b.classList.toggle("active",b.dataset.range===currentRange)));}
+document.querySelectorAll("[data-range-group]").forEach(group=>group.addEventListener("click",e=>{const b=e.target.closest("[data-range]");if(b)setRange(b.dataset.range);}));
+document.getElementById("restoreDemo").addEventListener("click",()=>{csvBars=null;demoBars=generateDemo(RANGE_COUNTS[currentRange]);renderAllCharts();toast("Đã khôi phục bộ dữ liệu mô phỏng.");});
+const sampleCsv="time,open,high,low,close,volume\nT01,101,104,99,103,1200\nT02,103,106,101,105,1500\nT03,105,106,100,102,1700\nT04,102,104,98,99,1900\nT05,99,103,98,102,1350\nT06,102,108,101,107,2100\nT07,107,110,105,109,2200\nT08,109,111,104,106,2400\nT09,106,109,103,108,1800\nT10,108,112,107,111,2600";
+document.getElementById("loadSampleCsv").addEventListener("click",()=>{document.getElementById("csvInput").value=sampleCsv;toast("Đã nạp CSV mẫu để thực hành.");});
+document.getElementById("csvFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>1_000_000){toast("Tệp CSV tối đa 1 MB.");return;}document.getElementById("csvInput").value=await f.text();toast("Đã đọc tệp cục bộ.");e.target.value="";});
+function parseCsv(text){const lines=text.trim().split(/\r?\n/).filter(Boolean);if(lines.length<3)throw Error("Cần có dòng tiêu đề và ít nhất 2 dòng dữ liệu.");const headers=lines[0].split(",").map(s=>s.trim().toLowerCase());const required=["time","open","high","low","close","volume"];for(const key of required)if(!headers.includes(key))throw Error("Thiếu cột bắt buộc: "+key);const rows=lines.slice(1).map((line,i)=>{const cols=line.split(",");const row={time:cols[headers.indexOf("time")]||("R"+(i+1))};for(const key of required.slice(1))row[key]=Number(cols[headers.indexOf(key)]);if(required.slice(1).some(k=>!Number.isFinite(row[k])))throw Error("Hàng "+(i+2)+" có giá trị số không hợp lệ.");if(row.high<Math.max(row.open,row.close,row.low)||row.low>Math.min(row.open,row.close,row.high))throw Error("Hàng "+(i+2)+" vi phạm quy tắc High/Low.");if(row.volume<0)throw Error("Hàng "+(i+2)+" có volume âm.");return row;});return rows;}
+document.getElementById("analyzeCsv").addEventListener("click",()=>{try{csvBars=parseCsv(document.getElementById("csvInput").value);renderSvg("csvChart",csvBars,440);const high=Math.max(...csvBars.map(x=>x.high)),low=Math.min(...csvBars.map(x=>x.low));document.getElementById("csvStatus").textContent="✓ Dữ liệu hợp lệ: "+csvBars.length+" hàng. Đây là phân tích cục bộ.";document.getElementById("csvSummary").textContent="Số hàng: "+csvBars.length+" · Cao nhất: "+fmt(high)+" · Thấp nhất: "+fmt(low)+" · Giá đóng gần nhất: "+fmt(csvBars[csvBars.length-1].close);document.getElementById("csvChartMeta").textContent=csvBars.length+" VALID ROWS · LOCAL IMPORT";toast("CSV hợp lệ và đã vẽ biểu đồ.");}catch(e){csvBars=null;document.getElementById("csvStatus").textContent="Lỗi: "+e.message;document.getElementById("csvSummary").textContent="Hãy sửa định dạng CSV rồi thử lại.";document.getElementById("csvChart").innerHTML="";document.getElementById("csvChartMeta").textContent="INVALID DATASET";}});
+document.getElementById("clearCsv").addEventListener("click",()=>{csvBars=null;document.getElementById("csvChart").innerHTML="";document.getElementById("csvStatus").textContent="Đã xóa bản xem trước.";document.getElementById("csvSummary").textContent="Chưa có dữ liệu.";document.getElementById("csvChartMeta").textContent="WAITING FOR DATASET";});
+
+// Courses use plain-language lessons and safe, local practice commands.
+const courses={
+ "chart-basics":{tag:"COURSE 01 · FOUNDATION",title:"Đọc cấu trúc biểu đồ",body:"<p>Biểu đồ giá có hai trục chính: trục ngang biểu diễn thời gian, trục dọc biểu diễn giá trị. Mỗi cây nến tóm tắt một khoảng quan sát.</p><ul><li><b>Thân nến:</b> khoảng giữa Open và Close.</li><li><b>Bóng trên:</b> mức High.</li><li><b>Bóng dưới:</b> mức Low.</li><li><b>Màu nến:</b> mô tả Close lớn hơn hay nhỏ hơn Open trong khoảng đó.</li></ul><p>Không thể suy ra tương lai chỉ từ một cây nến. Hãy xem đây là cách trình bày dữ liệu quá khứ.</p>",code:"# Quan sát một thanh OHLC\nbar = {\n    'open': 100,\n    'high': 108,\n    'low': 97,\n    'close': 105\n}\nbody = abs(bar['close'] - bar['open'])\nprint('Body:', body)",mission:"Mở Chart Studio, di chuột lên 5 cây nến khác nhau và ghi lại Open, High, Low, Close. Giải thích vì sao thân nến không bằng toàn bộ biên độ."},
+ "ohlcv":{tag:"COURSE 02 · DATA MODEL",title:"OHLCV là gì?",body:"<p>OHLCV là cấu trúc dữ liệu phổ biến để tóm tắt một khoảng thời gian.</p><ul><li><b>Open:</b> giá mở đầu khoảng.</li><li><b>High:</b> giá trị cao nhất.</li><li><b>Low:</b> giá trị thấp nhất.</li><li><b>Close:</b> giá cuối khoảng.</li><li><b>Volume:</b> số lượng/khối lượng được ghi nhận theo định nghĩa nguồn.</li></ul><p>Luôn kiểm tra đơn vị và cách nguồn định nghĩa volume trước khi so sánh.</p>",code:"time,open,high,low,close,volume\nT01,100,105,98,103,1200\nT02,103,107,101,104,1500",mission:"Nạp CSV mẫu ở Data Playground. Xác định hàng có High lớn nhất, Low nhỏ nhất và giải thích ý nghĩa của từng cột."},
+ "quality":{tag:"COURSE 03 · DATA QUALITY",title:"Kiểm tra độ tin cậy dữ liệu",body:"<p>Dữ liệu biểu đồ phải có nguồn gốc rõ ràng. Hãy kiểm tra timestamp, timezone, mã tài sản, đơn vị, phương pháp lấy dữ liệu và các khoảng thời gian thiếu.</p><ul><li>Không trộn dữ liệu từ hai nguồn khác đơn vị.</li><li>Phát hiện hàng trùng hoặc timestamp không tăng.</li><li>Đánh dấu khoảng thiếu thay vì tự bịa số.</li><li>Ghi lại thời điểm tải và phiên bản bộ dữ liệu.</li></ul>",code:"# Checklist kiểm tra dữ liệu\nrequired = ['time','open','high','low','close','volume']\nmissing = [c for c in required if c not in df.columns]\nif missing:\n    raise ValueError(missing)",mission:"Viết danh sách 5 điều cần xác minh trước khi tin một biểu đồ: nguồn, timestamp, đơn vị, loại quote và lịch sử."},
+ "stats":{tag:"COURSE 04 · STATISTICS",title:"Biến động và phần trăm",body:"<p>Chênh lệch tuyệt đối và phần trăm thay đổi là hai phép đo khác nhau. Phần trăm giúp so sánh các chuỗi có thang đo khác nhau, nhưng cần biết điểm gốc và khoảng thời gian.</p><p>Công thức thay đổi phần trăm giữa hai quan sát:</p><div class='code-block'>(new_value - old_value) / old_value × 100%</div><p>Ví dụ dữ liệu học tập: từ 100 lên 105 là +5 đơn vị, tương ứng +5%.</p>",code:"old_value = 100\nnew_value = 105\nchange = new_value - old_value\npercent = change / old_value * 100\nprint(change, percent)",mission:"Dùng 3 cặp số tự chọn trong dữ liệu demo để tính chênh lệch và phần trăm. Ghi rõ khoảng thời gian của phép so sánh."},
+ "python":{tag:"COURSE 05 · PYTHON",title:"Phân tích CSV bằng Python",body:"<p>pandas giúp đọc CSV và tính toán trên bảng dữ liệu. Hãy kiểm tra tên cột và kiểu dữ liệu trước khi tính.</p><ul><li>Đọc file bằng read_csv.</li><li>Chuyển cột thời gian sang datetime.</li><li>Kiểm tra giá trị thiếu.</li><li>Tính thống kê mô tả.</li></ul>",code:"import pandas as pd\ndf = pd.read_csv('sample.csv')\nprint(df.head())\nprint(df[['open','high','low','close']].describe())",mission:"Tạo file sample.csv, chạy đoạn code trong Python và ghi lại min, max, mean cho cột close."},
+ "project":{tag:"COURSE 06 · CAPSTONE",title:"Xây dựng dashboard biểu đồ",body:"<p>Một dashboard dữ liệu có thể chia thành các phần: nguồn dữ liệu, bảng thống kê, biểu đồ, bộ lọc, lịch sử nhập và thông báo chất lượng. Không cần bắt đầu bằng dữ liệu trực tiếp; dùng bộ dữ liệu mẫu để kiểm thử.</p><ul><li>Định nghĩa schema.</li><li>Kiểm tra dữ liệu đầu vào.</li><li>Vẽ chart.</li><li>Ghi nguồn và thời gian cập nhật.</li></ul>",code:"# Project structure\nmarket-lab/\n  index.html\n  data/\n    sample.csv\n  README.md\n\n# Run a local static server\npython -m http.server 8000",mission:"Tạo một bản dashboard riêng: có chart, bảng OHLCV, trạng thái nguồn và phần mô tả giới hạn dữ liệu."}
+};
+let activeCourse=null;
+function openCourse(id){const c=courses[id];if(!c)return;activeCourse=id;document.getElementById("courseModalTag").textContent=c.tag;document.getElementById("courseModalTitle").textContent=c.title;document.getElementById("courseModalBody").innerHTML=c.body;document.getElementById("courseCode").textContent=c.code;document.getElementById("courseMission").textContent=c.mission;document.getElementById("completeCourse").textContent=appState.courses[id]?"✓ Completed — undo":"✓ Mark course complete";document.getElementById("courseModal").classList.add("show");}
+document.querySelectorAll("[data-open-course]").forEach(b=>b.addEventListener("click",()=>openCourse(b.dataset.openCourse)));
+document.getElementById("closeCourse").addEventListener("click",()=>document.getElementById("courseModal").classList.remove("show"));
+document.getElementById("courseModal").addEventListener("click",e=>{if(e.target.id==="courseModal")e.currentTarget.classList.remove("show");});
+document.getElementById("completeCourse").addEventListener("click",()=>{if(!activeCourse)return;appState.courses[activeCourse]=!appState.courses[activeCourse];saveState();document.getElementById("completeCourse").textContent=appState.courses[activeCourse]?"✓ Completed — undo":"✓ Mark course complete";renderCourses();renderMissions();toast("Đã cập nhật tiến độ khóa học.");});
+function renderCourses(){const done=Object.values(appState.courses).filter(Boolean).length;document.getElementById("courseCompletionText").textContent=done+" / 6 COMPLETE";document.getElementById("courseProgress").style.width=(done/6*100)+"%";document.getElementById("missionCourses").textContent=done;}
+const missions=[
+ ["mission-1","Tìm hiểu 5 thành phần OHLCV","Ghi lại ý nghĩa Open, High, Low, Close và Volume bằng lời của bạn."],
+ ["mission-2","Phân biệt thân nến và bóng nến","Quan sát ít nhất 5 thanh trên Chart Studio và mô tả cấu tạo."],
+ ["mission-3","Nhập một CSV hợp lệ","Dùng mẫu hoặc tự tạo dữ liệu có đủ 6 cột bắt buộc."],
+ ["mission-4","Phát hiện dữ liệu bất thường","Thử sửa một hàng để High thấp hơn Close và quan sát kiểm tra."],
+ ["mission-5","Tính phần trăm thay đổi","Tính toán trên dữ liệu demo và ghi lại công thức."],
+ ["mission-6","Chạy pandas trên Python","Đọc file CSV và xem thống kê describe()."],
+ ["mission-7","Ghi nguồn dữ liệu","Viết checklist nguồn, timestamp, đơn vị, timezone và cách thu thập."],
+ ["mission-8","Hoàn thiện mini dashboard","Tạo trang có biểu đồ, bảng dữ liệu và cảnh báo về chất lượng dữ liệu."]
+];
+function renderMissions(){const root=document.getElementById("missionList");root.innerHTML=missions.map(m=>'<label class="mission-item '+(appState.missions[m[0]]?"done":"")+'"><input type="checkbox" data-mission="'+m[0]+'" '+(appState.missions[m[0]]?"checked":"")+'><span><b>'+m[1]+'</b><small>'+m[2]+'</small></span></label>').join("");root.querySelectorAll("[data-mission]").forEach(input=>input.addEventListener("change",()=>{appState.missions[input.dataset.mission]=input.checked;saveState();renderMissions();}));const done=missions.filter(m=>appState.missions[m[0]]).length,pct=Math.round(done/missions.length*100);document.getElementById("missionDone").textContent=done;document.getElementById("missionPercent").textContent=pct+"%";document.getElementById("missionProgress").style.width=pct+"%";document.getElementById("overviewProgress").textContent=pct+"%";}
+function renderNotes(){const root=document.getElementById("noteList");document.getElementById("noteCount").textContent=appState.notes.length+" NOTES";if(!appState.notes.length){root.innerHTML='<div class="callout">Chưa có ghi chú. Hãy lưu bài học đầu tiên.</div>';return;}root.innerHTML=appState.notes.slice().reverse().map(n=>'<article class="note-row"><div><b>'+escapeHtml(n.title)+'</b><small>'+escapeHtml(n.category)+' · '+new Date(n.time).toLocaleString("vi-VN")+'</small><p>'+escapeHtml(n.content)+'</p></div><button class="btn-app" data-delete-note="'+n.id+'">✕</button></article>').join("");root.querySelectorAll("[data-delete-note]").forEach(b=>b.addEventListener("click",()=>{appState.notes=appState.notes.filter(n=>n.id!==b.dataset.deleteNote);saveState();renderNotes();toast("Đã xóa ghi chú.");}));}
+function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("noteForm").addEventListener("submit",e=>{e.preventDefault();appState.notes.push({id:Date.now().toString(36),title:document.getElementById("noteTitle").value.trim(),category:document.getElementById("noteCategory").value,content:document.getElementById("noteContent").value.trim(),time:new Date().toISOString()});appState.notes=appState.notes.slice(-150);saveState();e.target.reset();renderNotes();toast("Đã lưu ghi chú trên thiết bị.");});
+function terminalWrite(text){const o=document.getElementById("terminalOutput");o.textContent+=text+"\n";o.scrollTop=o.scrollHeight;}
+document.getElementById("terminalForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("terminalInput"),cmd=input.value.trim().toLowerCase();if(!cmd)return;terminalWrite("marketlab $ "+cmd);input.value="";switch(cmd){case"help":terminalWrite("Commands: help | status | show demo | open chart | open academy | mission list | clear");break;case"status":terminalWrite("Mode: EDUCATION / DEMO\nBUILD / XWorld: no verified source configured\nUSDT: no market feed configured\nStorage: local browser only\nTrading functions: unavailable");break;case"show demo":terminalWrite("Sample dataset: "+demoBars.length+" bars\nLatest close (simulated): "+fmt(demoBars[demoBars.length-1].close));break;case"open chart":openPage("chart");terminalWrite("Opened Chart Studio.");break;case"open academy":openPage("academy");terminalWrite("Opened Learning Academy.");break;case"mission list":terminalWrite(missions.map((m,i)=>(appState.missions[m[0]]?"[x] ":"[ ] ")+(i+1)+". "+m[1]).join("\n"));break;case"clear":document.getElementById("terminalOutput").textContent="MARKET LAB TERMINAL v1.0\n";break;default:terminalWrite("Unknown command. Type help. Only local learning commands are supported.");}}
+);
+document.getElementById("reducedMotion").checked=!!appState.reducedMotion;document.getElementById("reducedMotion").addEventListener("change",e=>{appState.reducedMotion=e.target.checked;saveState();document.documentElement.style.setProperty("--motion-duration",e.target.checked?"0s":".22s");toast("Đã lưu cài đặt.");});
+function exportData(){const payload={version:1,exportedAt:new Date().toISOString(),app:"CODEPATH MARKET LAB educational terminal",dataMode:"local demo only",state:appState};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="codepath-market-lab-backup.json";a.click();URL.revokeObjectURL(url);toast("Đã xuất bản sao JSON.");}
+document.getElementById("exportBackup").addEventListener("click",exportData);
+document.getElementById("importBackup").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{if(f.size>1_000_000)throw Error("Tệp quá lớn (tối đa 1 MB).");const data=JSON.parse(await f.text());if(!data||data.app!=="CODEPATH MARKET LAB educational terminal"||!data.state||typeof data.state!=="object")throw Error("Tệp không đúng định dạng backup.");if(!confirm("Nhập backup và thay thế dữ liệu Market Lab hiện tại?"))return;appState={...defaultState,...data.state,missions:data.state.missions||{},courses:data.state.courses||{},notes:Array.isArray(data.state.notes)?data.state.notes:[]};saveState();renderMissions();renderCourses();renderNotes();toast("Đã khôi phục backup.");}catch(err){toast(err.message||"Không thể nhập tệp.");}finally{e.target.value="";}});
+document.getElementById("resetMarketLab").addEventListener("click",()=>{if(!confirm("Xóa tiến độ khóa học, nhiệm vụ và ghi chú Market Lab trên thiết bị này? Learning Center 42 tuần vẫn được giữ nguyên."))return;appState=structuredClone(defaultState);saveState();renderMissions();renderCourses();renderNotes();toast("Đã đặt lại dữ liệu Market Lab.");});
+renderAllCharts();renderCourses();renderMissions();renderNotes();
+
+// Preserve the existing complete 42-week Learning Center and its progress logic.
 const phases=[
 {id:"python",title:"Chặng 1 · Python Foundation",range:"Tuần 1–8",icon:"🐍",weeks:[
 ["Làm quen Python và môi trường","Cài Python, PyCharm hoặc VS Code, interpreter, print(), comment, chạy tệp .py.",["Cài và kiểm tra Python bằng terminal.","Viết chương trình giới thiệu bản thân.","Thực hành print() và comment."],"Tạo 3 chương trình nhỏ: giới thiệu bản thân, lời chào và phép tính đơn giản.","Biết tạo, lưu và chạy một tệp Python."],
@@ -343,173 +700,6 @@ document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("B�
 document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("show"));
 document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active");document.getElementById("sidebar").classList.remove("show");}));
 renderCurriculum();
-
-/* DIGITAL SAFETY LAB — local-only data model */
-const labKeys={checks:"codepath_safety_url_checks",notes:"codepath_safety_notes",security:"codepath_safety_checklist",quiz:"codepath_safety_quiz_best"};
-function labRead(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||"null");return value===null?fallback:value;}catch(_){return fallback;}}
-function labWrite(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(_){showToast("Không thể lưu dữ liệu trong trình duyệt này.");}}
-let labChecks=labRead(labKeys.checks,[]),labNotes=labRead(labKeys.notes,[]),labSecurity=labRead(labKeys.security,{}),labQuizBest=Number(labRead(labKeys.quiz,0))||0;
-function labEsc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-function labDate(value){try{return new Date(value).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"});}catch(_){return "";}}
-function switchLabTab(name){document.querySelectorAll(".safety-tab[data-lab-tab]").forEach(btn=>btn.classList.toggle("active",btn.dataset.labTab===name));document.querySelectorAll(".lab-view").forEach(view=>view.classList.toggle("active",view.id==="lab-"+name));}
-document.querySelectorAll(".safety-tab[data-lab-tab]").forEach(btn=>btn.addEventListener("click",()=>switchLabTab(btn.dataset.labTab)));
-document.querySelectorAll("[data-open-tab]").forEach(btn=>btn.addEventListener("click",()=>switchLabTab(btn.dataset.openTab)));
-function labFlagList(raw){
- const flags=[];
- let url;
- try{url=new URL(raw);}catch(_){return ["Địa chỉ không đúng định dạng URL."];}
- if(url.protocol!=="https:")flags.push("Địa chỉ không dùng HTTPS.");
- if(url.username||url.password)flags.push("URL chứa phần username/password trước tên miền.");
- const host=url.hostname.toLowerCase();
- if(host.startsWith("xn--")||host.split(".").some(part=>part.startsWith("xn--")))flags.push("Tên miền có thành phần Punycode; cần kiểm tra ký tự hiển thị.");
- if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host))flags.push("Tên miền dùng địa chỉ IPv4 trực tiếp.");
- if(host.split(".").length>=5)flags.push("Tên miền có nhiều cấp subdomain.");
- if(host.length>55)flags.push("Tên miền dài bất thường; hãy đối chiếu chính tả.");
- if(url.port&&url.port!=="80"&&url.port!=="443")flags.push("URL dùng cổng không phổ biến.");
- if(/(?:login|signin|verify|claim|reward|bonus|support|recover|reset|airdrop|gift)/i.test(url.pathname+" "+url.search))flags.push("Đường dẫn hoặc tham số có từ khóa thường gặp trong trang yêu cầu đăng nhập/nhận thưởng; cần xác minh ngữ cảnh.");
- if(url.protocol!=="http:"&&url.protocol!=="https:")flags.push("Giao thức không phải HTTP/HTTPS.");
- return flags;
-}
-function renderLabChecks(){
- const history=document.getElementById("labCheckHistory"),count=document.getElementById("labCheckHistoryCount");
- count.textContent=labChecks.length+" RECORDS";
- if(!labChecks.length){history.innerHTML='<div class="lab-empty">Chưa có URL nào được kiểm tra.</div>';return;}
- history.innerHTML=labChecks.slice(0,8).map(item=>'<div class="lab-history-row"><div><b>'+labEsc(item.url)+'</b><small>'+labDate(item.createdAt)+' · '+item.flags.length+' dấu hiệu cần đối chiếu</small></div><span class="lab-badge">'+(item.flags.length?"CẦN XEM LẠI":"CHƯA XÁC MINH")+'</span></div>').join("");
-}
-function renderLabJournal(){
- const list=document.getElementById("journalList");
- document.getElementById("journalCount").textContent=labNotes.length+" NOTES";
- if(!labNotes.length){list.innerHTML='<div class="lab-empty">Chưa có ghi chú nào.</div>';return;}
- list.innerHTML=labNotes.slice().reverse().map(note=>'<article class="lab-history-row"><div style="min-width:0"><b>'+labEsc(note.title)+'</b><small>'+labEsc(note.type)+' · '+labDate(note.createdAt)+' · '+labEsc(note.statusLabel)+'</small>'+(note.url?'<p style="font-size:9px;color:#9edfcc;overflow-wrap:anywhere;margin:5px 0 0">'+labEsc(note.url)+'</p>':'')+(note.description?'<p style="font-size:10px;color:#a9b8d2;margin:5px 0 0;white-space:pre-wrap">'+labEsc(note.description)+'</p>':'')+'</div><button class="lab-button danger" type="button" data-delete-note="'+labEsc(note.id)+'">Xóa</button></article>').join("");
-}
-function renderLabAlerts(){
- const list=document.getElementById("alertList"),items=[];
- labChecks.filter(item=>item.flags.length).slice(0,6).forEach(item=>items.push({title:"URL cần đối chiếu",description:item.url+" · "+item.flags.length+" dấu hiệu cấu trúc",date:item.createdAt}));
- labNotes.filter(note=>note.status!=="closed").slice(-6).reverse().forEach(note=>items.push({title:note.title,description:note.type+" · "+note.statusLabel,date:note.createdAt}));
- items.sort((a,b)=>new Date(b.date)-new Date(a.date));
- document.getElementById("alertCount").textContent=items.length+" ITEMS";
- if(!items.length){list.innerHTML='<div class="lab-empty">Chưa có mục nào cần xem lại.</div>';return;}
- list.innerHTML=items.map(item=>'<div class="lab-feed-item"><span class="lab-feed-icon">⚑</span><div><b>'+labEsc(item.title)+'</b><p>'+labEsc(item.description)+'</p><p>'+labDate(item.date)+'</p></div></div>').join("");
-}
-function renderLabRecent(){
- const recent=document.getElementById("labRecent"),items=[];
- labChecks.slice(-4).forEach(item=>items.push({title:"Đã xem cấu trúc URL",description:item.url,date:item.createdAt,icon:"⌕"}));
- labNotes.slice(-4).forEach(item=>items.push({title:"Đã lưu ghi chú",description:item.title,date:item.createdAt,icon:"▤"}));
- items.sort((a,b)=>new Date(b.date)-new Date(a.date));
- document.getElementById("labActivityCount").textContent=items.length+" LOCAL EVENTS";
- if(!items.length){recent.innerHTML='<div class="lab-empty">Chưa có hoạt động. Bắt đầu bằng Link Inspector hoặc Incident Journal.</div>';return;}
- recent.innerHTML=items.slice(0,6).map(item=>'<div class="lab-feed-item"><span class="lab-feed-icon">'+item.icon+'</span><div><b>'+labEsc(item.title)+'</b><p>'+labEsc(item.description)+'</p><p>'+labDate(item.date)+'</p></div></div>').join("");
-}
-function renderLabStats(){
- const checked=Object.values(labSecurity).filter(Boolean).length;
- const pct=Math.round(checked/8*100);
- document.getElementById("labStatChecks").textContent=labChecks.length;
- document.getElementById("labStatNotes").textContent=labNotes.length;
- document.getElementById("labStatOpen").textContent=labNotes.filter(n=>n.status!=="closed").length+labChecks.filter(x=>x.flags.length).length;
- document.getElementById("labStatChecklist").textContent=pct+"%";
- document.getElementById("dataChecks").textContent=labChecks.length;
- document.getElementById("dataNotes").textContent=labNotes.length;
- document.getElementById("dataChecklist").textContent=checked+"/8";
- document.getElementById("securityProgressText").textContent=checked+" / 8 CHECKED";
- document.getElementById("securityProgressBar").style.width=pct+"%";
-}
-function renderLabAll(){renderLabChecks();renderLabJournal();renderLabAlerts();renderLabRecent();renderLabStats();}
-document.getElementById("urlCheckForm").addEventListener("submit",event=>{
- event.preventDefault();
- const raw=document.getElementById("labUrl").value.trim();
- let parsed;try{parsed=new URL(raw);if(!["https:","http:"].includes(parsed.protocol))throw new Error("protocol");}catch(_){showToast("Hãy nhập URL HTTP hoặc HTTPS hợp lệ.");return;}
- const flags=labFlagList(raw),record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),url:parsed.href,flags,createdAt:new Date().toISOString()};
- labChecks.push(record);labChecks=labChecks.slice(-100);labWrite(labKeys.checks,labChecks);
- const result=document.getElementById("urlCheckResult");result.classList.add("show");
- result.innerHTML='<div class="lab-result-title"><b>Kết quả kiểm tra cấu trúc</b><span class="lab-chip">'+(flags.length?flags.length+" DẤU HIỆU":"CHƯA XÁC MINH")+'</span></div><p style="font-size:10px;color:#c0cce2;overflow-wrap:anywhere;margin:8px 0">'+labEsc(parsed.href)+'</p>'+(flags.length?'<div class="lab-flags">'+flags.map(flag=>'<div class="lab-flag"><span>●</span><span>'+labEsc(flag)+'</span></div>').join("")+'</div>':'<div class="lab-note good" style="margin-top:9px">Không phát hiện dấu hiệu cấu trúc nổi bật theo các quy tắc cơ bản này. Điều đó KHÔNG chứng minh website an toàn.</div>')+'<p class="safety-disclaimer">Không truy cập website, không kiểm tra nội dung máy chủ, không tra cứu danh tiếng tên miền. Hãy xác minh độc lập qua nguồn chính thức.</p>';
- renderLabAll();showToast("Đã lưu kết quả kiểm tra trên thiết bị.");
-});
-document.getElementById("incidentForm").addEventListener("submit",event=>{
- event.preventDefault();
- const title=document.getElementById("incidentTitle").value.trim(),url=document.getElementById("incidentUrl").value.trim(),status=document.getElementById("incidentStatus").value;
- if(url){try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw new Error("protocol");}catch(_){showToast("URL ghi chú chưa hợp lệ.");return;}}
- const statusLabel=status==="closed"?"Đã xử lý":status==="watch"?"Đang theo dõi":"Cần xem lại";
- const note={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,type:document.getElementById("incidentType").value,url,description:document.getElementById("incidentNote").value.trim(),status,statusLabel,createdAt:new Date().toISOString()};
- labNotes.push(note);labNotes=labNotes.slice(-200);labWrite(labKeys.notes,labNotes);event.target.reset();renderLabAll();showToast("Đã lưu ghi chú.");
-});
-document.getElementById("journalList").addEventListener("click",event=>{
- const btn=event.target.closest("[data-delete-note]");if(!btn)return;
- labNotes=labNotes.filter(note=>note.id!==btn.dataset.deleteNote);labWrite(labKeys.notes,labNotes);renderLabAll();showToast("Đã xóa ghi chú.");
-});
-document.getElementById("securityChecklist").querySelectorAll("[data-security-check]").forEach(input=>{
- const id=input.dataset.securityCheck;input.checked=!!labSecurity[id];
- input.addEventListener("change",()=>{labSecurity[id]=input.checked;labWrite(labKeys.security,labSecurity);renderLabStats();});
-});
-document.getElementById("exportSafetyData").addEventListener("click",()=>{
- const payload={exportedAt:new Date().toISOString(),workspace:"CODEPATH Digital Safety Lab",storage:"local browser only",linkChecks:labChecks,incidentNotes:labNotes,securityChecklist:labSecurity,quizBest:labQuizBest};
- const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="codepath-digital-safety-export.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast("Đã tạo bản xuất JSON.");
-});
-document.getElementById("importSafetyDataInput").addEventListener("change",async event=>{
- const file=event.target.files&&event.target.files[0];if(!file)return;
- try{
-  if(file.size>2_000_000)throw new Error("Tệp sao lưu vượt quá 2 MB.");
-  const data=JSON.parse(await file.text());
-  if(!data||typeof data!=="object"||!Array.isArray(data.linkChecks)||!Array.isArray(data.incidentNotes)||!data.securityChecklist||typeof data.securityChecklist!=="object")throw new Error("Cấu trúc JSON không đúng định dạng sao lưu của Digital Safety Lab.");
-  if(!confirm("Nhập bản sao này và thay thế dữ liệu Digital Safety Lab đang lưu trên trình duyệt? Tiến độ Learning Center sẽ không bị thay đổi."))return;
-  labChecks=data.linkChecks.filter(x=>x&&typeof x.url==="string").slice(-100);
-  labNotes=data.incidentNotes.filter(x=>x&&typeof x.title==="string").slice(-200);
-  labSecurity={};for(let i=1;i<=8;i++)labSecurity[String(i)]=data.securityChecklist[String(i)]===true;
-  labQuizBest=Math.max(0,Math.min(3,Number(data.quizBest)||0));
-  labWrite(labKeys.checks,labChecks);labWrite(labKeys.notes,labNotes);labWrite(labKeys.security,labSecurity);labWrite(labKeys.quiz,labQuizBest);
-  document.querySelectorAll("[data-security-check]").forEach(input=>{input.checked=!!labSecurity[input.dataset.securityCheck];});
-  renderLabAll();renderSafetyQuiz();showToast("Đã nhập bản sao dữ liệu.");
- }catch(error){showToast(error&&error.message?error.message:"Không thể đọc tệp JSON.");}
- finally{event.target.value="";}
-});
-document.getElementById("refreshSafetyData").addEventListener("click",()=>{labChecks=labRead(labKeys.checks,[]);labNotes=labRead(labKeys.notes,[]);labSecurity=labRead(labKeys.security,{});renderLabAll();showToast("Đã làm mới thống kê.");});
-document.getElementById("clearSafetyData").addEventListener("click",()=>{
- if(!confirm("Xóa URL history, ghi chú và checklist của Safety Lab trên trình duyệt này? Tiến độ Learning Center sẽ được giữ nguyên."))return;
- labChecks=[];labNotes=[];labSecurity={};Object.values(labKeys).forEach(key=>localStorage.removeItem(key));
- document.querySelectorAll("[data-security-check]").forEach(input=>input.checked=false);
- document.getElementById("urlCheckResult").classList.remove("show");renderLabAll();showToast("Đã xóa dữ liệu Digital Safety Lab.");
-});
-renderLabAll();
-const safetyQuizItems=[
- {q:"Một tài khoản lạ tự nhận là nhân viên hỗ trợ và xin mã OTP. Bạn nên làm gì?",choices:["Gửi OTP để họ kiểm tra","Dừng trao đổi, không chia sẻ OTP và xác minh độc lập","Gửi ảnh chụp màn hình tài khoản"],answer:1,why:"Mã OTP là thông tin bí mật. Không chia sẻ mã xác thực hoặc mật khẩu với bất kỳ ai."},
- {q:"Bạn nhận được tin nhắn bất ngờ yêu cầu bấm liên kết để giữ tài khoản. Cách xử lý tốt nhất là gì?",choices:["Bấm ngay để tránh bị khóa","Chuyển tiếp cho bạn bè bấm thử","Không bấm; tự mở trang/dịch vụ qua địa chỉ đã biết và kiểm tra thông báo"],answer:2,why:"Không dùng liên kết trong tin nhắn bất ngờ. Hãy xác minh bằng kênh độc lập mà bạn tự tìm được."},
- {q:"Một người hứa tặng quà lớn nhưng yêu cầu bạn gửi thông tin cá nhân và hành động ngay. Bạn nên làm gì?",choices:["Dừng lại, không gửi dữ liệu và trao đổi với người lớn đáng tin cậy","Gửi trước một phần thông tin","Làm theo vì ưu đãi sắp hết hạn"],answer:0,why:"Lời hứa bất thường kèm áp lực thời gian là lý do để dừng lại, xác minh và nhờ người đáng tin cậy hỗ trợ."}
-];
-let safetyQuizIndex=0,safetyQuizScore=0,safetyQuizAnswered=false;
-function renderSafetyQuiz(){
- const question=document.getElementById("quizQuestion"),choices=document.getElementById("quizChoices"),feedback=document.getElementById("quizFeedback"),next=document.getElementById("quizNext");
- document.getElementById("quizBest").textContent="Điểm tốt nhất: "+labQuizBest+"/3";
- if(safetyQuizIndex>=safetyQuizItems.length){
-  document.getElementById("quizProgress").textContent="Đã hoàn thành";
-  question.textContent="Bạn đạt "+safetyQuizScore+"/3 câu đúng.";
-  choices.innerHTML="";
-  feedback.className="quiz-feedback "+(safetyQuizScore===3?"good":"");
-  feedback.textContent=safetyQuizScore===3?"Xuất sắc! Hãy tiếp tục duy trì các thói quen an toàn.":"Hãy xem lại Threat Library rồi thử lại để ghi nhớ các nguyên tắc.";
-  next.disabled=false;next.textContent="↻ Làm lại bài kiểm tra";return;
- }
- const item=safetyQuizItems[safetyQuizIndex];
- document.getElementById("quizProgress").textContent="Câu "+(safetyQuizIndex+1)+" / "+safetyQuizItems.length;
- question.textContent=item.q;
- choices.innerHTML=item.choices.map((choice,i)=>'<button type="button" class="quiz-choice" data-quiz-choice="'+i+'">'+labEsc(choice)+'</button>').join("");
- feedback.className="quiz-feedback";feedback.textContent="Chọn một phương án để xem giải thích.";
- next.disabled=true;next.textContent=safetyQuizIndex===safetyQuizItems.length-1?"Xem kết quả":"Câu tiếp theo →";
-}
-document.getElementById("quizChoices").addEventListener("click",event=>{
- const button=event.target.closest("[data-quiz-choice]");if(!button||safetyQuizAnswered||safetyQuizIndex>=safetyQuizItems.length)return;
- safetyQuizAnswered=true;const item=safetyQuizItems[safetyQuizIndex],selected=Number(button.dataset.quizChoice),correct=selected===item.answer;
- if(correct)safetyQuizScore++;
- document.querySelectorAll(".quiz-choice").forEach(choice=>{choice.disabled=true;const n=Number(choice.dataset.quizChoice);if(n===item.answer)choice.classList.add("correct");else if(n===selected)choice.classList.add("incorrect");});
- const feedback=document.getElementById("quizFeedback");feedback.className="quiz-feedback "+(correct?"good":"warn");feedback.textContent=(correct?"Chính xác. ":"Chưa đúng. ")+item.why;
- document.getElementById("quizNext").disabled=false;
-});
-document.getElementById("quizNext").addEventListener("click",()=>{
- if(safetyQuizIndex>=safetyQuizItems.length){safetyQuizIndex=0;safetyQuizScore=0;safetyQuizAnswered=false;renderSafetyQuiz();return;}
- if(!safetyQuizAnswered)return;
- safetyQuizIndex++;safetyQuizAnswered=false;
- if(safetyQuizIndex>=safetyQuizItems.length){if(safetyQuizScore>labQuizBest){labQuizBest=safetyQuizScore;labWrite(labKeys.quiz,labQuizBest);}}
- renderSafetyQuiz();
-});
-renderSafetyQuiz();
-
 </script>
-</body></html>
+</body>
+</html>
