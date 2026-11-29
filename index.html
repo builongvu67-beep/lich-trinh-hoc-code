@@ -317,6 +317,10 @@ a{color:inherit;text-decoration:none}
 @media(max-width:900px){.stock-analytics-panel .analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:780px){.stock-terminal-toolbar{align-items:flex-start}.stock-select-tools{max-width:none;width:100%;min-width:100%}.tv-quote-host{min-height:390px}.tv-quote-host .tradingview-widget-container{height:440px}.stock-import-row{align-items:stretch}.stock-import-actions{width:100%}}
 @media(max-width:520px){.stock-analytics-panel .analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stock-import-actions button{flex:1}}
+#overviewWatchlistRows .asset-row{min-width:0}
+#overviewWatchlistRows .asset-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#overviewWatchlistRows .asset-copy small{line-height:1.45}
+#overviewWatchlistRows .watch-toggle{flex:none}
 </style>
 </head>
 <body>
@@ -402,13 +406,12 @@ a{color:inherit;text-decoration:none}
         </div>
       </div>
       <div class="panel-app panel-pad">
-        <div class="panel-head"><h3>WATCHLIST STATUS</h3><small>SOURCE CHECK</small></div>
-        <div class="asset-list">
-          <div class="asset-row"><span class="asset-symbol">ML</span><span class="asset-copy"><b>Market Lab Index</b><small>Sample dataset · chart available</small></span><span class="asset-price"><b>DEMO</b><small>SIMULATED</small></span></div>
-          <div class="asset-row asset-disabled"><span class="asset-symbol">VN</span><span class="asset-copy"><b>Vietnam Stock Universe</b><small>23 mã tham khảo · mở Asset Directory</small></span><span class="asset-price"><b>23</b><small>REFERENCE</small></span></div>
-          <div class="asset-row asset-disabled"><span class="asset-symbol">US</span><span class="asset-copy"><b>U.S. Stock Universe</b><small>11 mã tham khảo · mở Asset Directory</small></span><span class="asset-price"><b>11</b><small>REFERENCE</small></span></div>
+        <div class="panel-head"><h3>MY WATCHLIST</h3><small id="overviewWatchlistCount">0 SYMBOLS</small></div>
+        <div class="asset-list" id="overviewWatchlistRows">
+          <div class="callout">Watchlist đang trống. Vào <b>Asset Directory</b>, tìm mã cổ phiếu rồi bấm ☆ để thêm vào đây.</div>
         </div>
-        <div class="alert-note" style="margin-top:10px">ⓘ Không tự lấy giá từ trang không rõ nguồn. Chỉ hiển thị số liệu khi có nguồn dữ liệu hợp lệ, có thể kiểm chứng và được phép sử dụng.</div>
+        <button class="btn-app" style="margin-top:10px;width:100%" data-page-link="assets">Mở Stock Directory →</button>
+        <div class="alert-note" style="margin-top:10px">ⓘ Giá và lịch sử chỉ xuất hiện khi nguồn dữ liệu tương ứng được kết nối. Không hiển thị số giả hoặc dùng dữ liệu DEMO làm báo giá.</div>
       </div>
     </div>
   </div>
@@ -1049,6 +1052,15 @@ function populateTradingViewSymbols(){
  select.value="FPT";
  renderStockAnalytics();
 }
+function renderOverviewWatchlist(){
+ const host=document.getElementById("overviewWatchlistRows");
+ if(!host)return;
+ const count=document.getElementById("overviewWatchlistCount");
+ const saved=stockUniverse.filter(stock=>appState.watchlist.includes(stock.symbol));
+ if(count)count.textContent=saved.length+" SYMBOL"+(saved.length===1?"":"S");
+ if(!saved.length){host.innerHTML='<div class="callout">Watchlist đang trống. Vào <b>Asset Directory</b>, tìm mã cổ phiếu rồi bấm ☆ để thêm vào đây.</div>';return;}
+ host.innerHTML=saved.map(stock=>'<div class="asset-row"><span class="asset-symbol">'+stock.symbol.slice(0,3)+'</span><span class="asset-copy"><b>'+stock.symbol+' · '+stock.name+'</b><small>'+(stock.market==="VN"?"Việt Nam":"Hoa Kỳ")+' · '+stock.exchange+' · '+stock.sector+'</small></span><span class="asset-price"><b>VIEW</b><small>QUOTE</small></span><button class="watch-toggle" data-open-overview-stock="'+stock.symbol+'" title="Mở quote và biểu đồ '+stock.symbol+'">↗</button></div>').join("");
+}
 function renderInstrumentDirectory(){
  const rows=document.getElementById("instrumentRows");if(!rows)return;
  const query=(document.getElementById("instrumentSearch").value||"").trim().toLowerCase();
@@ -1080,11 +1092,18 @@ document.getElementById("instrumentFilters").addEventListener("click",event=>{
 });
 document.getElementById("instrumentRows").addEventListener("click",event=>{const selectButton=event.target.closest("[data-select-stock]");if(selectButton){const picker=document.getElementById("liveSymbolSelect");picker.value=selectButton.dataset.selectStock;loadTradingViewQuote();document.getElementById("tvSymbolInfoWidget").scrollIntoView({behavior:"smooth",block:"start"});return;}toggleWatchlistClick(event);});
 document.getElementById("watchlistRows").addEventListener("click",toggleWatchlistClick);
+document.getElementById("overviewWatchlistRows").addEventListener("click",event=>{
+ const button=event.target.closest("[data-open-overview-stock]");if(!button)return;
+ const picker=document.getElementById("liveSymbolSelect");
+ picker.value=button.dataset.openOverviewStock;
+ openPage("assets");
+});
+
 function toggleWatchlistClick(event){
  const button=event.target.closest("[data-watch-symbol]");if(!button)return;
  const symbol=button.dataset.watchSymbol;
  appState.watchlist=appState.watchlist.includes(symbol)?appState.watchlist.filter(x=>x!==symbol):[...appState.watchlist,symbol];
- saveState();renderInstrumentDirectory();toast(appState.watchlist.includes(symbol)?"Đã thêm "+symbol+" vào watchlist.":"Đã bỏ "+symbol+" khỏi watchlist.");
+ saveState();renderInstrumentDirectory();renderOverviewWatchlist();toast(appState.watchlist.includes(symbol)?"Đã thêm "+symbol+" vào watchlist.":"Đã bỏ "+symbol+" khỏi watchlist.");
 }
 
 
@@ -1235,7 +1254,7 @@ function exportData(){const payload={version:2,exportedAt:new Date().toISOString
 document.getElementById("exportBackup").addEventListener("click",exportData);
 document.getElementById("importBackup").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{if(f.size>4_000_000)throw Error("Tệp quá lớn (tối đa 4 MB).");const data=JSON.parse(await f.text());if(!data||data.app!=="CODEPATH MARKET LAB educational terminal"||!data.state||typeof data.state!=="object")throw Error("Tệp không đúng định dạng backup.");if(!confirm("Nhập backup và thay thế dữ liệu Market Lab hiện tại?"))return;appState={...defaultState,...data.state,missions:data.state.missions||{},courses:data.state.courses||{},watchlist:Array.isArray(data.state.watchlist)?data.state.watchlist:[],notes:Array.isArray(data.state.notes)?data.state.notes:[]};stockHistoryBySymbol=data.stockHistory&&typeof data.stockHistory==="object"?data.stockHistory:{};stockHistoryMeta=data.stockHistoryMeta&&typeof data.stockHistoryMeta==="object"?data.stockHistoryMeta:{};saveState();saveStockHistory();saveStockHistoryMeta();renderMissions();renderCourses();renderNotes();renderInstrumentDirectory();renderStockAnalytics();toast("Đã khôi phục backup gồm cả lịch sử dữ liệu mã cổ phiếu.");}catch(err){toast(err.message||"Không thể nhập tệp.");}finally{e.target.value="";}});
 document.getElementById("resetMarketLab").addEventListener("click",()=>{if(!confirm("Xóa tiến độ khóa học, nhiệm vụ, ghi chú và lịch sử CSV Market Lab trên thiết bị này? Learning Center 42 tuần vẫn được giữ nguyên."))return;appState=structuredClone(defaultState);stockHistoryBySymbol={};stockHistoryMeta={};saveState();saveStockHistory();saveStockHistoryMeta();renderMissions();renderCourses();renderNotes();renderInstrumentDirectory();renderStockAnalytics();toast("Đã đặt lại dữ liệu Market Lab.");});
-renderAllCharts();renderCourses();renderMissions();renderNotes();renderInstrumentDirectory();populateTradingViewSymbols();
+renderAllCharts();renderCourses();renderMissions();renderNotes();renderInstrumentDirectory();renderOverviewWatchlist();populateTradingViewSymbols();
 
 // Preserve the existing complete 42-week Learning Center and its progress logic.
 const phases=[
