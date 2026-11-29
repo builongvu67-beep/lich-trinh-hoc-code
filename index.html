@@ -284,6 +284,39 @@ a{color:inherit;text-decoration:none}
 .analytics-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:13px;margin-top:13px;border-top:1px solid #1c2d47;color:#7186a5;font-size:8px}
 @media(max-width:950px){.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.analytics-grid{grid-template-columns:1fr 1fr}.analytics-card{padding:10px}.analytics-card strong{font-size:16px}.tv-quote-host{min-height:410px}.tv-quote-host .tradingview-widget-container{height:440px}}
+
+.stock-terminal-panel{overflow:hidden}
+.stock-terminal-toolbar{align-items:center;flex-wrap:wrap}
+.stock-select-tools{margin:0;max-width:390px;flex:1;min-width:250px}
+.stock-select-tools .select-app{min-width:0;flex:1}
+.stock-quote-info{padding:12px 15px 4px;border-bottom:1px solid #182944;background:linear-gradient(90deg,#101d32,#0a1527)}
+.stock-provider-label{display:flex;align-items:center;gap:7px;color:#7f96b5;font-size:8px;font-weight:950;letter-spacing:1.2px;margin-bottom:8px}
+.stock-provider-label .live-dot{background:#d5b65a;box-shadow:0 0 8px #d5b65a}
+.tv-symbol-info-host{min-height:94px;width:100%;overflow:hidden}
+.tv-symbol-info-host .tradingview-widget-container{width:100%;min-height:90px}
+.tv-symbol-info-host .tradingview-widget-container__widget{width:100%}
+.tv-quote-host{min-height:450px;background:#07101e}
+.tv-quote-host .tradingview-widget-container{width:100%;height:520px}
+.tv-quote-host .tradingview-widget-container__widget{width:100%;height:calc(100% - 30px)}
+.tv-quote-host iframe{width:100%!important}
+.stock-analytics-panel{position:relative;overflow:hidden;background:radial-gradient(ellipse at 95% 0%,#3e2a682c,transparent 40%),linear-gradient(145deg,#0d192d,#091321)}
+.stock-analytics-panel:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#43e1d1,#7e7cff,#f05bbd)}
+.stock-analytics-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stock-import-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #1d2f49;border-bottom:1px solid #1d2f49;margin-top:12px}
+.stock-import-input{min-width:250px;flex:1}
+.stock-import-input small{display:block;color:#7388a8;font-size:8px;line-height:1.6;margin-top:5px}
+.stock-import-actions{display:flex;gap:7px;flex-wrap:wrap}
+.stock-import-actions button{font-size:9px}
+.stock-analytics-panel .analytics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stock-analytics-panel .analytics-card{min-height:105px}
+.stock-analytics-panel .analytics-card.high{border-top:2px solid #ff5ac7}
+.stock-analytics-panel .analytics-card.low{border-top:2px solid #47dfb5}
+.stock-analytics-panel .analytics-card.average{border-top:2px solid #f0d75d}
+.stock-analytics-panel .analytics-card strong{font-variant-numeric:tabular-nums}
+.stock-analytics-panel .analytics-empty{grid-column:1/-1}
+@media(max-width:900px){.stock-analytics-panel .analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.stock-terminal-toolbar{align-items:flex-start}.stock-select-tools{max-width:none;width:100%;min-width:100%}.tv-quote-host{min-height:390px}.tv-quote-host .tradingview-widget-container{height:440px}.stock-import-row{align-items:stretch}.stock-import-actions{width:100%}}
+@media(max-width:520px){.stock-analytics-panel .analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stock-import-actions button{flex:1}}
 </style>
 </head>
 <body>
@@ -419,7 +452,7 @@ a{color:inherit;text-decoration:none}
     <div class="instrument-summary-card"><span>VIỆT NAM</span><b id="vnStockCount">23</b><small>Mã tham khảo</small></div>
     <div class="instrument-summary-card"><span>HOA KỲ</span><b id="usStockCount">11</b><small>Mã tham khảo</small></div>
     <div class="instrument-summary-card"><span>WATCHLIST</span><b id="watchlistCount">0</b><small>Đã lưu trên thiết bị</small></div>
-    <div class="instrument-summary-card"><span>LIVE FEEDS</span><b>0</b><small>Nguồn giá chưa kết nối</small></div>
+    <div class="instrument-summary-card"><span>API FEEDS</span><b>0</b><small>Nguồn giá chưa kết nối</small></div>
   </div>
   <div class="panel-app panel-pad" style="margin-top:12px">
     <div class="panel-head"><h3>STOCK UNIVERSE</h3><small>34 SYMBOLS · REFERENCE ONLY</small></div>
@@ -430,20 +463,48 @@ a{color:inherit;text-decoration:none}
     <div class="table-wrap"><table class="data-table instrument-table" style="min-width:730px"><thead><tr><th>MÃ / DOANH NGHIỆP</th><th>THỊ TRƯỜNG</th><th>SÀN</th><th>GIÁ</th><th>TRẠNG THÁI NGUỒN</th><th>LƯU</th></tr></thead><tbody id="instrumentRows"></tbody></table></div>
     <div id="instrumentEmpty" class="callout" style="display:none;margin-top:12px">Không tìm thấy mã phù hợp.</div>
   </div>
-  <div class="panel-app chart-panel" style="margin-top:12px">
-    <div class="chart-toolbar">
-      <div class="chart-title-wrap"><span class="instrument-mark">TV</span><span class="instrument-name"><b>MARKET QUOTE VIEWER</b><small>TRADINGVIEW EMBED · DELAYED DATA</small></span><span class="demo-badge">EXTERNAL FEED</span></div>
-      <div class="instrument-tools" style="margin:0;max-width:380px;flex:1">
+  <div class="panel-app chart-panel stock-terminal-panel" style="margin-top:12px">
+    <div class="chart-toolbar stock-terminal-toolbar">
+      <div class="chart-title-wrap"><span class="instrument-mark">ML</span><span class="instrument-name"><b>QUOTE & CHART TERMINAL</b><small id="selectedStockLabel">Chọn một mã để xem thông tin thị trường</small></span><span class="demo-badge">DELAYED MARKET DATA</span></div>
+      <div class="instrument-tools stock-select-tools">
         <select class="select-app" id="liveSymbolSelect" aria-label="Chọn mã cổ phiếu"></select>
-        <button class="btn-app primary" id="loadLiveQuote">Load quote</button>
+        <button class="btn-app primary" id="loadLiveQuote">Tải dữ liệu</button>
       </div>
     </div>
-    <div class="tv-quote-host" id="tvQuoteWidget">
-      <div class="callout">Chọn một mã cổ phiếu để tải bảng giá và biểu đồ từ TradingView.</div>
+    <div class="stock-quote-info">
+      <div class="stock-provider-label"><span class="live-dot"></span> SYMBOL OVERVIEW · TRADINGVIEW</div>
+      <div id="tvSymbolInfoWidget" class="tv-symbol-info-host"><div class="callout">Chọn mã cổ phiếu để tải giá và thông tin doanh nghiệp từ nhà cung cấp.</div></div>
     </div>
-    <div class="chart-foot"><span>PROVIDER: TRADINGVIEW</span><span>DELAY DEPENDS ON EXCHANGE</span><span>NO RAW DATA API ACCESS</span></div>
-    <div class="callout" id="tvQuoteStatus" style="margin:10px 12px">Dữ liệu nhúng có thể bị trễ theo quy định từng sàn. Với HOSE/HNX, TradingView ghi nhận dữ liệu miễn phí trễ 15 phút. Widget không cung cấp dữ liệu thô cho bộ tính thống kê của ứng dụng.</div>
+    <div class="tv-quote-host" id="tvQuoteWidget">
+      <div class="callout">Biểu đồ sẽ xuất hiện sau khi chọn mã cổ phiếu.</div>
+    </div>
+    <div class="chart-foot"><span>PROVIDER: TRADINGVIEW</span><span>DELAYED DATA · DEPENDS ON EXCHANGE</span><span>WIDGET DATA IS NOT EXTRACTABLE</span></div>
+    <div class="callout" id="tvQuoteStatus" style="margin:10px 12px">Dữ liệu TradingView trên website là dữ liệu trễ, không phải realtime. Widget không có API để ứng dụng đọc OHLCV bên trong. Thống kê ở phần dưới sẽ tính từ tệp CSV bạn nhập cho đúng mã đang chọn.</div>
   </div>
+  <section class="panel-app panel-pad stock-analytics-panel" id="stockAnalyticsPanel" style="margin-top:12px">
+    <div class="stock-analytics-heading">
+      <div><div class="page-eyebrow">PER-SYMBOL HISTORY · DATA ANALYTICS</div><h2 class="analytics-heading">Phân tích cao · thấp · trung bình</h2><p class="page-subtitle">Nhập lịch sử OHLCV của mã đang chọn. Dữ liệu được kiểm tra, lưu riêng theo mã và dùng để tính thống kê trong từng khoảng thời gian.</p></div>
+      <span class="pro-mark">ADVANCED ANALYTICS</span>
+    </div>
+    <div class="stock-import-row">
+      <div class="stock-import-input">
+        <label class="field-app"><span>FILE LỊCH SỬ (CSV)</span><input id="stockHistoryFile" class="input-app" type="file" accept=".csv,text/csv"></label>
+        <small>Định dạng: time,open,high,low,close,volume · tối đa 1 MB · cột time cần có ngày giờ</small>
+      </div>
+      <div class="stock-import-actions">
+        <button class="btn-app primary" id="importStockHistory">Kiểm tra & lưu dữ liệu</button>
+        <button class="btn-app" id="downloadStockTemplate">Tải CSV mẫu</button>
+        <button class="btn-app ghost" id="clearStockHistory">Xóa dữ liệu mã này</button>
+      </div>
+    </div>
+    <div id="stockHistoryStatus" class="callout">Chưa nhập dữ liệu lịch sử cho mã này. Widget giá phía trên không thể tự cấp dữ liệu thô cho bộ thống kê.</div>
+    <div class="analytics-periods" id="stockAnalyticsPeriods">
+      <button class="range-btn active" data-stock-period="ALL">ALL</button><button class="range-btn" data-stock-period="24H">24H</button><button class="range-btn" data-stock-period="1W">1W</button><button class="range-btn" data-stock-period="1M">1M</button><button class="range-btn" data-stock-period="6M">6M</button><button class="range-btn" data-stock-period="1Y">1Y</button><button class="range-btn" data-stock-period="2Y">2Y</button>
+    </div>
+    <div class="analytics-meta" id="stockAnalyticsMeta">Đang chờ CSV OHLCV.</div>
+    <div class="analytics-grid" id="stockAnalyticsGrid"><div class="analytics-empty">Chưa có dữ liệu để tính Highest, Lowest, Average và các chỉ số nâng cao.</div></div>
+    <div class="analytics-foot"><span id="stockAnalyticsMethod">Highest = max(high) · Lowest = min(low) · Average = mean(close).</span><button class="btn-app" id="exportStockAnalytics" disabled>↓ Xuất báo cáo JSON</button></div>
+  </section>
   <div class="two-col" style="margin-top:12px">
     <div class="panel-app panel-pad"><div class="panel-head"><h3>WATCHLIST CỦA BẠN</h3><small>LOCAL STORAGE</small></div><div id="watchlistRows" class="asset-list"><div class="callout">Chưa lưu mã nào. Chọn ☆ trong danh mục để thêm vào watchlist.</div></div></div>
     <div class="panel-app panel-pad"><div class="panel-head"><h3>DATA PROVIDER READINESS</h3><small>FUTURE INTEGRATION</small></div><div class="data-list">
@@ -620,7 +681,7 @@ $ status
 Mode: DEMO
 Source: deterministic local sample
 Stock universe: 34 reference symbols
-Live stock feed: not connected
+TradingView widget: delayed data · raw market API: not connected
 
 </div>
       <form class="terminal-form" id="terminalForm"><span>marketlab $</span><input id="terminalInput" autocomplete="off" placeholder="help" aria-label="Nhập lệnh"><button class="btn-app" type="submit">Run</button></form>
@@ -778,24 +839,191 @@ const stockUniverse=[
 {symbol:"AMD",name:"Advanced Micro Devices",market:"US",exchange:"NASDAQ",tvSymbol:"NASDAQ:AMD",currency:"USD",sector:"Semiconductors"},
 {symbol:"MA",name:"Mastercard Inc.",market:"US",exchange:"NYSE",tvSymbol:"NYSE:MA",currency:"USD",sector:"Payments"}
 ];
+const STOCK_HISTORY_KEY="market_lab_stock_history_v1";
+let stockHistoryBySymbol=readStockHistory();
+let stockAnalyticsPeriod="ALL";
+let stockAnalyticsReport=null;
+function readStockHistory(){
+ try{const parsed=JSON.parse(localStorage.getItem(STOCK_HISTORY_KEY)||"{}");return parsed&&typeof parsed==="object"?parsed:{};}
+ catch(error){return {};}
+}
+function saveStockHistory(){
+ try{localStorage.setItem(STOCK_HISTORY_KEY,JSON.stringify(stockHistoryBySymbol));}
+ catch(error){toast("Không đủ dung lượng lưu lịch sử. Hãy xuất báo cáo hoặc giảm số dòng CSV.");}
+}
+function getSelectedStock(){
+ const symbol=document.getElementById("liveSymbolSelect")?.value;
+ return stockUniverse.find(stock=>stock.symbol===symbol)||null;
+}
+function formatStockNumber(value){
+ if(!Number.isFinite(value))return "—";
+ return new Intl.NumberFormat("vi-VN",{maximumFractionDigits:6}).format(value);
+}
+function formatStockTime(value){
+ const parsed=Date.parse(value);
+ return Number.isFinite(parsed)?new Date(parsed).toLocaleString("vi-VN",{dateStyle:"medium",timeStyle:"short"}):String(value||"Không rõ");
+}
+function calculateStockReport(rows,period){
+ let selected=rows.slice();
+ let periodLabel="Toàn bộ lịch sử đã nhập";
+ if(period!=="ALL"){
+  const duration=periodMillis[period];
+  const withTime=selected.map(row=>({row,time:Date.parse(row.time)})).filter(entry=>Number.isFinite(entry.time));
+  if(!withTime.length)return {error:"Cột time cần chứa ngày/giờ hợp lệ để lọc theo kỳ."};
+  const latest=Math.max(...withTime.map(entry=>entry.time));
+  const cutoff=latest-duration;
+  selected=withTime.filter(entry=>entry.time>=cutoff).map(entry=>entry.row);
+  periodLabel=period+" tính lùi từ "+formatStockTime(latest);
+ }
+ if(!selected.length)return {error:"Không có bản ghi trong khoảng thời gian này."};
+ const highest=selected.reduce((best,row)=>row.high>best.high?row:best,selected[0]);
+ const lowest=selected.reduce((best,row)=>row.low<best.low?row:best,selected[0]);
+ const closeValues=selected.map(row=>row.close).sort((a,b)=>a-b);
+ const mean=closeValues.reduce((sum,value)=>sum+value,0)/closeValues.length;
+ const mid=Math.floor(closeValues.length/2);
+ const median=closeValues.length%2?closeValues[mid]:(closeValues[mid-1]+closeValues[mid])/2;
+ const variance=closeValues.reduce((sum,value)=>sum+Math.pow(value-mean,2),0)/closeValues.length;
+ const volume=selected.reduce((sum,row)=>sum+row.volume,0)/selected.length;
+ const latestCandidates=selected.map(row=>({row,time:Date.parse(row.time)})).filter(entry=>Number.isFinite(entry.time));
+ const latestRow=latestCandidates.length?latestCandidates.reduce((best,entry)=>entry.time>best.time?entry:best,latestCandidates[0]).row:selected[selected.length-1];
+ return {
+  period,periodLabel,count:selected.length,highest:highest.high,highestTime:highest.time,
+  lowest:lowest.low,lowestTime:lowest.time,averageClose:mean,medianClose:median,
+  range:highest.high-lowest.low,averageVolume:volume,stdev:Math.sqrt(variance),
+  latestClose:latestRow.close,latestTime:latestRow.time,
+  source:"CSV lịch sử người dùng nhập",symbol:getSelectedStock()?.symbol||""
+ };
+}
+function renderStockAnalytics(){
+ const grid=document.getElementById("stockAnalyticsGrid");
+ if(!grid)return;
+ const stock=getSelectedStock();
+ const status=document.getElementById("stockHistoryStatus");
+ const meta=document.getElementById("stockAnalyticsMeta");
+ const exportButton=document.getElementById("exportStockAnalytics");
+ const rows=stock?stockHistoryBySymbol[stock.symbol]:null;
+ if(!stock){grid.innerHTML='<div class="analytics-empty">Chưa chọn mã cổ phiếu.</div>';return;}
+ if(!Array.isArray(rows)||!rows.length){
+  grid.innerHTML='<div class="analytics-empty">Chưa có lịch sử CSV cho '+escapeHtml(stock.symbol)+'. Hãy chọn file OHLCV của mã này để tính thống kê.</div>';
+  meta.textContent="Nguồn thống kê: chưa có.";
+  status.textContent="Chưa lưu lịch sử cho "+stock.symbol+". Giá/biểu đồ TradingView ở phía trên là widget riêng và không thể tự truyền dữ liệu vào thống kê.";
+  exportButton.disabled=true;stockAnalyticsReport=null;return;
+ }
+ const report=calculateStockReport(rows,stockAnalyticsPeriod);
+ if(report.error){
+  grid.innerHTML='<div class="analytics-empty">'+escapeHtml(report.error)+'</div>';
+  meta.textContent="Không thể tính thống kê cho kỳ đã chọn.";
+  exportButton.disabled=true;stockAnalyticsReport=null;return;
+ }
+ stockAnalyticsReport=report;exportButton.disabled=false;
+ meta.textContent=stock.symbol+" · "+report.count+" nến · "+report.periodLabel+" · Lưu trên thiết bị này.";
+ status.textContent="Đã nạp "+rows.length+" dòng hợp lệ cho "+stock.symbol+". Thống kê tính từ CSV, không phải dữ liệu đọc từ widget.";
+ const cards=[
+  ["high","HIGHEST HIGH",formatStockNumber(report.highest),"Thời điểm: "+formatStockTime(report.highestTime),"Max(high)"],
+  ["low","LOWEST LOW",formatStockNumber(report.lowest),"Thời điểm: "+formatStockTime(report.lowestTime),"Min(low)"],
+  ["average","AVERAGE CLOSE",formatStockNumber(report.averageClose),"Trung bình "+report.count+" giá đóng cửa","Mean(close)"],
+  ["","MEDIAN CLOSE",formatStockNumber(report.medianClose),"Trung vị close","Median(close)"],
+  ["","PRICE RANGE",formatStockNumber(report.range),"Biên độ High − Low","Tổng biên độ trong kỳ"],
+  ["","AVERAGE VOLUME",formatStockNumber(report.averageVolume),"Volume trung bình mỗi nến","Theo đơn vị của file"],
+  ["","STD. DEVIATION",formatStockNumber(report.stdev),"Độ lệch chuẩn close","Độ phân tán trong kỳ"],
+  ["","LATEST CLOSE",formatStockNumber(report.latestClose),"Thời điểm: "+formatStockTime(report.latestTime),"Bản ghi cuối theo thời gian"]
+ ];
+ grid.innerHTML=cards.map(card=>'<article class="analytics-card '+card[0]+'"><span>'+card[1]+'</span><strong>'+card[2]+'</strong><small>'+escapeHtml(card[3])+'</small><em>'+card[4]+'</em></article>').join("");
+}
+function importStockHistory(){
+ const fileInput=document.getElementById("stockHistoryFile");
+ const stock=getSelectedStock();
+ const status=document.getElementById("stockHistoryStatus");
+ if(!stock){status.textContent="Hãy chọn một mã cổ phiếu trước.";return;}
+ const file=fileInput.files&&fileInput.files[0];
+ if(!file){status.textContent="Hãy chọn file CSV trước khi nhập.";return;}
+ if(file.size>1_000_000){status.textContent="File vượt giới hạn 1 MB.";return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const rows=parseCsv(String(reader.result||""));
+   const dated=rows.map(row=>Date.parse(row.time));
+   if(dated.some(value=>!Number.isFinite(value)))throw new Error("Mọi giá trị time phải là ngày giờ hợp lệ, ví dụ 2026-11-29T09:00:00+07:00.");
+   rows.sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+   if(rows.length>3000)throw new Error("Tối đa 3.000 nến cho mỗi mã trong bản lưu cục bộ.");
+   stockHistoryBySymbol[stock.symbol]=rows;
+   saveStockHistory();
+   stockAnalyticsPeriod="ALL";
+   document.querySelectorAll("[data-stock-period]").forEach(button=>button.classList.toggle("active",button.dataset.stockPeriod==="ALL"));
+   renderStockAnalytics();
+   toast("Đã lưu "+rows.length+" nến cho "+stock.symbol+".");
+  }catch(error){status.textContent="Không thể nhập CSV: "+(error.message||"Định dạng không hợp lệ.");}
+ };
+ reader.onerror=()=>{status.textContent="Không đọc được file CSV."};
+ reader.readAsText(file);
+}
+document.getElementById("importStockHistory").addEventListener("click",importStockHistory);
+document.getElementById("stockAnalyticsPeriods").addEventListener("click",event=>{
+ const button=event.target.closest("[data-stock-period]");if(!button)return;
+ stockAnalyticsPeriod=button.dataset.stockPeriod;
+ document.querySelectorAll("[data-stock-period]").forEach(item=>item.classList.toggle("active",item===button));
+ renderStockAnalytics();
+});
+document.getElementById("exportStockAnalytics").addEventListener("click",()=>{
+ if(!stockAnalyticsReport)return;
+ const payload={generatedAt:new Date().toISOString(),notice:"Statistics are computed from the user-imported OHLCV CSV. TradingView widgets are displayed separately and are not parsed.",...stockAnalyticsReport};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="market-lab-"+stockAnalyticsReport.symbol+"-analytics.json";link.click();URL.revokeObjectURL(url);
+ toast("Đã xuất báo cáo thống kê.");
+});
+document.getElementById("clearStockHistory").addEventListener("click",()=>{
+ const stock=getSelectedStock();if(!stock)return;
+ if(!confirm("Xóa lịch sử CSV đã lưu cho "+stock.symbol+" trên thiết bị này?"))return;
+ delete stockHistoryBySymbol[stock.symbol];saveStockHistory();renderStockAnalytics();toast("Đã xóa lịch sử "+stock.symbol+".");
+});
+document.getElementById("downloadStockTemplate").addEventListener("click",()=>{
+ const csv="time,open,high,low,close,volume\n2026-11-24T09:00:00+07:00,100,105,98,103,1200\n2026-11-25T09:00:00+07:00,103,108,101,106,1500\n2026-11-26T09:00:00+07:00,106,109,103,104,1700";
+ const blob=new Blob([csv],{type:"text/csv"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="market-lab-ohlcv-template.csv";link.click();URL.revokeObjectURL(url);
+});
+
 let activeMarketFilter="all";
 
 function loadTradingViewQuote(){
- const select=document.getElementById("liveSymbolSelect"),host=document.getElementById("tvQuoteWidget");
- if(!select||!host)return;
- const stock=stockUniverse.find(x=>x.symbol===select.value)||stockUniverse.find(x=>x.symbol==="FPT");
- if(!stock){host.innerHTML='<div class="callout">Không tìm thấy mã đã chọn.</div>';return;}
- host.innerHTML="";
- const outer=document.createElement("div");outer.className="tradingview-widget-container";
- outer.style.height="520px";outer.style.width="100%";
- const mount=document.createElement("div");mount.className="tradingview-widget-container__widget";mount.style.height="calc(100% - 30px)";mount.style.width="100%";
- const credit=document.createElement("div");credit.className="tradingview-widget-copyright";
- credit.style.cssText="padding:6px 12px;font:9px Arial,sans-serif;color:#8296b5";
- const link=document.createElement("a");link.href="https://www.tradingview.com/symbols/"+stock.tvSymbol.replace(":","-")+"/";link.target="_blank";link.rel="noopener noreferrer";link.textContent=stock.tvSymbol+" on TradingView";
- credit.appendChild(link);
- const script=document.createElement("script");script.type="text/javascript";script.async=true;
- script.src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js";
- script.innerHTML=JSON.stringify({
+ const select=document.getElementById("liveSymbolSelect");
+ const chartHost=document.getElementById("tvQuoteWidget");
+ const infoHost=document.getElementById("tvSymbolInfoWidget");
+ if(!select||!chartHost||!infoHost)return;
+ const stock=stockUniverse.find(item=>item.symbol===select.value);
+ if(!stock){chartHost.innerHTML='<div class="callout">Không tìm thấy mã đã chọn.</div>';infoHost.innerHTML="";return;}
+ document.getElementById("selectedStockLabel").textContent=stock.symbol+" · "+stock.name+" · "+stock.exchange;
+ const status=document.getElementById("tvQuoteStatus");
+ const providerLink="https://www.tradingview.com/symbols/"+stock.tvSymbol.replace(":","-")+"/";
+ const makeWidget=(host,scriptName,config,height)=>{
+  host.innerHTML="";
+  const outer=document.createElement("div");
+  outer.className="tradingview-widget-container";
+  outer.style.width="100%";
+  if(height)outer.style.height=height+"px";
+  const mount=document.createElement("div");
+  mount.className="tradingview-widget-container__widget";
+  mount.style.width="100%";
+  mount.style.height=height?"calc(100% - 28px)":"auto";
+  const credit=document.createElement("div");
+  credit.className="tradingview-widget-copyright";
+  credit.style.cssText="padding:5px 10px;font:9px Arial,sans-serif;color:#8296b5";
+  const link=document.createElement("a");
+  link.href=providerLink;link.target="_blank";link.rel="noopener noreferrer";
+  link.textContent=stock.tvSymbol+" · TradingView";
+  credit.appendChild(link);
+  const script=document.createElement("script");
+  script.type="text/javascript";script.async=true;
+  script.src="https://s3.tradingview.com/external-embedding/"+scriptName;
+  script.textContent=JSON.stringify(config);
+  script.onerror=()=>{host.innerHTML='<div class="callout">Không tải được widget cho '+stock.symbol+'. Kiểm tra mã hỗ trợ trên TradingView hoặc mở liên kết nguồn bên dưới.</div>';};
+  outer.append(mount,credit,script);
+  host.appendChild(outer);
+ };
+ makeWidget(infoHost,"embed-widget-symbol-info.js",{
+  symbol:stock.tvSymbol,width:"100%",locale:"vi",colorTheme:"dark",isTransparent:true
+ },null);
+ makeWidget(chartHost,"embed-widget-symbol-overview.js",{
   symbols:[[stock.name,stock.tvSymbol+"|1D"]],
   chartOnly:false,calendar:false,details:true,hide_side_toolbar:false,
   allow_symbol_change:false,save_image:false,show_popup_button:false,
@@ -804,12 +1032,10 @@ function loadTradingViewQuote(){
   hideMarketStatus:false,hideSymbolLogo:false,scalePosition:"right",
   scaleMode:"Normal",fontFamily:"-apple-system, BlinkMacSystemFont, Trebuchet MS, Roboto, Ubuntu, sans-serif",
   fontSize:"10",noTimeScale:false,valuesTracking:"1",changeMode:"price-and-percent",
-  chartType:"candlesticks",dateRanges:["1d|1","1m|30","3m|60","12m|1D","60m|1W","all|1M"]
- });
- script.onerror=()=>{document.getElementById("tvQuoteStatus").textContent="Không tải được widget TradingView. Hãy kiểm tra kết nối mạng hoặc mở mã này trực tiếp trên TradingView.";};
- outer.append(mount,credit,script);host.appendChild(outer);
- const status=document.getElementById("tvQuoteStatus");
- status.textContent="Đang nhúng dữ liệu từ TradingView cho "+stock.tvSymbol+". Dữ liệu có thể bị trễ theo quyền của sàn; HOSE/HNX được TradingView công bố trễ 15 phút ở cấp dữ liệu miễn phí. Nếu mã không được hỗ trợ, widget sẽ hiển thị trạng thái từ TradingView.";
+  chartType:"candlesticks",dateRanges:["1w|60","1m|1D","6m|120","12m|1D","60m|1W","all|1M"]
+ },520);
+ status.textContent="Nguồn: TradingView · "+stock.tvSymbol+". Đây là dữ liệu widget có thể bị trễ theo quy định của sàn; không phải giá realtime. TradingView không cho ứng dụng đọc/xuất OHLCV từ widget, nên bộ thống kê riêng dùng lịch sử CSV có nguồn.";
+ renderStockAnalytics();
 }
 function populateTradingViewSymbols(){
  const select=document.getElementById("liveSymbolSelect");if(!select)return;
@@ -827,7 +1053,7 @@ function renderInstrumentDirectory(){
  });
  rows.innerHTML=filtered.map(stock=>{
   const watched=appState.watchlist.includes(stock.symbol);
-  return '<tr><td><span class="instrument-symbol">'+stock.symbol+'</span><span class="instrument-name">'+stock.name+' · '+stock.sector+'</span></td><td><span class="instrument-market">'+(stock.market==="VN"?"Việt Nam":"Hoa Kỳ")+'</span></td><td>'+stock.exchange+'</td><td><span class="instrument-price-na">Chưa có giá</span></td><td><span class="tag-demo">NO LIVE FEED</span></td><td><button class="watch-toggle '+(watched?"on":"")+'" data-watch-symbol="'+stock.symbol+'" title="'+(watched?"Bỏ khỏi watchlist":"Thêm vào watchlist")+'" aria-label="'+(watched?"Bỏ khỏi watchlist ":"Thêm vào watchlist ")+stock.symbol+'">'+(watched?"★":"☆")+'</button></td></tr>';
+  return '<tr><td><span class="instrument-symbol">'+stock.symbol+'</span><span class="instrument-name">'+stock.name+' · '+stock.sector+'</span></td><td><span class="instrument-market">'+(stock.market==="VN"?"Việt Nam":"Hoa Kỳ")+'</span></td><td>'+stock.exchange+'</td><td><span class="instrument-price-na">Xem quote</span></td><td><span class="tag-demo">TRADINGVIEW</span></td><td><button class="watch-toggle '+(watched?"on":"")+'" data-watch-symbol="'+stock.symbol+'" title="'+(watched?"Bỏ khỏi watchlist":"Thêm vào watchlist")+'" aria-label="'+(watched?"Bỏ khỏi watchlist ":"Thêm vào watchlist ")+stock.symbol+'">'+(watched?"★":"☆")+'</button><button class="watch-toggle" data-select-stock="'+stock.symbol+'" title="Xem bảng giá" aria-label="Xem bảng giá '+stock.symbol+'">↗</button></td></tr>';
  }).join("");
  document.getElementById("instrumentEmpty").style.display=filtered.length?"none":"block";
  document.getElementById("vnStockCount").textContent=stockUniverse.filter(x=>x.market==="VN").length;
@@ -838,6 +1064,7 @@ function renderInstrumentDirectory(){
  watch.innerHTML=saved.length?saved.map(stock=>'<div class="asset-row"><span class="asset-symbol">'+stock.symbol+'</span><span class="asset-copy"><b>'+stock.name+'</b><small>'+stock.exchange+' · '+stock.currency+' · '+stock.sector+'</small></span><span class="watchlist-pill">SAVED</span><button class="watch-toggle on" data-watch-symbol="'+stock.symbol+'">★</button></div>').join(""):'<div class="callout">Chưa lưu mã nào. Chọn ☆ trong danh mục để thêm vào watchlist.</div>';
 }
 document.getElementById("loadLiveQuote").addEventListener("click",loadTradingViewQuote);
+document.getElementById("liveSymbolSelect").addEventListener("change",()=>{loadTradingViewQuote();});
 document.getElementById("instrumentSearch").addEventListener("input",renderInstrumentDirectory);
 document.getElementById("instrumentFilters").addEventListener("click",event=>{
  const button=event.target.closest("[data-market-filter]");if(!button)return;
@@ -845,7 +1072,7 @@ document.getElementById("instrumentFilters").addEventListener("click",event=>{
  document.querySelectorAll("[data-market-filter]").forEach(b=>b.classList.toggle("active",b===button));
  renderInstrumentDirectory();
 });
-document.getElementById("instrumentRows").addEventListener("click",toggleWatchlistClick);
+document.getElementById("instrumentRows").addEventListener("click",event=>{const selectButton=event.target.closest("[data-select-stock]");if(selectButton){const picker=document.getElementById("liveSymbolSelect");picker.value=selectButton.dataset.selectStock;loadTradingViewQuote();document.getElementById("tvSymbolInfoWidget").scrollIntoView({behavior:"smooth",block:"start"});return;}toggleWatchlistClick(event);});
 document.getElementById("watchlistRows").addEventListener("click",toggleWatchlistClick);
 function toggleWatchlistClick(event){
  const button=event.target.closest("[data-watch-symbol]");if(!button)return;
@@ -938,7 +1165,7 @@ function renderAdvancedAnalytics(rows){
  const cards=[
   ["high","HIGHEST · HIGH",numberLabel(report.highest),"Thời điểm: "+formatAnalyticsTime(report.highestTime),"Đỉnh cao nhất của cột high"],
   ["low","LOWEST · LOW",numberLabel(report.lowest),"Thời điểm: "+formatAnalyticsTime(report.lowestTime),"Đáy thấp nhất của cột low"],
-  ["average","AVERAGE CLOSE",numberLabel(report.averageClose),"Mean của "+report.count+" giá đóng cửa","Không phải giá trung bình theo thời gian"],
+  ["average","AVERAGE CLOSE",numberLabel(report.averageClose),"Trung bình cộng của "+report.count+" giá đóng cửa","Không phải giá trung bình theo thời gian"],
   ["","MEDIAN CLOSE",numberLabel(report.medianClose),"Trung vị của close","Giảm ảnh hưởng của điểm ngoại lệ"],
   ["","PRICE RANGE",numberLabel(report.range),"Tương đương "+(report.rangePct===null?"—":numberLabel(report.rangePct)+"%") ,"Highest high − Lowest low"],
   ["","AVERAGE VOLUME",numberLabel(report.averageVolume),"Trung bình volume mỗi nến","Theo đơn vị trong tệp nguồn"],
@@ -995,7 +1222,7 @@ function renderNotes(){const root=document.getElementById("noteList");document.g
 function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 document.getElementById("noteForm").addEventListener("submit",e=>{e.preventDefault();appState.notes.push({id:Date.now().toString(36),title:document.getElementById("noteTitle").value.trim(),category:document.getElementById("noteCategory").value,content:document.getElementById("noteContent").value.trim(),time:new Date().toISOString()});appState.notes=appState.notes.slice(-150);saveState();e.target.reset();renderNotes();toast("Đã lưu ghi chú trên thiết bị.");});
 function terminalWrite(text){const o=document.getElementById("terminalOutput");o.textContent+=text+"\n";o.scrollTop=o.scrollHeight;}
-document.getElementById("terminalForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("terminalInput"),cmd=input.value.trim().toLowerCase();if(!cmd)return;terminalWrite("marketlab $ "+cmd);input.value="";switch(cmd){case"help":terminalWrite("Commands: help | status | show demo | open chart | open academy | mission list | clear");break;case"status":terminalWrite("Mode: EDUCATION / DEMO\nStock universe: 34 reference symbols\nLive stock feed: not connected\nStorage: local browser only\nTrading functions: unavailable");break;case"show demo":terminalWrite("Sample dataset: "+demoBars.length+" bars\nLatest close (simulated): "+fmt(demoBars[demoBars.length-1].close));break;case"open chart":openPage("chart");terminalWrite("Opened Chart Studio.");break;case"open academy":openPage("academy");terminalWrite("Opened Learning Academy.");break;case"mission list":terminalWrite(missions.map((m,i)=>(appState.missions[m[0]]?"[x] ":"[ ] ")+(i+1)+". "+m[1]).join("\n"));break;case"clear":document.getElementById("terminalOutput").textContent="MARKET LAB TERMINAL v1.0\n";break;default:terminalWrite("Unknown command. Type help. Only local learning commands are supported.");}}
+document.getElementById("terminalForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("terminalInput"),cmd=input.value.trim().toLowerCase();if(!cmd)return;terminalWrite("marketlab $ "+cmd);input.value="";switch(cmd){case"help":terminalWrite("Commands: help | status | show demo | open chart | open academy | mission list | clear");break;case"status":terminalWrite("Mode: EDUCATION / DEMO\nStock universe: 34 reference symbols\nTradingView widget: delayed data · raw market API: not connected\nStorage: local browser only\nTrading functions: unavailable");break;case"show demo":terminalWrite("Sample dataset: "+demoBars.length+" bars\nLatest close (simulated): "+fmt(demoBars[demoBars.length-1].close));break;case"open chart":openPage("chart");terminalWrite("Opened Chart Studio.");break;case"open academy":openPage("academy");terminalWrite("Opened Learning Academy.");break;case"mission list":terminalWrite(missions.map((m,i)=>(appState.missions[m[0]]?"[x] ":"[ ] ")+(i+1)+". "+m[1]).join("\n"));break;case"clear":document.getElementById("terminalOutput").textContent="MARKET LAB TERMINAL v1.0\n";break;default:terminalWrite("Unknown command. Type help. Only local learning commands are supported.");}}
 );
 document.getElementById("reducedMotion").checked=!!appState.reducedMotion;document.getElementById("reducedMotion").addEventListener("change",e=>{appState.reducedMotion=e.target.checked;saveState();document.documentElement.style.setProperty("--motion-duration",e.target.checked?"0s":".22s");toast("Đã lưu cài đặt.");});
 function exportData(){const payload={version:1,exportedAt:new Date().toISOString(),app:"CODEPATH MARKET LAB educational terminal",dataMode:"local demo only",state:appState};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="codepath-market-lab-backup.json";a.click();URL.revokeObjectURL(url);toast("Đã xuất bản sao JSON.");}
