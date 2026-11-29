@@ -336,6 +336,15 @@ a{color:inherit;text-decoration:none}
 .chart-legend{background:#071020;border-top-color:#203452}
 .chart-foot{background:#081322}
 @media(max-width:780px){.market-layout .side-stack{grid-template-columns:1fr}.market-svg{height:320px;min-height:320px}#overviewChart{height:330px}#mainChart{height:360px}.chart-wrap{min-height:320px}}
+
+.tv-blocked-card{display:flex;align-items:flex-start;gap:15px;min-height:245px;padding:25px 24px;background:radial-gradient(ellipse at 95% 0%,#273d6a44,transparent 55%),linear-gradient(145deg,#0e1c31,#081323);border:1px solid #263f61;border-radius:12px;color:#e3edfb}
+.tv-blocked-mark{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;background:#382a1b;border:1px solid #816537;color:#ffd77b;font-size:22px;font-weight:900}
+.tv-blocked-content{max-width:760px}
+.tv-blocked-content h3{font-size:20px;margin:7px 0 9px;color:#f2f6ff}
+.tv-blocked-content p{font-size:11px;line-height:1.75;color:#9db0cc;margin:0 0 15px}
+.tv-blocked-note{margin-top:14px;padding-top:11px;border-top:1px solid #233751;color:#788eae;font-size:9px;line-height:1.6}
+@media(max-width:600px){.tv-blocked-card{padding:16px;min-height:0;gap:10px}.tv-blocked-content h3{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -1019,6 +1028,16 @@ function loadTradingViewQuote(){
  document.getElementById("selectedStockLabel").textContent=stock.symbol+" · "+stock.name+" · "+stock.exchange;
  const status=document.getElementById("tvQuoteStatus");
  const providerLink="https://www.tradingview.com/symbols/"+stock.tvSymbol.replace(":","-")+"/";
+ const infoSection=infoHost.closest(".stock-quote-info");
+ if(stock.symbol==="BID"){
+  if(infoSection)infoSection.style.display="none";
+  infoHost.innerHTML="";
+  chartHost.innerHTML='<div class="tv-blocked-card"><div class="tv-blocked-mark">!</div><div class="tv-blocked-content"><div class="page-eyebrow">TRADINGVIEW EMBED LIMITATION</div><h3>BID · BIDV</h3><p>TradingView nhận diện mã HOSE:BID trên website của họ, nhưng không cho phép hiển thị mã này bên trong widget nhúng. Vì vậy khung trắng trong ảnh không phải lỗi chọn khung thời gian hay lỗi CSS của Market Lab.</p><a class="btn-app primary" href="'+providerLink+'" target="_blank" rel="noopener noreferrer">Mở trang dữ liệu BID trên TradingView ↗</a><div class="tv-blocked-note">Market Lab chưa có API dữ liệu được cấp quyền cho mã này. Không thay thế bằng giá tự tạo hoặc số liệu đoán.</div></div></div>';
+  status.textContent="BID (HOSE): widget nhúng không được TradingView hỗ trợ. Muốn xem dữ liệu tại nguồn, mở trang TradingView riêng; Market Lab sẽ chỉ hiển thị biểu đồ và thống kê nội bộ khi có dữ liệu OHLCV hợp lệ.";
+  renderStockAnalytics();
+  return;
+ }
+ if(infoSection)infoSection.style.display="";
  const makeWidget=(host,scriptName,config,height)=>{
   host.innerHTML="";
   const outer=document.createElement("div");
