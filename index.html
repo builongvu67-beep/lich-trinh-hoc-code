@@ -441,9 +441,9 @@ document.getElementById("securityChecklist").querySelectorAll("[data-security-ch
  input.addEventListener("change",()=>{labSecurity[id]=input.checked;labWrite(labKeys.security,labSecurity);renderLabStats();});
 });
 document.getElementById("exportSafetyData").addEventListener("click",()=>{
- const payload={exportedAt:new Date().toISOString(),workspace:"CODEPATH Digital Safety Lab",storage:"local browser only",linkChecks:labChecks,incidentNotes:labNotes,securityChecklist:labSecurity};
+ const payload={exportedAt:new Date().toISOString(),workspace:"CODEPATH Digital Safety Lab",storage:"local browser only",linkChecks:labChecks,incidentNotes:labNotes,securityChecklist:labSecurity,quizBest:labQuizBest};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="codepath-safety-lab-export.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast("Đã tạo bản xuất JSON.");
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="codepath-digital-safety-export.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast("Đã tạo bản xuất JSON.");
 });
 document.getElementById("importSafetyDataInput").addEventListener("change",async event=>{
  const file=event.target.files&&event.target.files[0];if(!file)return;
