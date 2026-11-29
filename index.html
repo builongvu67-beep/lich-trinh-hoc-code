@@ -238,6 +238,25 @@ a{color:inherit;text-decoration:none}
 .mlib-source .btn-app{white-space:nowrap;padding:7px 9px;font-size:8px}
 @media(max-width:780px){.mlib-feed{grid-template-columns:1fr;max-width:620px}.mlib-image{height:clamp(155px,44vw,230px)}}
 @media(min-width:781px){.mlib-card:nth-child(-n+2) .mlib-image{height:220px}}
+.instrument-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.instrument-summary-card{border:1px solid #1b2d48;border-radius:11px;padding:12px;background:linear-gradient(145deg,#0e1b30,#0a1424)}
+.instrument-summary-card span{display:block;font-size:8px;letter-spacing:1.2px;color:#7e93b2;font-weight:900}
+.instrument-summary-card b{display:block;font-size:21px;color:#e8f3ff;margin-top:4px}
+.instrument-summary-card small{font-size:8px;color:#7287a7}
+.instrument-tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:7px 0 12px}
+.instrument-tools .mlib-search{flex:1;min-width:220px}
+.instrument-filters{display:flex;gap:5px;flex-wrap:wrap}
+.instrument-filters button{border:1px solid #213653;border-radius:99px;background:#0c1729;color:#8fa3c1;padding:7px 10px;font-size:9px}
+.instrument-filters button.active{background:#123844;border-color:#2d7c83;color:#d7fffb}
+.instrument-table td{vertical-align:middle}
+.instrument-symbol{font-size:11px;font-weight:950;color:#e8f5ff}
+.instrument-name{display:block;color:#7990b0;font-size:8px;margin-top:2px}
+.instrument-price-na{font-size:8px;color:#e7cb79;border:1px solid #594b27;background:#282315;padding:4px 6px;border-radius:5px;white-space:nowrap}
+.instrument-market{font-size:8px;color:#8eb5c8}
+.watch-toggle{border:1px solid #31435f;background:#111f34;color:#9eb4d0;border-radius:7px;padding:5px 8px;font-size:13px}
+.watch-toggle.on{color:#f1d56a;border-color:#6a5b2b;background:#292415}
+.watchlist-pill{font-size:8px;color:#71ddc8;border:1px solid #285b56;padding:3px 6px;border-radius:5px}
+@media(max-width:780px){.instrument-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.instrument-tools{align-items:stretch}.instrument-tools .mlib-search{min-width:100%}}
 </style>
 </head>
 <body>
@@ -270,7 +289,7 @@ a{color:inherit;text-decoration:none}
   <div class="sidebar-bottom">
     <div class="mode-card">
       <div class="mode-head"><span class="live-dot"></span> EDUCATION MODE</div>
-      <p>Chart đang dùng dữ liệu mô phỏng. Không có kết nối giá XWorld, BUILD, USDT hoặc hệ thống giao dịch.</p>
+      <p>Chart đang dùng dữ liệu mô phỏng. Danh mục cổ phiếu là mã tham khảo; chưa có nguồn báo giá trực tiếp.</p>
     </div>
     <div class="side-foot">SINGLE FILE · INDEX.HTML · V1.0</div>
   </div>
@@ -326,8 +345,8 @@ a{color:inherit;text-decoration:none}
         <div class="panel-head"><h3>WATCHLIST STATUS</h3><small>SOURCE CHECK</small></div>
         <div class="asset-list">
           <div class="asset-row"><span class="asset-symbol">ML</span><span class="asset-copy"><b>Market Lab Index</b><small>Sample dataset · chart available</small></span><span class="asset-price"><b>DEMO</b><small>SIMULATED</small></span></div>
-          <div class="asset-row asset-disabled"><span class="asset-symbol">B</span><span class="asset-copy"><b>BUILD · XWorld</b><small>Chưa có nguồn giá xác minh</small></span><span class="asset-price"><b>—</b><small>NOT CONNECTED</small></span></div>
-          <div class="asset-row asset-disabled"><span class="asset-symbol">₮</span><span class="asset-copy"><b>USDT</b><small>Không có feed giá trong ứng dụng</small></span><span class="asset-price"><b>—</b><small>NOT CONNECTED</small></span></div>
+          <div class="asset-row asset-disabled"><span class="asset-symbol">VN</span><span class="asset-copy"><b>Vietnam Stock Universe</b><small>23 mã tham khảo · mở Asset Directory</small></span><span class="asset-price"><b>23</b><small>REFERENCE</small></span></div>
+          <div class="asset-row asset-disabled"><span class="asset-symbol">US</span><span class="asset-copy"><b>U.S. Stock Universe</b><small>11 mã tham khảo · mở Asset Directory</small></span><span class="asset-price"><b>11</b><small>REFERENCE</small></span></div>
         </div>
         <div class="alert-note" style="margin-top:10px">ⓘ Không tự lấy giá từ trang không rõ nguồn. Chỉ hiển thị số liệu khi có nguồn dữ liệu hợp lệ, có thể kiểm chứng và được phép sử dụng.</div>
       </div>
@@ -367,25 +386,30 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <section class="page" id="page-assets">
-  <div class="page-head"><div><div class="page-eyebrow">INSTRUMENT DIRECTORY</div><h1 class="page-title">Asset Directory</h1><p class="page-subtitle">Danh mục tài sản và trạng thái nguồn dữ liệu. Mục không có feed đã xác minh sẽ không hiển thị mức giá giả.</p></div></div>
-  <div class="notice">BUILD / XWorld và USDT hiện chưa được kết nối nguồn dữ liệu giá có thể xác minh trong ứng dụng. Các thẻ bên dưới chỉ thể hiện trạng thái nguồn, không phải báo giá.</div>
-  <div class="panel-app panel-pad" style="margin-top:13px"><div class="panel-head"><h3>INSTRUMENTS & DATA AVAILABILITY</h3><small>NO LIVE PRICE QUOTE</small></div>
-    <div class="table-wrap"><table class="data-table" style="min-width:580px"><thead><tr><th>ASSET / DATASET</th><th>TYPE</th><th>DATA SOURCE</th><th>STATUS</th><th>CHART</th></tr></thead><tbody>
-      <tr><td><b>Market Lab Composite</b><br><span class="dim">ML-DEMO-01</span></td><td>Educational index</td><td>Generated locally</td><td><span class="tag-demo">DEMO DATA</span></td><td><button class="btn-app" data-page-link="chart">Open</button></td></tr>
-      <tr><td><b>BUILD · XWorld</b><br><span class="dim">Unverified instrument</span></td><td>External project reference</td><td>Not connected</td><td><span class="tag-demo">NO VERIFIED FEED</span></td><td>—</td></tr>
-      <tr><td><b>USDT</b><br><span class="dim">Stablecoin reference</span></td><td>External market asset</td><td>Not connected</td><td><span class="tag-demo">NO VERIFIED FEED</span></td><td>—</td></tr>
-    </tbody></table></div>
+  <div class="page-head"><div><div class="page-eyebrow">STOCK UNIVERSE · INSTRUMENT DIRECTORY</div><h1 class="page-title">Stock Directory</h1><p class="page-subtitle">Danh mục mã cổ phiếu tham khảo cho các bài học phân tích dữ liệu. Tìm theo mã, doanh nghiệp, thị trường hoặc lĩnh vực và lưu danh sách học tập của riêng bạn.</p></div><div class="head-actions"><span class="demo-badge">EDUCATION CATALOG</span></div></div>
+  <div class="notice">Danh mục cổ phiếu Việt Nam và Hoa Kỳ thay thế mục tài sản  trước đây. Những mã này chỉ là thư viện tham khảo, không phải danh sách khuyến nghị. Nguồn giá trực tiếp chưa được kết nối nên không hiển thị báo giá hoặc thống kê thực tế.</div>
+  <div class="instrument-summary">
+    <div class="instrument-summary-card"><span>VIỆT NAM</span><b id="vnStockCount">23</b><small>Mã tham khảo</small></div>
+    <div class="instrument-summary-card"><span>HOA KỲ</span><b id="usStockCount">11</b><small>Mã tham khảo</small></div>
+    <div class="instrument-summary-card"><span>WATCHLIST</span><b id="watchlistCount">0</b><small>Đã lưu trên thiết bị</small></div>
+    <div class="instrument-summary-card"><span>LIVE FEEDS</span><b>0</b><small>Nguồn giá chưa kết nối</small></div>
+  </div>
+  <div class="panel-app panel-pad" style="margin-top:12px">
+    <div class="panel-head"><h3>STOCK UNIVERSE</h3><small>34 SYMBOLS · REFERENCE ONLY</small></div>
+    <div class="instrument-tools">
+      <label class="mlib-search"><span>⌕</span><input id="instrumentSearch" type="search" placeholder="Tìm mã hoặc tên doanh nghiệp..."></label>
+      <div class="instrument-filters" id="instrumentFilters"><button class="active" data-market-filter="all">Tất cả</button><button data-market-filter="VN">Việt Nam</button><button data-market-filter="US">Hoa Kỳ</button><button data-market-filter="watchlist">Watchlist</button></div>
+    </div>
+    <div class="table-wrap"><table class="data-table instrument-table" style="min-width:730px"><thead><tr><th>MÃ / DOANH NGHIỆP</th><th>THỊ TRƯỜNG</th><th>SÀN</th><th>GIÁ</th><th>TRẠNG THÁI NGUỒN</th><th>LƯU</th></tr></thead><tbody id="instrumentRows"></tbody></table></div>
+    <div id="instrumentEmpty" class="callout" style="display:none;margin-top:12px">Không tìm thấy mã phù hợp.</div>
   </div>
   <div class="two-col" style="margin-top:12px">
-    <div class="panel-app panel-pad"><div class="panel-head"><h3>DATA SOURCE CHECKLIST</h3><small>BEFORE DISPLAY</small></div><div class="mission-list">
-      <label class="mission-item"><input type="checkbox" disabled><span><b>Official API or documented data endpoint</b><small>Need a public, documented and permitted source.</small></span></label>
-      <label class="mission-item"><input type="checkbox" disabled><span><b>Timestamp and quote currency</b><small>Every observation should include time, units and timezone.</small></span></label>
-      <label class="mission-item"><input type="checkbox" disabled><span><b>Historical data provenance</b><small>Know whether values are exchange trades, indicative quotes or user imports.</small></span></label>
-    </div></div>
-    <div class="callout"><b>Data integrity first.</b><br>A chart is only as trustworthy as its source. Do not mix a screenshot, an indicative quote and an exchange trade as if they were the same measurement.</div>
+    <div class="panel-app panel-pad"><div class="panel-head"><h3>WATCHLIST CỦA BẠN</h3><small>LOCAL STORAGE</small></div><div id="watchlistRows" class="asset-list"><div class="callout">Chưa lưu mã nào. Chọn ☆ trong danh mục để thêm vào watchlist.</div></div></div>
+    <div class="panel-app panel-pad"><div class="panel-head"><h3>DATA PROVIDER READINESS</h3><small>FUTURE INTEGRATION</small></div><div class="data-list">
+      <div class="data-row"><span>Instrument ID</span><b>Symbol + Exchange</b></div><div class="data-row"><span>Quote currency</span><b>VND / USD</b></div><div class="data-row"><span>Timestamp & timezone</span><b>Bắt buộc với mọi bản ghi</b></div><div class="data-row"><span>History schema</span><b>OHLCV + source metadata</b></div><div class="data-row"><span>Current status</span><b>Chưa kết nối</b></div>
+    </div><div class="callout" style="margin-top:12px"><b>Thiết kế sẵn cho tương lai.</b><br>Khi có nguồn dữ liệu hợp lệ, mỗi bản ghi sẽ gắn mã, sàn, đơn vị, thời điểm cập nhật, loại giá và độ trễ. Không hiển thị giá mô phỏng như giá thật.</div></div>
   </div>
 </section>
-
 <section class="page" id="page-data">
   <div class="page-head"><div><div class="page-eyebrow">DATA ENGINEERING PLAYGROUND</div><h1 class="page-title">Data Playground</h1><p class="page-subtitle">Nhập CSV để học cách kiểm tra và trực quan hóa OHLCV. Dữ liệu chỉ được xử lý ngay trên trình duyệt, không tải lên máy chủ.</p></div></div>
   <div class="two-col">
@@ -540,8 +564,8 @@ Type "help" to list supported commands.
 $ status
 Mode: DEMO
 Source: deterministic local sample
-BUILD / XWorld: no verified feed
-USDT: not connected
+Stock universe: 34 reference symbols
+Live stock feed: not connected
 
 </div>
       <form class="terminal-form" id="terminalForm"><span>marketlab $</span><input id="terminalInput" autocomplete="off" placeholder="help" aria-label="Nhập lệnh"><button class="btn-app" type="submit">Run</button></form>
@@ -559,7 +583,7 @@ USDT: not connected
       <div class="setting-row"><span><b>Data mode</b><small>Biểu đồ demo, không phải feed trực tiếp</small></span><span class="demo-badge">DEMO ONLY</span></div>
       <div class="setting-row"><span><b>Reduced motion</b><small>Giảm chuyển động giao diện</small></span><input type="checkbox" id="reducedMotion" style="accent-color:#42d9c6"></div>
       <div class="setting-row"><span><b>Supabase cloud sync</b><small>Chưa có dự án Supabase được cấu hình</small></span><span class="demo-badge">NOT CONNECTED</span></div>
-      <div class="setting-row"><span><b>External market feed</b><small>Không tải dữ liệu BUILD/XWorld/USDT</small></span><span class="demo-badge">DISABLED</span></div>
+      <div class="setting-row"><span><b>Stock quote feed</b><small>Chưa kết nối nhà cung cấp dữ liệu giá cổ phiếu</small></span><span class="demo-badge">NOT CONNECTED</span></div>
     </div>
     <div class="panel-app panel-pad"><div class="panel-head"><h3>BACKUP & RESTORE</h3><small>JSON</small></div><p class="page-subtitle">Xuất nhiệm vụ, khóa học đã hoàn thành, ghi chú và cài đặt thành một tệp JSON. Nhập bản sao sẽ thay thế dữ liệu Market Lab đang có trên trình duyệt.</p><div class="head-actions" style="margin-top:14px"><button class="btn-app primary" id="exportBackup">↓ Export JSON</button><label class="btn-app" for="importBackup">↑ Import JSON</label><input type="file" id="importBackup" accept=".json,application/json" hidden></div><div class="learning-divider"></div><button class="btn-app" id="resetMarketLab">Reset Market Lab local data</button></div>
   </div>
@@ -618,13 +642,13 @@ USDT: not connected
 
 <script>
 const STORE="market_lab_v1";
-const defaultState={missions:{},courses:{},articles:{},notes:[],reducedMotion:false};
+const defaultState={missions:{},courses:{},articles:{},watchlist:[],notes:[],reducedMotion:false};
 let appState=loadState();
-function loadState(){try{const x=JSON.parse(localStorage.getItem(STORE)||"null");return x&&typeof x==="object"?{...defaultState,...x,missions:x.missions||{},courses:x.courses||{},articles:x.articles||{},notes:Array.isArray(x.notes)?x.notes:[]}:structuredClone(defaultState)}catch(e){return structuredClone(defaultState)}}
+function loadState(){try{const x=JSON.parse(localStorage.getItem(STORE)||"null");return x&&typeof x==="object"?{...defaultState,...x,missions:x.missions||{},courses:x.courses||{},articles:x.articles||{},watchlist:Array.isArray(x.watchlist)?x.watchlist:[],notes:Array.isArray(x.notes)?x.notes:[]}:structuredClone(defaultState)}catch(e){return structuredClone(defaultState)}}
 function saveState(){try{localStorage.setItem(STORE,JSON.stringify(appState));}catch(e){toast("Không thể lưu trên trình duyệt này.");}}
 function toast(text){const el=document.getElementById("appToast");el.textContent=text;el.classList.add("show");clearTimeout(window.__mlToast);window.__mlToast=setTimeout(()=>el.classList.remove("show"),2200);}
 const pageNames={dashboard:"Overview",chart:"Chart Studio",assets:"Asset Directory",data:"Data Playground",academy:"Learning Academy",library:"Market Library",missions:"Missions & Tasks",notebook:"Research Notebook",terminal:"Command Console",learning:"Learning Center",settings:"Settings & Backup"};
-function openPage(name){if(!pageNames[name])return;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.pageLink===name));document.getElementById("breadcrumbTitle").textContent=pageNames[name];document.getElementById("workspace").scrollTop=0;document.getElementById("sidebar").classList.remove("show");if(name==="missions")renderMissions();if(name==="notebook")renderNotes();if(name==="academy")renderCourses();if(name==="library")renderMarketLibrary();}
+function openPage(name){if(!pageNames[name])return;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.pageLink===name));document.getElementById("breadcrumbTitle").textContent=pageNames[name];document.getElementById("workspace").scrollTop=0;document.getElementById("sidebar").classList.remove("show");if(name==="missions")renderMissions();if(name==="notebook")renderNotes();if(name==="academy")renderCourses();if(name==="library")renderMarketLibrary();if(name==="assets")renderInstrumentDirectory();}
 
 const marketArticles={
  "stock-basics":{tag:"KIẾN THỨC CƠ BẢN",title:"Cổ phiếu là gì?",body:"<p>Cổ phiếu là chứng khoán xác nhận quyền và lợi ích hợp pháp của người sở hữu đối với một phần vốn cổ phần của công ty cổ phần. Bài học này chỉ giới thiệu khái niệm và cách đọc thông tin, không hướng dẫn lựa chọn hay mua tài sản.</p><h4>Thuật ngữ cần nhớ</h4><ul><li><b>Mã chứng khoán:</b> ký hiệu dùng để nhận diện một chứng khoán.</li><li><b>Giá tham chiếu:</b> mốc so sánh do thị trường quy định theo từng phiên.</li><li><b>Khối lượng:</b> số lượng đơn vị được ghi nhận theo định nghĩa của nguồn.</li><li><b>Thời điểm:</b> dữ liệu luôn cần ngày, giờ và múi giờ đi kèm.</li></ul><p>Khi đọc một trang dữ liệu, hãy xác định nguồn, thời gian cập nhật, đơn vị tiền tệ và loại dữ liệu trước khi so sánh.</p>",code:"Symbol: ABC\nSource: official exchange feed\nTimestamp: 2026-01-01 09:00 UTC+7\nQuote unit: VND\nData type: historical close",mission:"Viết lại bằng lời của bạn 4 thuật ngữ: mã chứng khoán, giá tham chiếu, khối lượng và thời điểm cập nhật."},
@@ -662,6 +686,80 @@ document.getElementById("articleModal").addEventListener("click",e=>{if(e.target
 document.getElementById("completeArticle").addEventListener("click",()=>{if(!activeArticle)return;appState.articles[activeArticle]=!appState.articles[activeArticle];saveState();document.getElementById("completeArticle").textContent=appState.articles[activeArticle]?"✓ Đã hoàn thành · Bỏ đánh dấu":"✓ Đánh dấu đã học";renderMarketLibrary();toast("Đã cập nhật tiến độ bài đọc.");});
 
 document.querySelectorAll("[data-page-link]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openPage(el.dataset.pageLink);}));
+
+const stockUniverse=[
+{symbol:"BID",name:"BIDV",market:"VN",exchange:"HOSE",currency:"VND",sector:"Ngân hàng"},
+{symbol:"VCB",name:"Vietcombank",market:"VN",exchange:"HOSE",currency:"VND",sector:"Ngân hàng"},
+{symbol:"VIC",name:"Vingroup",market:"VN",exchange:"HOSE",currency:"VND",sector:"Bất động sản"},
+{symbol:"VHM",name:"Vinhomes",market:"VN",exchange:"HOSE",currency:"VND",sector:"Bất động sản"},
+{symbol:"FPT",name:"FPT Corporation",market:"VN",exchange:"HOSE",currency:"VND",sector:"Công nghệ"},
+{symbol:"HPG",name:"Hòa Phát",market:"VN",exchange:"HOSE",currency:"VND",sector:"Thép"},
+{symbol:"BSR",name:"Lọc Hóa dầu Bình Sơn",market:"VN",exchange:"HOSE",currency:"VND",sector:"Năng lượng"},
+{symbol:"DGC",name:"Hóa chất Đức Giang",market:"VN",exchange:"HOSE",currency:"VND",sector:"Hóa chất"},
+{symbol:"GEE",name:"GELEX Electric",market:"VN",exchange:"HOSE",currency:"VND",sector:"Thiết bị điện"},
+{symbol:"KDH",name:"Khang Điền",market:"VN",exchange:"HOSE",currency:"VND",sector:"Bất động sản"},
+{symbol:"KBC",name:"Kinh Bắc City",market:"VN",exchange:"HOSE",currency:"VND",sector:"Khu công nghiệp"},
+{symbol:"MSN",name:"Masan Group",market:"VN",exchange:"HOSE",currency:"VND",sector:"Tiêu dùng"},
+{symbol:"NVL",name:"Novaland",market:"VN",exchange:"HOSE",currency:"VND",sector:"Bất động sản"},
+{symbol:"STB",name:"Sacombank",market:"VN",exchange:"HOSE",currency:"VND",sector:"Ngân hàng"},
+{symbol:"SHB",name:"SHB",market:"VN",exchange:"HOSE",currency:"VND",sector:"Ngân hàng"},
+{symbol:"SSI",name:"SSI Securities",market:"VN",exchange:"HOSE",currency:"VND",sector:"Chứng khoán"},
+{symbol:"VCI",name:"Vietcap Securities",market:"VN",exchange:"HOSE",currency:"VND",sector:"Chứng khoán"},
+{symbol:"VJC",name:"Vietjet Air",market:"VN",exchange:"HOSE",currency:"VND",sector:"Hàng không"},
+{symbol:"VNM",name:"Vinamilk",market:"VN",exchange:"HOSE",currency:"VND",sector:"Thực phẩm"},
+{symbol:"GEX",name:"GELEX",market:"VN",exchange:"HOSE",currency:"VND",sector:"Công nghiệp"},
+{symbol:"VRE",name:"Vincom Retail",market:"VN",exchange:"HOSE",currency:"VND",sector:"Bán lẻ"},
+{symbol:"VIX",name:"VIX Securities",market:"VN",exchange:"HOSE",currency:"VND",sector:"Chứng khoán"},
+{symbol:"VND",name:"VNDirect Securities",market:"VN",exchange:"HOSE",currency:"VND",sector:"Chứng khoán"},
+{symbol:"NVDA",name:"NVIDIA Corporation",market:"US",exchange:"NASDAQ",currency:"USD",sector:"Semiconductors"},
+{symbol:"AAPL",name:"Apple Inc.",market:"US",exchange:"NASDAQ",currency:"USD",sector:"Technology"},
+{symbol:"GOOGL",name:"Alphabet Inc. Class A",market:"US",exchange:"NASDAQ",currency:"USD",sector:"Technology"},
+{symbol:"MSFT",name:"Microsoft Corporation",market:"US",exchange:"NASDAQ",currency:"USD",sector:"Technology"},
+{symbol:"AMZN",name:"Amazon.com Inc.",market:"US",exchange:"NASDAQ",currency:"USD",sector:"Consumer"},
+{symbol:"AVGO",name:"Broadcom Inc.",market:"US",exchange:"NASDAQ",currency:"USD",sector:"Semiconductors"},
+{symbol:"META",name:"Meta Platforms Inc.",market:"US",exchange:"NASDAQ",currency:"USD",sector:"Technology"},
+{symbol:"TSLA",name:"Tesla Inc.",market:"US",exchange:"NASDAQ",currency:"USD",sector:"Automotive"},
+{symbol:"MU",name:"Micron Technology Inc.",market:"US",exchange:"NASDAQ",currency:"USD",sector:"Semiconductors"},
+{symbol:"AMD",name:"Advanced Micro Devices",market:"US",exchange:"NASDAQ",currency:"USD",sector:"Semiconductors"},
+{symbol:"MA",name:"Mastercard Inc.",market:"US",exchange:"NYSE",currency:"USD",sector:"Payments"}
+];
+let activeMarketFilter="all";
+function renderInstrumentDirectory(){
+ const rows=document.getElementById("instrumentRows");if(!rows)return;
+ const query=(document.getElementById("instrumentSearch").value||"").trim().toLowerCase();
+ const filtered=stockUniverse.filter(stock=>{
+  const marketOk=activeMarketFilter==="all"||(activeMarketFilter==="watchlist"?appState.watchlist.includes(stock.symbol):stock.market===activeMarketFilter);
+  const textOk=!query||(stock.symbol+" "+stock.name+" "+stock.sector+" "+stock.exchange).toLowerCase().includes(query);
+  return marketOk&&textOk;
+ });
+ rows.innerHTML=filtered.map(stock=>{
+  const watched=appState.watchlist.includes(stock.symbol);
+  return '<tr><td><span class="instrument-symbol">'+stock.symbol+'</span><span class="instrument-name">'+stock.name+' · '+stock.sector+'</span></td><td><span class="instrument-market">'+(stock.market==="VN"?"Việt Nam":"Hoa Kỳ")+'</span></td><td>'+stock.exchange+'</td><td><span class="instrument-price-na">Chưa có giá</span></td><td><span class="tag-demo">NO LIVE FEED</span></td><td><button class="watch-toggle '+(watched?"on":"")+'" data-watch-symbol="'+stock.symbol+'" title="'+(watched?"Bỏ khỏi watchlist":"Thêm vào watchlist")+'" aria-label="'+(watched?"Bỏ khỏi watchlist ":"Thêm vào watchlist ")+stock.symbol+'">'+(watched?"★":"☆")+'</button></td></tr>';
+ }).join("");
+ document.getElementById("instrumentEmpty").style.display=filtered.length?"none":"block";
+ document.getElementById("vnStockCount").textContent=stockUniverse.filter(x=>x.market==="VN").length;
+ document.getElementById("usStockCount").textContent=stockUniverse.filter(x=>x.market==="US").length;
+ document.getElementById("watchlistCount").textContent=appState.watchlist.length;
+ const watch=document.getElementById("watchlistRows");
+ const saved=stockUniverse.filter(x=>appState.watchlist.includes(x.symbol));
+ watch.innerHTML=saved.length?saved.map(stock=>'<div class="asset-row"><span class="asset-symbol">'+stock.symbol+'</span><span class="asset-copy"><b>'+stock.name+'</b><small>'+stock.exchange+' · '+stock.currency+' · '+stock.sector+'</small></span><span class="watchlist-pill">SAVED</span><button class="watch-toggle on" data-watch-symbol="'+stock.symbol+'">★</button></div>').join(""):'<div class="callout">Chưa lưu mã nào. Chọn ☆ trong danh mục để thêm vào watchlist.</div>';
+}
+document.getElementById("instrumentSearch").addEventListener("input",renderInstrumentDirectory);
+document.getElementById("instrumentFilters").addEventListener("click",event=>{
+ const button=event.target.closest("[data-market-filter]");if(!button)return;
+ activeMarketFilter=button.dataset.marketFilter;
+ document.querySelectorAll("[data-market-filter]").forEach(b=>b.classList.toggle("active",b===button));
+ renderInstrumentDirectory();
+});
+document.getElementById("instrumentRows").addEventListener("click",toggleWatchlistClick);
+document.getElementById("watchlistRows").addEventListener("click",toggleWatchlistClick);
+function toggleWatchlistClick(event){
+ const button=event.target.closest("[data-watch-symbol]");if(!button)return;
+ const symbol=button.dataset.watchSymbol;
+ appState.watchlist=appState.watchlist.includes(symbol)?appState.watchlist.filter(x=>x!==symbol):[...appState.watchlist,symbol];
+ saveState();renderInstrumentDirectory();toast(appState.watchlist.includes(symbol)?"Đã thêm "+symbol+" vào watchlist.":"Đã bỏ "+symbol+" khỏi watchlist.");
+}
+
 
 document.getElementById("mobileToggle").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("show"));
 const RANGE_COUNTS={"1D":48,"1W":72,"1M":84,"3M":100};
@@ -735,14 +833,14 @@ function renderNotes(){const root=document.getElementById("noteList");document.g
 function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 document.getElementById("noteForm").addEventListener("submit",e=>{e.preventDefault();appState.notes.push({id:Date.now().toString(36),title:document.getElementById("noteTitle").value.trim(),category:document.getElementById("noteCategory").value,content:document.getElementById("noteContent").value.trim(),time:new Date().toISOString()});appState.notes=appState.notes.slice(-150);saveState();e.target.reset();renderNotes();toast("Đã lưu ghi chú trên thiết bị.");});
 function terminalWrite(text){const o=document.getElementById("terminalOutput");o.textContent+=text+"\n";o.scrollTop=o.scrollHeight;}
-document.getElementById("terminalForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("terminalInput"),cmd=input.value.trim().toLowerCase();if(!cmd)return;terminalWrite("marketlab $ "+cmd);input.value="";switch(cmd){case"help":terminalWrite("Commands: help | status | show demo | open chart | open academy | mission list | clear");break;case"status":terminalWrite("Mode: EDUCATION / DEMO\nBUILD / XWorld: no verified source configured\nUSDT: no market feed configured\nStorage: local browser only\nTrading functions: unavailable");break;case"show demo":terminalWrite("Sample dataset: "+demoBars.length+" bars\nLatest close (simulated): "+fmt(demoBars[demoBars.length-1].close));break;case"open chart":openPage("chart");terminalWrite("Opened Chart Studio.");break;case"open academy":openPage("academy");terminalWrite("Opened Learning Academy.");break;case"mission list":terminalWrite(missions.map((m,i)=>(appState.missions[m[0]]?"[x] ":"[ ] ")+(i+1)+". "+m[1]).join("\n"));break;case"clear":document.getElementById("terminalOutput").textContent="MARKET LAB TERMINAL v1.0\n";break;default:terminalWrite("Unknown command. Type help. Only local learning commands are supported.");}}
+document.getElementById("terminalForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("terminalInput"),cmd=input.value.trim().toLowerCase();if(!cmd)return;terminalWrite("marketlab $ "+cmd);input.value="";switch(cmd){case"help":terminalWrite("Commands: help | status | show demo | open chart | open academy | mission list | clear");break;case"status":terminalWrite("Mode: EDUCATION / DEMO\nStock universe: 34 reference symbols\nLive stock feed: not connected\nStorage: local browser only\nTrading functions: unavailable");break;case"show demo":terminalWrite("Sample dataset: "+demoBars.length+" bars\nLatest close (simulated): "+fmt(demoBars[demoBars.length-1].close));break;case"open chart":openPage("chart");terminalWrite("Opened Chart Studio.");break;case"open academy":openPage("academy");terminalWrite("Opened Learning Academy.");break;case"mission list":terminalWrite(missions.map((m,i)=>(appState.missions[m[0]]?"[x] ":"[ ] ")+(i+1)+". "+m[1]).join("\n"));break;case"clear":document.getElementById("terminalOutput").textContent="MARKET LAB TERMINAL v1.0\n";break;default:terminalWrite("Unknown command. Type help. Only local learning commands are supported.");}}
 );
 document.getElementById("reducedMotion").checked=!!appState.reducedMotion;document.getElementById("reducedMotion").addEventListener("change",e=>{appState.reducedMotion=e.target.checked;saveState();document.documentElement.style.setProperty("--motion-duration",e.target.checked?"0s":".22s");toast("Đã lưu cài đặt.");});
 function exportData(){const payload={version:1,exportedAt:new Date().toISOString(),app:"CODEPATH MARKET LAB educational terminal",dataMode:"local demo only",state:appState};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="codepath-market-lab-backup.json";a.click();URL.revokeObjectURL(url);toast("Đã xuất bản sao JSON.");}
 document.getElementById("exportBackup").addEventListener("click",exportData);
-document.getElementById("importBackup").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{if(f.size>1_000_000)throw Error("Tệp quá lớn (tối đa 1 MB).");const data=JSON.parse(await f.text());if(!data||data.app!=="CODEPATH MARKET LAB educational terminal"||!data.state||typeof data.state!=="object")throw Error("Tệp không đúng định dạng backup.");if(!confirm("Nhập backup và thay thế dữ liệu Market Lab hiện tại?"))return;appState={...defaultState,...data.state,missions:data.state.missions||{},courses:data.state.courses||{},notes:Array.isArray(data.state.notes)?data.state.notes:[]};saveState();renderMissions();renderCourses();renderNotes();toast("Đã khôi phục backup.");}catch(err){toast(err.message||"Không thể nhập tệp.");}finally{e.target.value="";}});
+document.getElementById("importBackup").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{if(f.size>1_000_000)throw Error("Tệp quá lớn (tối đa 1 MB).");const data=JSON.parse(await f.text());if(!data||data.app!=="CODEPATH MARKET LAB educational terminal"||!data.state||typeof data.state!=="object")throw Error("Tệp không đúng định dạng backup.");if(!confirm("Nhập backup và thay thế dữ liệu Market Lab hiện tại?"))return;appState={...defaultState,...data.state,missions:data.state.missions||{},courses:data.state.courses||{},watchlist:Array.isArray(data.state.watchlist)?data.state.watchlist:[],notes:Array.isArray(data.state.notes)?data.state.notes:[]};saveState();renderMissions();renderCourses();renderNotes();renderInstrumentDirectory();toast("Đã khôi phục backup.");}catch(err){toast(err.message||"Không thể nhập tệp.");}finally{e.target.value="";}});
 document.getElementById("resetMarketLab").addEventListener("click",()=>{if(!confirm("Xóa tiến độ khóa học, nhiệm vụ và ghi chú Market Lab trên thiết bị này? Learning Center 42 tuần vẫn được giữ nguyên."))return;appState=structuredClone(defaultState);saveState();renderMissions();renderCourses();renderNotes();toast("Đã đặt lại dữ liệu Market Lab.");});
-renderAllCharts();renderCourses();renderMissions();renderNotes();
+renderAllCharts();renderCourses();renderMissions();renderNotes();renderInstrumentDirectory();
 
 // Preserve the existing complete 42-week Learning Center and its progress logic.
 const phases=[
