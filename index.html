@@ -321,6 +321,21 @@ a{color:inherit;text-decoration:none}
 #overviewWatchlistRows .asset-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #overviewWatchlistRows .asset-copy small{line-height:1.45}
 #overviewWatchlistRows .watch-toggle{flex:none}
+
+/* Enhanced technical-chart presentation inspired by the supplied reference */
+.market-layout{grid-template-columns:minmax(0,1fr)!important}
+.market-layout>.chart-panel{width:100%;min-width:0}
+.market-layout .side-stack{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.chart-wrap{background:radial-gradient(ellipse at 50% 0%,#1b326366,transparent 58%),#050b18;min-height:370px}
+.chart-wrap:before{background:repeating-linear-gradient(0deg,transparent 0,transparent 17px,#294b7622 18px),repeating-linear-gradient(90deg,transparent 0,transparent 27px,#294b7620 28px)}
+.market-svg{width:100%;height:clamp(340px,42vw,560px);min-height:340px;display:block}
+#overviewChart{height:clamp(370px,43vw,560px)}
+#mainChart{height:clamp(410px,48vw,610px)}
+.chart-panel{border-color:#24385d;box-shadow:0 18px 48px #0005,inset 0 1px #ffffff08}
+.chart-toolbar{background:linear-gradient(90deg,#0b1830,#0b1427);border-bottom-color:#23385d}
+.chart-legend{background:#071020;border-top-color:#203452}
+.chart-foot{background:#081322}
+@media(max-width:780px){.market-layout .side-stack{grid-template-columns:1fr}.market-svg{height:320px;min-height:320px}#overviewChart{height:330px}#mainChart{height:360px}.chart-wrap{min-height:320px}}
 </style>
 </head>
 <body>
@@ -386,10 +401,10 @@ a{color:inherit;text-decoration:none}
   <div class="market-layout">
     <div class="panel-app chart-panel">
       <div class="chart-toolbar">
-        <div class="chart-title-wrap"><span class="instrument-mark">ML</span><span class="instrument-name"><b>MARKET LAB COMPOSITE</b><small>SIMULATED OHLCV · EDUCATIONAL DATA</small></span><span class="demo-badge">DEMO</span></div>
+        <div class="chart-title-wrap"><span class="instrument-mark">ML</span><span class="instrument-name"><b>ADVANCED TECHNICAL CHART</b><small>OHLC CANDLESTICKS · MOVING AVERAGES · VOLATILITY BAND · VOLUME</small></span><span class="demo-badge">DEMO</span></div>
         <div class="range-tabs" data-range-group="overviewChart"><button class="range-btn active" data-range="1D">1D</button><button class="range-btn" data-range="1W">1W</button><button class="range-btn" data-range="1M">1M</button></div>
       </div>
-      <div class="chart-wrap"><svg class="market-svg" id="overviewChart" viewBox="0 0 1100 440" role="img" aria-label="Biểu đồ nến mô phỏng Market Lab"></svg><div class="chart-tooltip" id="overviewTooltip"></div></div>
+      <div class="chart-wrap"><svg class="market-svg" id="overviewChart" viewBox="0 0 1240 520" role="img" aria-label="Biểu đồ kỹ thuật mô phỏng với lưới dày, nến, chỉ báo và khối lượng"></svg><div class="chart-tooltip" id="overviewTooltip"></div></div>
       <div class="chart-legend"><span class="legend-item"><i class="legend-line" style="--c:#ff3dbd"></i>MA 7</span><span class="legend-item"><i class="legend-line" style="--c:#f2d45c"></i>MA 18</span><span class="legend-item"><i class="legend-line" style="--c:#35e0e8"></i>MA 32</span><span class="legend-item">▮ Volume</span><span class="legend-item"><span style="color:#42dfb1">●</span> Up candle</span><span class="legend-item"><span style="color:#ff4cb5">●</span> Down candle</span></div>
       <div class="chart-foot"><span>DATASET: MARKET-LAB-SAMPLE-01</span><span>NOT A LIVE MARKET FEED</span><span id="overviewChartCount">84 BARS</span></div>
     </div>
@@ -438,8 +453,8 @@ a{color:inherit;text-decoration:none}
       <div class="chart-title-wrap"><span class="instrument-mark">ML</span><span class="instrument-name"><b>MARKET LAB COMPOSITE · DEMO</b><small id="chartSubtitle">84 CANDLES · SYNTHETIC SAMPLE</small></span></div>
       <div class="range-tabs" data-range-group="mainChart"><button class="range-btn active" data-range="1D">1D</button><button class="range-btn" data-range="1W">1W</button><button class="range-btn" data-range="1M">1M</button><button class="range-btn" data-range="3M">3M</button></div>
     </div>
-    <div class="chart-wrap"><svg class="market-svg" id="mainChart" viewBox="0 0 1100 500" role="img" aria-label="Biểu đồ nến mô phỏng tương tác"></svg><div class="chart-tooltip" id="mainTooltip"></div></div>
-    <div class="chart-legend"><span class="legend-item"><i class="legend-line" style="--c:#ff3dbd"></i>MA 7</span><span class="legend-item"><i class="legend-line" style="--c:#f2d45c"></i>MA 18</span><span class="legend-item"><i class="legend-line" style="--c:#35e0e8"></i>MA 32</span><span class="legend-item">▮ Volume histogram</span></div>
+    <div class="chart-wrap"><svg class="market-svg" id="mainChart" viewBox="0 0 1240 560" role="img" aria-label="Biểu đồ kỹ thuật mô phỏng tương tác với lưới dày và nhiều chỉ báo"></svg><div class="chart-tooltip" id="mainTooltip"></div></div>
+    <div class="chart-legend"><span class="legend-item"><i class="legend-line" style="--c:#ff3dbd"></i>MA 7</span><span class="legend-item"><i class="legend-line" style="--c:#f2d45c"></i>MA 18</span><span class="legend-item"><i class="legend-line" style="--c:#35e0e8"></i>MA 32</span><span class="legend-item"><i class="legend-line" style="--c:#8d7bff"></i>MA 48</span><span class="legend-item">▮ Volume histogram</span></div>
     <div class="chart-foot"><span>OHLC: OPEN · HIGH · LOW · CLOSE</span><span>HOVER CHART TO INSPECT SAMPLE BAR</span><span>NO ORDER / NO EXECUTION</span></div>
   </div>
   <div class="market-lower">
@@ -1113,32 +1128,139 @@ function generateDemo(n){const bars=[];let previous=103.2;for(let i=0;i<n;i++){c
 let currentRange="1M",demoBars=generateDemo(84),csvBars=null;
 const fmt=n=>Number(n).toFixed(2);
 function movingAverage(data,period,end){if(end<period-1)return null;let sum=0;for(let i=end-period+1;i<=end;i++)sum+=data[i].close;return sum/period;}
-function renderSvg(svgId,data,height){const svg=document.getElementById(svgId);if(!svg||!data||data.length<2){if(svg)svg.innerHTML="";return;}
- const W=1100,H=height||440,left=66,right=1060,top=28,priceBottom=H-105,volTop=H-82,volBottom=H-28,plotW=right-left;
- const lo=Math.min(...data.map(x=>x.low)),hi=Math.max(...data.map(x=>x.high)),pad=(hi-lo)*.12||1,min=lo-pad,max=hi+pad,step=plotW/data.length,candleW=Math.max(3,Math.min(9,step*.58));
- const y=v=>top+(max-v)/(max-min)*(priceBottom-top),x=i=>left+step*i+step/2,volumeMax=Math.max(...data.map(d=>d.volume))*1.15;
- let out='<defs><linearGradient id="'+svgId+'vol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35e0e8" stop-opacity=".48"/><stop offset="1" stop-color="#35e0e8" stop-opacity=".04"/></linearGradient><clipPath id="'+svgId+'clip"><rect x="'+left+'" y="'+top+'" width="'+plotW+'" height="'+(priceBottom-top)+'"/></clipPath></defs>';
- for(let k=0;k<=6;k++){const yy=top+(priceBottom-top)*k/6,val=max-(max-min)*k/6;out+='<line x1="'+left+'" y1="'+yy+'" x2="'+right+'" y2="'+yy+'" stroke="#1d3859" stroke-width="1" opacity=".72"/><text x="'+(right+9)+'" y="'+(yy+3)+'" fill="#7187a8" font-size="10">'+fmt(val)+'</text>';}
- for(let k=0;k<=10;k++){const xx=left+plotW*k/10;out+='<line x1="'+xx+'" y1="'+top+'" x2="'+xx+'" y2="'+volBottom+'" stroke="#17304e" stroke-width="1" opacity=".58"/>';}
- out+='<line x1="'+left+'" y1="'+(priceBottom+12)+'" x2="'+right+'" y2="'+(priceBottom+12)+'" stroke="#294260"/><text x="13" y="'+(top+3)+'" fill="#647d9f" font-size="9">PRICE</text><text x="13" y="'+(volTop+10)+'" fill="#647d9f" font-size="9">VOL</text>';
+function renderSvg(svgId,data,height){
+ const svg=document.getElementById(svgId);
+ if(!svg||!Array.isArray(data)||data.length<2){if(svg)svg.innerHTML="";return;}
+ const W=1240,H=height||520,left=54,right=1178,top=30,priceBottom=H-138,volTop=H-112,volBottom=H-42,plotW=right-left;
+ const lo=Math.min(...data.map(d=>d.low)),hi=Math.max(...data.map(d=>d.high)),pad=(hi-lo)*.14||1,min=lo-pad,max=hi+pad;
+ const step=plotW/data.length,candleW=Math.max(4,Math.min(10,step*.62));
+ const y=value=>top+(max-value)/(max-min)*(priceBottom-top);
+ const x=index=>left+step*index+step/2;
+ const volumeMax=Math.max(...data.map(d=>d.volume))*1.12||1;
+ const moving=(period,index)=>{
+  if(index<period-1)return null;
+  let total=0;for(let j=index-period+1;j<=index;j++)total+=data[j].close;
+  return total/period;
+ };
+ const spread=(period,index)=>{
+  const avg=moving(period,index);if(avg===null)return null;
+  let total=0;for(let j=index-period+1;j<=index;j++)total+=Math.pow(data[j].close-avg,2);
+  return Math.sqrt(total/period);
+ };
+ let out='';
+ out+='<defs>';
+ out+='<linearGradient id="'+svgId+'bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07152c"/><stop offset=".52" stop-color="#0b1230"/><stop offset="1" stop-color="#08101e"/></linearGradient>';
+ out+='<linearGradient id="'+svgId+'glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#183d78" stop-opacity=".35"/><stop offset="1" stop-color="#08101e" stop-opacity="0"/></linearGradient>';
+ out+='<linearGradient id="'+svgId+'volUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36f2cb" stop-opacity=".72"/><stop offset="1" stop-color="#1a7eaa" stop-opacity=".08"/></linearGradient>';
+ out+='<linearGradient id="'+svgId+'volDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff49c8" stop-opacity=".68"/><stop offset="1" stop-color="#9c287b" stop-opacity=".08"/></linearGradient>';
+ out+='<linearGradient id="'+svgId+'band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c84ee8" stop-opacity=".10"/><stop offset="1" stop-color="#35d8e8" stop-opacity=".025"/></linearGradient>';
+ out+='<filter id="'+svgId+'glowFx" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+ out+='<clipPath id="'+svgId+'clip"><rect x="'+left+'" y="'+top+'" width="'+plotW+'" height="'+(priceBottom-top)+'"/></clipPath>';
+ out+='<clipPath id="'+svgId+'volClip"><rect x="'+left+'" y="'+volTop+'" width="'+plotW+'" height="'+(volBottom-volTop)+'"/></clipPath>';
+ out+='</defs>';
+ out+='<rect width="'+W+'" height="'+H+'" fill="url(#'+svgId+'bg)"/>';
+ out+='<rect x="'+left+'" y="'+top+'" width="'+plotW+'" height="'+(priceBottom-top)+'" fill="url(#'+svgId+'glow)"/>';
+ out+='<ellipse cx="'+(left+plotW*.56)+'" cy="'+(top+90)+'" rx="420" ry="180" fill="#253a7a" opacity=".10"/>';
+ // Fine terminal grid: densely spaced orthogonal lines plus a slight diagonal technical mesh.
+ for(let gy=top;gy<=volBottom;gy+=18){
+  const major=Math.round((gy-top)/18)%4===0;
+  out+='<line x1="'+left+'" y1="'+gy+'" x2="'+right+'" y2="'+gy+'" stroke="'+(major?"#35527d":"#1a3154")+'" stroke-width="'+(major?1.05:.65)+'" opacity="'+(major?.56:.42)+'"/>';
+ }
+ for(let gx=left;gx<=right;gx+=28){
+  const major=Math.round((gx-left)/28)%4===0;
+  out+='<line x1="'+gx+'" y1="'+top+'" x2="'+(gx+12)+'" y2="'+volBottom+'" stroke="'+(major?"#314b75":"#192f50")+'" stroke-width="'+(major?1:.65)+'" opacity="'+(major?.44:.36)+'"/>';
+ }
+ for(let gx=left-190;gx<right;gx+=92){
+  out+='<path d="M'+gx+','+top+' L'+(gx+90)+','+priceBottom+'" stroke="#5975a1" stroke-width=".7" opacity=".16" fill="none"/>';
+ }
+ // Price scale and subtle axis labels.
+ for(let k=0;k<=8;k++){
+  const yy=top+(priceBottom-top)*k/8,val=max-(max-min)*k/8;
+  out+='<text x="'+(right+12)+'" y="'+(yy+4)+'" fill="#8299bb" font-size="10" font-family="monospace">'+fmt(val)+'</text>';
+ }
+ for(let k=0;k<7;k++){
+  const index=Math.min(data.length-1,Math.round(k*(data.length-1)/6));
+  out+='<text x="'+x(index)+'" y="'+(H-13)+'" fill="#7188aa" text-anchor="middle" font-size="10" font-family="monospace">'+String(data[index].time)+'</text>';
+ }
+ out+='<text x="12" y="'+(top+8)+'" fill="#60799f" font-size="9" font-family="monospace">PRICE</text>';
+ out+='<text x="12" y="'+(volTop+11)+'" fill="#60799f" font-size="9" font-family="monospace">VOL</text>';
+ out+='<line x1="'+left+'" y1="'+(volTop-9)+'" x2="'+right+'" y2="'+(volTop-9)+'" stroke="#547095" opacity=".45" stroke-dasharray="4 6"/>';
+ // Bollinger-style envelope around MA18: visual study overlay, not a trading signal.
+ let upper=[],lower=[];
+ for(let i=0;i<data.length;i++){
+  const avg=moving(18,i),sd=spread(18,i);
+  if(avg!==null&&sd!==null){upper.push([x(i),y(avg+sd*1.65)]);lower.push([x(i),y(avg-sd*1.65)]);}
+ }
+ if(upper.length>1){
+  let bandPath="M"+upper.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" L")+" L"+lower.slice().reverse().map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" L")+" Z";
+  out+='<path d="'+bandPath+'" fill="url(#'+svgId+'band)" stroke="#9a65dd" stroke-width="1" stroke-opacity=".38" clip-path="url(#'+svgId+'clip)"/>';
+ }
+ // Candlesticks with neon wicks and outlined bodies, similar to the supplied reference.
  out+='<g clip-path="url(#'+svgId+'clip)">';
- data.forEach((d,i)=>{const xx=x(i),up=d.close>=d.open,color=up?"#38dfb0":"#ff43b8",bodyTop=y(Math.max(d.open,d.close)),bodyBottom=y(Math.min(d.open,d.close)),bodyH=Math.max(2,bodyBottom-bodyTop);out+='<line x1="'+xx+'" y1="'+y(d.high)+'" x2="'+xx+'" y2="'+y(d.low)+'" stroke="'+color+'" stroke-width="1.25"/><rect x="'+(xx-candleW/2)+'" y="'+bodyTop+'" width="'+candleW+'" height="'+bodyH+'" rx=".7" fill="'+color+'" opacity=".94"/>';});
- const pathFor=p=>{let pts=[];for(let i=0;i<data.length;i++){const m=movingAverage(data,p,i);if(m!==null)pts.push((pts.length?"L":"M")+x(i).toFixed(1)+","+y(m).toFixed(1));}return pts.join(" ");};
- out+='<path d="'+pathFor(7)+'" fill="none" stroke="#ff39bb" stroke-width="2" opacity=".92"/><path d="'+pathFor(18)+'" fill="none" stroke="#f2d45c" stroke-width="1.6" opacity=".9"/><path d="'+pathFor(32)+'" fill="none" stroke="#35e0e8" stroke-width="1.5" opacity=".88"/>';
- // Small geometric annotations are visual markers only, not trade signals.
- [Math.floor(data.length*.22),Math.floor(data.length*.54),Math.floor(data.length*.81)].forEach((i,j)=>{const yy=y(data[i].high)+ (j%2?13:-12);out+='<path d="M'+x(i)+','+(yy-5)+' l5,9 h-10 Z" fill="'+(j===1?"#f2d45c":"#42e6d3")+'" opacity=".9"/>';});
+ data.forEach((d,i)=>{
+  const xx=x(i),up=d.close>=d.open,color=up?"#39f1c5":"#ff43bb";
+  const bodyTop=y(Math.max(d.open,d.close)),bodyBottom=y(Math.min(d.open,d.close));
+  const bodyH=Math.max(2.4,bodyBottom-bodyTop);
+  out+='<line x1="'+xx+'" y1="'+y(d.high)+'" x2="'+xx+'" y2="'+y(d.low)+'" stroke="'+color+'" stroke-width="1.45" opacity=".98"/>';
+  out+='<rect x="'+(xx-candleW/2)+'" y="'+bodyTop+'" width="'+candleW+'" height="'+bodyH+'" rx=".8" fill="'+color+'" stroke="'+(up?"#a4fff0":"#ffc1ec")+'" stroke-width=".6" opacity=".98"/>';
+ });
+ const linePath=period=>{
+  const points=[];
+  for(let i=0;i<data.length;i++){const value=moving(period,i);if(value!==null)points.push((points.length?"L":"M")+x(i).toFixed(1)+","+y(value).toFixed(1));}
+  return points.join(" ");
+ };
+ out+='<path d="'+linePath(7)+'" fill="none" stroke="#ff32c2" stroke-width="2.7" filter="url(#'+svgId+'glowFx)" opacity=".95"/>';
+ out+='<path d="'+linePath(18)+'" fill="none" stroke="#f4dc45" stroke-width="2.35" filter="url(#'+svgId+'glowFx)" opacity=".94"/>';
+ out+='<path d="'+linePath(32)+'" fill="none" stroke="#23dff0" stroke-width="2.1" opacity=".92"/>';
+ // Add a slower trend curve for visual context.
+ out+='<path d="'+linePath(48)+'" fill="none" stroke="#8d7bff" stroke-width="1.45" stroke-dasharray="6 4" opacity=".8"/>';
+ // Discrete chart annotations echo the visual reference; they are not buy/sell instructions.
+ [Math.floor(data.length*.16),Math.floor(data.length*.37),Math.floor(data.length*.61),Math.floor(data.length*.84)].forEach((index,j)=>{
+  const xx=x(index),yy=y(data[index].high)-(j%2?17:10);
+  if(j===1||j===3){
+   out+='<circle cx="'+xx+'" cy="'+yy+'" r="5.5" fill="#ff39c0" stroke="#ffd4f3" stroke-width="1.1" filter="url(#'+svgId+'glowFx)"/>';
+   out+='<circle cx="'+xx+'" cy="'+yy+'" r="10" fill="none" stroke="#ff39c0" stroke-opacity=".48"/>';
+  }else{
+   out+='<path d="M'+xx+','+(yy-8)+' l7,13 h-14 Z" fill="#f4df46" stroke="#fff3a1" stroke-width=".7"/>';
+  }
+ });
  out+='</g>';
- data.forEach((d,i)=>{const xx=x(i),barH=(d.volume/volumeMax)*(volBottom-volTop);out+='<rect x="'+(xx-candleW/2)+'" y="'+(volBottom-barH)+'" width="'+candleW+'" height="'+barH+'" fill="'+(d.close>=d.open?"#35d8b0":"#d844a0")+'" opacity=".42"/>';});
- for(let k=0;k<6;k++){const index=Math.min(data.length-1,Math.round(k*(data.length-1)/5));out+='<text x="'+x(index)+'" y="'+(H-7)+'" fill="#6d83a4" text-anchor="middle" font-size="9">'+data[index].time+'</text>';}
- out+='<line x1="'+left+'" y1="'+volTop+'" x2="'+right+'" y2="'+volTop+'" stroke="#203755" stroke-dasharray="3 5"/>';
- svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML=out;
+ // Volume bars below the price plot.
+ out+='<g clip-path="url(#'+svgId+'volClip)">';
+ data.forEach((d,i)=>{
+  const xx=x(i),barH=(d.volume/volumeMax)*(volBottom-volTop),fill=d.close>=d.open?"url(#"+svgId+"volUp)":"url(#"+svgId+"volDown)";
+  out+='<rect x="'+(xx-candleW/2)+'" y="'+(volBottom-barH)+'" width="'+candleW+'" height="'+barH+'" fill="'+fill+'"/>';
+ });
+ // Short cyan activity line in the lower indicator strip.
+ const activity=data.map((d,i)=>({x:x(i),y:volBottom-((d.volume/volumeMax)*(volBottom-volTop))}));
+ out+='<path d="'+activity.map((p,i)=>(i?"L":"M")+p.x.toFixed(1)+","+(Math.max(volTop+4,p.y-5)).toFixed(1)).join(" ")+'" fill="none" stroke="#20d9ec" stroke-width="1.35" opacity=".78"/>';
+ out+='</g>';
+ // Right-side current-price guide, labeled DEMO to avoid appearing as a quote.
+ const latest=data[data.length-1],latestY=y(latest.close);
+ out+='<line x1="'+left+'" y1="'+latestY+'" x2="'+right+'" y2="'+latestY+'" stroke="#f5d95b" stroke-width=".9" stroke-dasharray="5 5" opacity=".72"/>';
+ out+='<rect x="'+(right-4)+'" y="'+(latestY-10)+'" width="54" height="19" rx="4" fill="#5a4a1b" stroke="#f4d95b" stroke-width=".7"/>';
+ out+='<text x="'+(right+23)+'" y="'+(latestY+3)+'" text-anchor="middle" fill="#fff2a7" font-size="9" font-family="monospace">'+fmt(latest.close)+'</text>';
+ out+='<text x="'+left+'" y="'+(H-2)+'" fill="#58759a" font-size="8" font-family="monospace">SAMPLE TIME AXIS</text>';
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);
+ svg.setAttribute("preserveAspectRatio","none");
+ svg.innerHTML=out;
  svg.dataset.barCount=String(data.length);
- svg.onpointermove=ev=>{const tooltip=document.getElementById(svgId==="overviewChart"?"overviewTooltip":"mainTooltip");if(!tooltip)return;const rect=svg.getBoundingClientRect(),frac=Math.max(0,Math.min(.999,(ev.clientX-rect.left)/rect.width));const idx=Math.min(data.length-1,Math.floor(frac*data.length));const d=data[idx];tooltip.style.display="block";tooltip.style.left=Math.min(rect.width-150,Math.max(8,ev.clientX-rect.left+12))+"px";tooltip.style.top=Math.max(7,ev.clientY-rect.top-55)+"px";tooltip.innerHTML="<b>"+d.time+"</b>O "+fmt(d.open)+" · H "+fmt(d.high)+"<br>L "+fmt(d.low)+" · C "+fmt(d.close)+"<br>VOL "+Math.round(d.volume).toLocaleString("vi-VN");};
+ svg.onpointermove=ev=>{
+  const tooltip=document.getElementById(svgId==="overviewChart"?"overviewTooltip":"mainTooltip");
+  if(!tooltip)return;
+  const rect=svg.getBoundingClientRect(),svgX=(ev.clientX-rect.left)/rect.width*W;
+  const fraction=Math.max(0,Math.min(.999,(svgX-left)/plotW));
+  const index=Math.min(data.length-1,Math.floor(fraction*data.length)),d=data[index];
+  tooltip.style.display="block";
+  tooltip.style.left=Math.min(rect.width-160,Math.max(8,ev.clientX-rect.left+12))+"px";
+  tooltip.style.top=Math.max(7,ev.clientY-rect.top-62)+"px";
+  tooltip.innerHTML="<b>"+String(d.time)+"</b>O "+fmt(d.open)+" · H "+fmt(d.high)+"<br>L "+fmt(d.low)+" · C "+fmt(d.close)+"<br>VOL "+Math.round(d.volume).toLocaleString("vi-VN");
+ };
  svg.onpointerleave=()=>{const tooltip=document.getElementById(svgId==="overviewChart"?"overviewTooltip":"mainTooltip");if(tooltip)tooltip.style.display="none";};
 }
 function setRange(range){currentRange=range;const count=RANGE_COUNTS[range]||84;demoBars=generateDemo(count);document.querySelectorAll("[data-range-group]").forEach(g=>{g.querySelectorAll(".range-btn").forEach(b=>b.classList.toggle("active",b.dataset.range===range));});renderAllCharts();}
 function renderOverviewStats(){const last=demoBars[demoBars.length-1],high=Math.max(...demoBars.map(x=>x.high)),low=Math.min(...demoBars.map(x=>x.low)),vol=demoBars.reduce((a,b)=>a+b.volume,0);document.getElementById("overviewLast").textContent=fmt(last.close);document.getElementById("overviewRange").textContent=fmt(low)+" – "+fmt(high);document.getElementById("overviewVolume").textContent=Math.round(vol/1000)+"K";document.getElementById("snapOpen").textContent=fmt(last.open);document.getElementById("snapHigh").textContent=fmt(last.high);document.getElementById("snapLow").textContent=fmt(last.low);document.getElementById("snapClose").textContent=fmt(last.close);document.getElementById("snapVolume").textContent=Math.round(last.volume).toLocaleString("vi-VN");document.getElementById("snapChange").textContent=(last.close-last.open>=0?"+":"")+fmt(last.close-last.open);document.getElementById("overviewChartCount").textContent=demoBars.length+" BARS";document.getElementById("chartSubtitle").textContent=demoBars.length+" CANDLES · SYNTHETIC SAMPLE";const rows=demoBars.slice(-8).reverse().map((b,i)=>"<tr><td>"+b.time+"</td><td>"+fmt(b.open)+"</td><td>"+fmt(b.high)+"</td><td>"+fmt(b.low)+"</td><td>"+fmt(b.close)+"</td><td>"+Math.round(b.volume).toLocaleString("vi-VN")+"</td></tr>").join("");document.getElementById("recentBars").innerHTML=rows;}
-function renderAllCharts(){renderSvg("overviewChart",demoBars,440);renderSvg("mainChart",demoBars,500);renderOverviewStats();document.querySelectorAll("[data-range-group]").forEach(g=>g.querySelectorAll(".range-btn").forEach(b=>b.classList.toggle("active",b.dataset.range===currentRange)));}
+function renderAllCharts(){renderSvg("overviewChart",demoBars,520);renderSvg("mainChart",demoBars,560);renderOverviewStats();document.querySelectorAll("[data-range-group]").forEach(g=>g.querySelectorAll(".range-btn").forEach(b=>b.classList.toggle("active",b.dataset.range===currentRange)));}
 document.querySelectorAll("[data-range-group]").forEach(group=>group.addEventListener("click",e=>{const b=e.target.closest("[data-range]");if(b)setRange(b.dataset.range);}));
 document.getElementById("restoreDemo").addEventListener("click",()=>{csvBars=null;demoBars=generateDemo(RANGE_COUNTS[currentRange]);renderAllCharts();toast("Đã khôi phục bộ dữ liệu mô phỏng.");});
 const sampleCsv="time,open,high,low,close,volume\n2026-11-20T09:00:00+07:00,101,104,99,103,1200\n2026-11-21T09:00:00+07:00,103,106,101,105,1500\n2026-11-22T09:00:00+07:00,105,106,100,102,1700\n2026-11-23T09:00:00+07:00,102,104,98,99,1900\n2026-11-24T09:00:00+07:00,99,103,98,102,1350\n2026-11-25T09:00:00+07:00,102,108,101,107,2100\n2026-11-26T09:00:00+07:00,107,110,105,109,2200\n2026-11-27T09:00:00+07:00,109,111,104,106,2400\n2026-11-28T09:00:00+07:00,106,109,103,108,1800\n2026-11-29T09:00:00+07:00,108,112,107,111,2600";
