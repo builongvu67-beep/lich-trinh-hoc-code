@@ -479,7 +479,7 @@ a{color:inherit;text-decoration:none}
       <div class="callout">Biểu đồ sẽ xuất hiện sau khi chọn mã cổ phiếu.</div>
     </div>
     <div class="chart-foot"><span>PROVIDER: TRADINGVIEW</span><span>DELAYED DATA · DEPENDS ON EXCHANGE</span><span>WIDGET DATA IS NOT EXTRACTABLE</span></div>
-    <div class="callout" id="tvQuoteStatus" style="margin:10px 12px">Dữ liệu TradingView trên website là dữ liệu trễ, không phải realtime. Widget không có API để ứng dụng đọc OHLCV bên trong. Thống kê ở phần dưới sẽ tính từ tệp CSV bạn nhập cho đúng mã đang chọn.</div>
+    <div class="callout" id="tvQuoteStatus" style="margin:10px 12px">Dữ liệu TradingView trên website là dữ liệu trễ, không phải realtime. Widget không có API để ứng dụng đọc/xuất OHLCV bên trong. Thống kê bên dưới chỉ tính từ CSV lịch sử bạn nhập cho đúng mã đang chọn.</div>
   </div>
   <section class="panel-app panel-pad stock-analytics-panel" id="stockAnalyticsPanel" style="margin-top:12px">
     <div class="stock-analytics-heading">
@@ -840,7 +840,9 @@ const stockUniverse=[
 {symbol:"MA",name:"Mastercard Inc.",market:"US",exchange:"NYSE",tvSymbol:"NYSE:MA",currency:"USD",sector:"Payments"}
 ];
 const STOCK_HISTORY_KEY="market_lab_stock_history_v1";
+const STOCK_HISTORY_META_KEY="market_lab_stock_history_meta_v1";
 let stockHistoryBySymbol=readStockHistory();
+let stockHistoryMeta=readStockHistoryMeta();
 let stockAnalyticsPeriod="ALL";
 let stockAnalyticsReport=null;
 function readStockHistory(){
@@ -851,6 +853,8 @@ function saveStockHistory(){
  try{localStorage.setItem(STOCK_HISTORY_KEY,JSON.stringify(stockHistoryBySymbol));}
  catch(error){toast("Không đủ dung lượng lưu lịch sử. Hãy xuất báo cáo hoặc giảm số dòng CSV.");}
 }
+function readStockHistoryMeta(){try{const value=JSON.parse(localStorage.getItem(STOCK_HISTORY_META_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch(error){return {};}}
+function saveStockHistoryMeta(){try{localStorage.setItem(STOCK_HISTORY_META_KEY,JSON.stringify(stockHistoryMeta));}catch(error){toast("Không thể lưu thông tin nguồn dữ liệu.");}}
 function getSelectedStock(){
  const symbol=document.getElementById("liveSymbolSelect")?.value;
  return stockUniverse.find(stock=>stock.symbol===symbol)||null;
@@ -917,7 +921,7 @@ function renderStockAnalytics(){
  }
  stockAnalyticsReport=report;exportButton.disabled=false;
  meta.textContent=stock.symbol+" · "+report.count+" nến · "+report.periodLabel+" · Lưu trên thiết bị này.";
- status.textContent="Đã nạp "+rows.length+" dòng hợp lệ cho "+stock.symbol+". Thống kê tính từ CSV, không phải dữ liệu đọc từ widget.";
+ status.textContent="Đã nạp "+rows.length+" dòng cho "+stock.symbol+" · nguồn: "+(stockHistoryMeta[stock.symbol]?.fileName||"CSV nhập")+" · nhập lúc: "+formatStockTime(stockHistoryMeta[stock.symbol]?.importedAt||"Không rõ")+". Thống kê tính từ CSV, không phải dữ liệu đọc từ widget.";
  const cards=[
   ["high","HIGHEST HIGH",formatStockNumber(report.highest),"Thời điểm: "+formatStockTime(report.highestTime),"Max(high)"],
   ["low","LOWEST LOW",formatStockNumber(report.lowest),"Thời điểm: "+formatStockTime(report.lowestTime),"Min(low)"],
@@ -946,8 +950,10 @@ function importStockHistory(){
    if(dated.some(value=>!Number.isFinite(value)))throw new Error("Mọi giá trị time phải là ngày giờ hợp lệ, ví dụ 2026-11-29T09:00:00+07:00.");
    rows.sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
    if(rows.length>3000)throw new Error("Tối đa 3.000 nến cho mỗi mã trong bản lưu cục bộ.");
+   for(let index=1;index<rows.length;index++){if(Date.parse(rows[index].time)===Date.parse(rows[index-1].time))throw new Error("Phát hiện timestamp trùng lặp: "+rows[index].time);}
    stockHistoryBySymbol[stock.symbol]=rows;
-   saveStockHistory();
+   stockHistoryMeta[stock.symbol]={fileName:file.name,importedAt:new Date().toISOString(),rowCount:rows.length,firstTime:rows[0].time,lastTime:rows[rows.length-1].time};
+   saveStockHistory();saveStockHistoryMeta();
    stockAnalyticsPeriod="ALL";
    document.querySelectorAll("[data-stock-period]").forEach(button=>button.classList.toggle("active",button.dataset.stockPeriod==="ALL"));
    renderStockAnalytics();
@@ -975,7 +981,7 @@ document.getElementById("exportStockAnalytics").addEventListener("click",()=>{
 document.getElementById("clearStockHistory").addEventListener("click",()=>{
  const stock=getSelectedStock();if(!stock)return;
  if(!confirm("Xóa lịch sử CSV đã lưu cho "+stock.symbol+" trên thiết bị này?"))return;
- delete stockHistoryBySymbol[stock.symbol];saveStockHistory();renderStockAnalytics();toast("Đã xóa lịch sử "+stock.symbol+".");
+ delete stockHistoryBySymbol[stock.symbol];delete stockHistoryMeta[stock.symbol];saveStockHistory();saveStockHistoryMeta();renderStockAnalytics();toast("Đã xóa lịch sử "+stock.symbol+".");
 });
 document.getElementById("downloadStockTemplate").addEventListener("click",()=>{
  const csv="time,open,high,low,close,volume\n2026-11-24T09:00:00+07:00,100,105,98,103,1200\n2026-11-25T09:00:00+07:00,103,108,101,106,1500\n2026-11-26T09:00:00+07:00,106,109,103,104,1700";
@@ -1225,9 +1231,9 @@ function terminalWrite(text){const o=document.getElementById("terminalOutput");o
 document.getElementById("terminalForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("terminalInput"),cmd=input.value.trim().toLowerCase();if(!cmd)return;terminalWrite("marketlab $ "+cmd);input.value="";switch(cmd){case"help":terminalWrite("Commands: help | status | show demo | open chart | open academy | mission list | clear");break;case"status":terminalWrite("Mode: EDUCATION / DEMO\nStock universe: 34 reference symbols\nTradingView widget: delayed data · raw market API: not connected\nStorage: local browser only\nTrading functions: unavailable");break;case"show demo":terminalWrite("Sample dataset: "+demoBars.length+" bars\nLatest close (simulated): "+fmt(demoBars[demoBars.length-1].close));break;case"open chart":openPage("chart");terminalWrite("Opened Chart Studio.");break;case"open academy":openPage("academy");terminalWrite("Opened Learning Academy.");break;case"mission list":terminalWrite(missions.map((m,i)=>(appState.missions[m[0]]?"[x] ":"[ ] ")+(i+1)+". "+m[1]).join("\n"));break;case"clear":document.getElementById("terminalOutput").textContent="MARKET LAB TERMINAL v1.0\n";break;default:terminalWrite("Unknown command. Type help. Only local learning commands are supported.");}}
 );
 document.getElementById("reducedMotion").checked=!!appState.reducedMotion;document.getElementById("reducedMotion").addEventListener("change",e=>{appState.reducedMotion=e.target.checked;saveState();document.documentElement.style.setProperty("--motion-duration",e.target.checked?"0s":".22s");toast("Đã lưu cài đặt.");});
-function exportData(){const payload={version:1,exportedAt:new Date().toISOString(),app:"CODEPATH MARKET LAB educational terminal",dataMode:"local demo only",state:appState};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="codepath-market-lab-backup.json";a.click();URL.revokeObjectURL(url);toast("Đã xuất bản sao JSON.");}
+function exportData(){const payload={version:2,exportedAt:new Date().toISOString(),app:"CODEPATH MARKET LAB educational terminal",dataMode:"local educational data",state:appState,stockHistory:stockHistoryBySymbol,stockHistoryMeta};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="codepath-market-lab-backup.json";a.click();URL.revokeObjectURL(url);toast("Đã xuất bản sao JSON.");}
 document.getElementById("exportBackup").addEventListener("click",exportData);
-document.getElementById("importBackup").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{if(f.size>1_000_000)throw Error("Tệp quá lớn (tối đa 1 MB).");const data=JSON.parse(await f.text());if(!data||data.app!=="CODEPATH MARKET LAB educational terminal"||!data.state||typeof data.state!=="object")throw Error("Tệp không đúng định dạng backup.");if(!confirm("Nhập backup và thay thế dữ liệu Market Lab hiện tại?"))return;appState={...defaultState,...data.state,missions:data.state.missions||{},courses:data.state.courses||{},watchlist:Array.isArray(data.state.watchlist)?data.state.watchlist:[],notes:Array.isArray(data.state.notes)?data.state.notes:[]};saveState();renderMissions();renderCourses();renderNotes();renderInstrumentDirectory();toast("Đã khôi phục backup.");}catch(err){toast(err.message||"Không thể nhập tệp.");}finally{e.target.value="";}});
+document.getElementById("importBackup").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{if(f.size>4_000_000)throw Error("Tệp quá lớn (tối đa 4 MB).");const data=JSON.parse(await f.text());if(!data||data.app!=="CODEPATH MARKET LAB educational terminal"||!data.state||typeof data.state!=="object")throw Error("Tệp không đúng định dạng backup.");if(!confirm("Nhập backup và thay thế dữ liệu Market Lab hiện tại?"))return;appState={...defaultState,...data.state,missions:data.state.missions||{},courses:data.state.courses||{},watchlist:Array.isArray(data.state.watchlist)?data.state.watchlist:[],notes:Array.isArray(data.state.notes)?data.state.notes:[]};stockHistoryBySymbol=data.stockHistory&&typeof data.stockHistory==="object"?data.stockHistory:{};stockHistoryMeta=data.stockHistoryMeta&&typeof data.stockHistoryMeta==="object"?data.stockHistoryMeta:{};saveState();saveStockHistory();saveStockHistoryMeta();renderMissions();renderCourses();renderNotes();renderInstrumentDirectory();renderStockAnalytics();toast("Đã khôi phục backup gồm cả lịch sử dữ liệu mã cổ phiếu.");}catch(err){toast(err.message||"Không thể nhập tệp.");}finally{e.target.value="";}});
 document.getElementById("resetMarketLab").addEventListener("click",()=>{if(!confirm("Xóa tiến độ khóa học, nhiệm vụ và ghi chú Market Lab trên thiết bị này? Learning Center 42 tuần vẫn được giữ nguyên."))return;appState=structuredClone(defaultState);saveState();renderMissions();renderCourses();renderNotes();toast("Đã đặt lại dữ liệu Market Lab.");});
 renderAllCharts();renderCourses();renderMissions();renderNotes();renderInstrumentDirectory();populateTradingViewSymbols();
 
