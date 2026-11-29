@@ -795,7 +795,7 @@ function loadTradingViewQuote(){
  credit.appendChild(link);
  const script=document.createElement("script");script.type="text/javascript";script.async=true;
  script.src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js";
- script.textContent=JSON.stringify({
+ script.innerHTML=JSON.stringify({
   symbols:[[stock.name,stock.tvSymbol+"|1D"]],
   chartOnly:false,calendar:false,details:true,hide_side_toolbar:false,
   allow_symbol_change:false,save_image:false,show_popup_button:false,
@@ -806,6 +806,7 @@ function loadTradingViewQuote(){
   fontSize:"10",noTimeScale:false,valuesTracking:"1",changeMode:"price-and-percent",
   chartType:"candlesticks",dateRanges:["1d|1","1m|30","3m|60","12m|1D","60m|1W","all|1M"]
  });
+ script.onerror=()=>{document.getElementById("tvQuoteStatus").textContent="Không tải được widget TradingView. Hãy kiểm tra kết nối mạng hoặc mở mã này trực tiếp trên TradingView.";};
  outer.append(mount,credit,script);host.appendChild(outer);
  const status=document.getElementById("tvQuoteStatus");
  status.textContent="Đang nhúng dữ liệu từ TradingView cho "+stock.tvSymbol+". Dữ liệu có thể bị trễ theo quyền của sàn; HOSE/HNX được TradingView công bố trễ 15 phút ở cấp dữ liệu miễn phí. Nếu mã không được hỗ trợ, widget sẽ hiển thị trạng thái từ TradingView.";
@@ -888,7 +889,7 @@ function renderOverviewStats(){const last=demoBars[demoBars.length-1],high=Math.
 function renderAllCharts(){renderSvg("overviewChart",demoBars,440);renderSvg("mainChart",demoBars,500);renderOverviewStats();document.querySelectorAll("[data-range-group]").forEach(g=>g.querySelectorAll(".range-btn").forEach(b=>b.classList.toggle("active",b.dataset.range===currentRange)));}
 document.querySelectorAll("[data-range-group]").forEach(group=>group.addEventListener("click",e=>{const b=e.target.closest("[data-range]");if(b)setRange(b.dataset.range);}));
 document.getElementById("restoreDemo").addEventListener("click",()=>{csvBars=null;demoBars=generateDemo(RANGE_COUNTS[currentRange]);renderAllCharts();toast("Đã khôi phục bộ dữ liệu mô phỏng.");});
-const sampleCsv="time,open,high,low,close,volume\nT01,101,104,99,103,1200\nT02,103,106,101,105,1500\nT03,105,106,100,102,1700\nT04,102,104,98,99,1900\nT05,99,103,98,102,1350\nT06,102,108,101,107,2100\nT07,107,110,105,109,2200\nT08,109,111,104,106,2400\nT09,106,109,103,108,1800\nT10,108,112,107,111,2600";
+const sampleCsv="time,open,high,low,close,volume\n2026-11-20T09:00:00+07:00,101,104,99,103,1200\n2026-11-21T09:00:00+07:00,103,106,101,105,1500\n2026-11-22T09:00:00+07:00,105,106,100,102,1700\n2026-11-23T09:00:00+07:00,102,104,98,99,1900\n2026-11-24T09:00:00+07:00,99,103,98,102,1350\n2026-11-25T09:00:00+07:00,102,108,101,107,2100\n2026-11-26T09:00:00+07:00,107,110,105,109,2200\n2026-11-27T09:00:00+07:00,109,111,104,106,2400\n2026-11-28T09:00:00+07:00,106,109,103,108,1800\n2026-11-29T09:00:00+07:00,108,112,107,111,2600";
 document.getElementById("loadSampleCsv").addEventListener("click",()=>{document.getElementById("csvInput").value=sampleCsv;toast("Đã nạp CSV mẫu để thực hành.");});
 document.getElementById("csvFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>1_000_000){toast("Tệp CSV tối đa 1 MB.");return;}document.getElementById("csvInput").value=await f.text();toast("Đã đọc tệp cục bộ.");e.target.value="";});
 
@@ -923,7 +924,8 @@ function calculateAnalytics(rows,period){
  const averageVolume=data.reduce((sum,x)=>sum+x.volume,0)/data.length;
  const range=maxRow.high-minRow.low;
  const rangePct=minRow.low!==0?range/Math.abs(minRow.low)*100:null;
- return {period,count:data.length,filterNote,highest:maxRow.high,highestTime:maxRow.time,lowest:minRow.low,lowestTime:minRow.time,averageClose:mean,medianClose:median,range,rangePct,averageVolume,stdev:Math.sqrt(variance),latestClose:data[data.length-1].close,latestTime:data[data.length-1].time,source:"User-imported OHLCV CSV",method:"Highest = max(high); Lowest = min(low); Average = arithmetic mean(close); Median = median(close); volatility = population standard deviation of close."};
+ const latestCandidates=data.map(row=>({row,time:Date.parse(row.time)})).filter(x=>Number.isFinite(x.time));const latestRow=latestCandidates.length?latestCandidates.reduce((best,item)=>item.time>best.time?item:best,latestCandidates[0]).row:data[data.length-1];
+ return {period,count:data.length,filterNote,highest:maxRow.high,highestTime:maxRow.time,lowest:minRow.low,lowestTime:minRow.time,averageClose:mean,medianClose:median,range,rangePct,averageVolume,stdev:Math.sqrt(variance),latestClose:latestRow.close,latestTime:latestRow.time,source:"User-imported OHLCV CSV",method:"Highest = max(high); Lowest = min(low); Average = arithmetic mean(close); Median = median(close); volatility = population standard deviation of close."};
 }
 function renderAdvancedAnalytics(rows){
  const grid=document.getElementById("analyticsGrid"),meta=document.getElementById("analyticsMeta"),exportButton=document.getElementById("exportAnalytics");
