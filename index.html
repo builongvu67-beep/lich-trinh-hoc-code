@@ -210,6 +210,34 @@ a{color:inherit;text-decoration:none}
 @media(max-width:780px){body{overflow:hidden}.app-shell{grid-template-columns:1fr}.sidebar{position:fixed!important;left:0;top:0;bottom:0;height:100dvh!important;min-height:0!important;width:260px!important;transform:translateX(-105%);transition:transform .22s;box-shadow:18px 0 40px #0008}.sidebar.show{transform:translateX(0)}.mobile-toggle{display:inline-grid;place-items:center}.app-topbar{height:55px;padding:0 13px}.page{padding:19px 13px 34px}#page-learning{padding:13px 10px 30px}.top-chip{display:none}.market-layout,.market-lower,.two-col{grid-template-columns:1fr}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-head{align-items:flex-start;flex-direction:column}.range-tabs{width:100%}.chart-toolbar{align-items:flex-start;flex-direction:column}.chart-foot{font-size:7px}}
 @media(max-width:520px){.side-stack,.lesson-grid,.grid-stats{grid-template-columns:1fr 1fr}.metric{padding:10px}.metric strong{font-size:19px}.page-title{font-size:25px}.chart-legend{gap:9px}.market-svg{min-height:210px}.head-actions{width:100%}.btn-app{font-size:9px;padding:8px 9px}.two-col{gap:9px}.app-topbar .breadcrumb{font-size:9px}}
 
+
+.mlib-toolbar{display:grid;gap:10px;margin:14px 0 16px}
+.mlib-search{position:relative;display:block;max-width:620px}
+.mlib-search span{position:absolute;left:12px;top:8px;color:#7e94b4}
+.mlib-search input{width:100%;border:1px solid #223754;background:#0b1628;color:#e8f0ff;border-radius:10px;padding:10px 12px 10px 34px;font-size:10px;outline:none}
+.mlib-search input:focus{border-color:#35aeb9}
+.mlib-filters{display:flex;gap:6px;flex-wrap:wrap}
+.mlib-filters button{border:1px solid #213653;border-radius:99px;background:#0c1729;color:#8fa3c1;padding:7px 11px;font-size:9px}
+.mlib-filters button.active{background:#123844;border-color:#2d7c83;color:#d7fffb}
+.mlib-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;max-width:1050px}
+.mlib-card{overflow:hidden;border:1px solid #24354f;border-radius:15px;background:#0b1424;box-shadow:0 12px 30px #0003;transition:transform .18s,border-color .18s}
+.mlib-card:hover{transform:translateY(-2px);border-color:#376477}
+.mlib-image{height:190px;position:relative;overflow:hidden;background:#081426}
+.mlib-image svg{display:block;width:100%;height:100%;object-fit:cover}
+.mlib-image-caption{position:absolute;left:10px;bottom:9px;padding:4px 7px;border-radius:5px;background:#040b18c9;border:1px solid #ffffff1c;color:#d6e6ff;font:8px ui-monospace,monospace;letter-spacing:1px}
+.mlib-body{padding:12px 13px 14px}
+.mlib-topic{font-size:8px;font-weight:950;letter-spacing:1.15px;color:#56dce0}
+.mlib-body h2{font-size:16px;line-height:1.35;letter-spacing:-.25px;margin:6px 0 6px;color:#f1f5ff}
+.mlib-body>p{font-size:10px;line-height:1.65;color:#8da0bd;margin:0;min-height:48px}
+.mlib-source{display:flex;align-items:center;gap:8px;border-top:1px solid #1d2c44;margin-top:11px;padding-top:10px}
+.mlib-source-mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:none;background:#133c58;border:1px solid #28687b;color:#9cecf0;font-size:9px;font-weight:950}
+.mlib-source-mark.mlib-source-acb{background:#123d43;border-color:#27675d;color:#98f0ca}
+.mlib-source>span:nth-child(2){min-width:0;flex:1}
+.mlib-source b{display:block;font-size:9px;color:#c9d8ed}
+.mlib-source small{display:block;color:#7085a5;font-size:8px;line-height:1.45;margin-top:2px}
+.mlib-source .btn-app{white-space:nowrap;padding:7px 9px;font-size:8px}
+@media(max-width:780px){.mlib-feed{grid-template-columns:1fr;max-width:620px}.mlib-image{height:clamp(155px,44vw,230px)}}
+@media(min-width:781px){.mlib-card:nth-child(-n+2) .mlib-image{height:220px}}
 </style>
 </head>
 <body>
@@ -229,6 +257,7 @@ a{color:inherit;text-decoration:none}
   <div class="side-caption">LEARNING & RESEARCH</div>
   <nav class="side-nav" aria-label="Learning navigation">
     <button class="nav-link" data-page-link="academy"><span class="nav-ico">▤</span>Learning Academy</button>
+    <button class="nav-link" data-page-link="library"><span class="nav-ico">▧</span>Market Library</button>
     <button class="nav-link" data-page-link="missions"><span class="nav-ico">✓</span>Missions & Tasks</button>
     <button class="nav-link" data-page-link="notebook"><span class="nav-ico">▧</span>Research Notebook</button>
     <button class="nav-link" data-page-link="terminal"><span class="nav-ico">⌘</span>Command Console</button>
@@ -401,6 +430,80 @@ a{color:inherit;text-decoration:none}
   <div class="panel-app panel-pad" style="margin-top:12px"><div class="panel-head"><h3>COURSE COMPLETION</h3><small id="courseCompletionText">0 / 6 COMPLETE</small></div><div class="progress-track-app"><span id="courseProgress"></span></div><p class="page-subtitle" style="margin-top:9px">Tiến độ được lưu trên trình duyệt này. Mỗi khóa có một bài đọc, lệnh tham khảo và nhiệm vụ thực hành.</p></div>
 </section>
 
+
+<section class="page" id="page-library">
+  <div class="page-head">
+    <div><div class="page-eyebrow">MARKET KNOWLEDGE · VISUAL LIBRARY</div><h1 class="page-title">Market Library</h1><p class="page-subtitle">Thư viện bài đọc về cổ phiếu, cách đọc biểu đồ và phân tích dữ liệu. Bố cục thẻ bài viết: ảnh minh họa lớn, tiêu đề và nguồn tài liệu bên dưới.</p></div>
+    <div class="head-actions"><span class="demo-badge">EDUCATION ONLY</span><button class="btn-app" data-page-link="chart">Mở Chart Studio →</button></div>
+  </div>
+  <div class="notice">Ảnh biểu đồ trong thư viện là minh họa giáo dục, không phải dữ liệu giá trực tiếp. Nội dung giúp học khái niệm và đọc dữ liệu, không đưa ra khuyến nghị đầu tư hoặc giao dịch.</div>
+  <div class="mlib-toolbar">
+    <label class="mlib-search"><span>⌕</span><input id="marketLibrarySearch" type="search" placeholder="Tìm bài viết: cổ phiếu, nến, giá trung bình..."></label>
+    <div class="mlib-filters" id="marketLibraryFilters"><button class="active" data-mlib-filter="all">Tất cả</button><button data-mlib-filter="basics">Kiến thức cơ bản</button><button data-mlib-filter="charts">Biểu đồ</button><button data-mlib-filter="data">Dữ liệu</button><button data-mlib-filter="python">Python</button></div>
+  </div>
+  <div class="mlib-feed" id="marketLibraryFeed">
+    <article class="mlib-card" data-mlib-category="basics" data-mlib-search="cổ phiếu là gì thị trường chứng khoán kiến thức cơ bản">
+      <div class="mlib-image mlib-image-chart" role="img" aria-label="Minh họa biểu đồ nến nhiều chỉ báo trên nền lưới tối">
+        <svg viewBox="0 0 900 470" aria-hidden="true">
+          <defs><linearGradient id="mlibChartBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08152d"/><stop offset="1" stop-color="#111d40"/></linearGradient><linearGradient id="mlibChartGlow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#24d8e5" stop-opacity=".2"/><stop offset="1" stop-color="#24d8e5" stop-opacity="0"/></linearGradient></defs>
+          <rect width="900" height="470" fill="url(#mlibChartBg)"/>
+          <g stroke="#36517c" stroke-width="1" opacity=".65"><path d="M0 48H900M0 96H900M0 144H900M0 192H900M0 240H900M0 288H900M0 336H900M0 384H900M0 432H900"/><path d="M60 0V470M130 0V470M200 0V470M270 0V470M340 0V470M410 0V470M480 0V470M550 0V470M620 0V470M690 0V470M760 0V470M830 0V470"/></g>
+          <path d="M0 337 L70 321 120 342 180 287 235 300 290 236 350 260 405 205 465 231 520 172 575 198 635 146 690 165 750 112 810 130 900 74" fill="none" stroke="#ff3fc0" stroke-width="4"/>
+          <path d="M0 380 Q140 337 230 350 T450 270 T670 230 T900 145" fill="none" stroke="#f1d35a" stroke-width="3"/>
+          <path d="M0 410 Q120 398 240 365 T470 345 T680 270 T900 247" fill="none" stroke="#36dce8" stroke-width="3"/>
+          <g stroke-width="3">
+            <g stroke="#45e1b6" fill="#45e1b6"><path d="M55 220V310M47 244H63V282H47Z"/><path d="M120 202V282M112 220H128V259H112Z"/><path d="M190 187V269M182 205H198V244H182Z"/><path d="M260 150V239M252 168H268V215H252Z"/><path d="M330 133V216M322 153H338V194H322Z"/><path d="M400 117V203M392 136H408V181H392Z"/><path d="M470 95V182M462 115H478V162H462Z"/><path d="M540 120V211M532 145H548V183H532Z"/><path d="M610 80V176M602 102H618V153H602Z"/><path d="M680 104V199M672 126H688V174H672Z"/><path d="M750 72V160M742 91H758V139H742Z"/><path d="M820 58V147M812 78H828V125H812Z"/></g>
+            <g stroke="#fa4aa9" fill="#fa4aa9"><path d="M88 236V324M80 258H96V302H80Z"/><path d="M225 220V299M217 240H233V282H217Z"/><path d="M365 186V275M357 206H373V255H357Z"/><path d="M505 166V252M497 184H513V232H497Z"/><path d="M645 142V228M637 164H653V207H637Z"/><path d="M785 124V215M777 147H793V192H777Z"/></g>
+          </g>
+          <g fill="#d8e6ff" font-family="Arial,sans-serif" font-size="13" opacity=".8"><text x="20" y="28">PRICE CHART · ILLUSTRATION</text><text x="790" y="30">HIGH</text><text x="790" y="450">LOW</text></g>
+          <path d="M0 0L900 0 900 470 0 470Z" fill="url(#mlibChartGlow)" opacity=".3"/>
+        </svg>
+        <span class="mlib-image-caption">MARKET CHART · ILLUSTRATION</span>
+      </div>
+      <div class="mlib-body"><div class="mlib-topic">KIẾN THỨC CƠ BẢN · 6 PHÚT ĐỌC</div><h2>Cổ phiếu là gì?</h2><p>Khái niệm cổ phiếu, doanh nghiệp phát hành, thị trường chứng khoán và những thuật ngữ cơ bản cần biết trước khi đọc bảng dữ liệu.</p><div class="mlib-source"><span class="mlib-source-mark">TT</span><span><b>Tài liệu giáo dục thị trường</b><small>Nội dung nhập môn · không phải khuyến nghị đầu tư</small></span><button class="btn-app" data-open-article="stock-basics">Đọc bài →</button></div></div>
+    </article>
+
+    <article class="mlib-card" data-mlib-category="basics" data-mlib-search="cổ phiếu là gì có mấy loại thị trường đầu tư kiến thức acb">
+      <div class="mlib-image mlib-image-growth" role="img" aria-label="Minh họa cột dữ liệu và đường xu hướng tăng trên nền xanh">
+        <svg viewBox="0 0 900 470" aria-hidden="true">
+          <defs><linearGradient id="mlibGrowthBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071a38"/><stop offset=".55" stop-color="#07526a"/><stop offset="1" stop-color="#102c4c"/></linearGradient><radialGradient id="mlibGrowthLight"><stop stop-color="#18d9b8" stop-opacity=".38"/><stop offset="1" stop-color="#18d9b8" stop-opacity="0"/></radialGradient></defs>
+          <rect width="900" height="470" fill="url(#mlibGrowthBg)"/><circle cx="760" cy="70" r="280" fill="url(#mlibGrowthLight)"/>
+          <g stroke="#a7f7ff" stroke-opacity=".2"><path d="M0 85H900M0 160H900M0 235H900M0 310H900M0 385H900"/></g>
+          <g fill="#0cb8dd" opacity=".82"><rect x="50" y="325" width="40" height="95"/><rect x="112" y="290" width="40" height="130"/><rect x="174" y="305" width="40" height="115"/><rect x="236" y="247" width="40" height="173"/><rect x="298" y="266" width="40" height="154"/><rect x="360" y="205" width="40" height="215"/><rect x="422" y="228" width="40" height="192"/><rect x="484" y="165" width="40" height="255"/><rect x="546" y="190" width="40" height="230"/><rect x="608" y="128" width="40" height="292"/><rect x="670" y="148" width="40" height="272"/><rect x="732" y="89" width="40" height="331"/><rect x="794" y="110" width="40" height="310"/></g>
+          <path d="M30 338 L115 302 190 326 270 258 350 279 430 209 512 232 590 156 670 178 754 91 855 43" fill="none" stroke="#b9f4ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M810 46L867 33 850 89" fill="none" stroke="#b9f4ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M30 380 Q180 335 310 348 T590 245 T870 180" fill="none" stroke="#f2d65b" stroke-width="4" opacity=".9"/>
+          <g fill="#dffaff" font-family="Arial,sans-serif" font-size="14"><text x="32" y="36">DATA & MARKET EDUCATION</text><text x="32" y="61" opacity=".7">ILLUSTRATIVE VISUAL</text></g>
+        </svg>
+        <span class="mlib-image-caption">DATA VISUALIZATION · ILLUSTRATION</span>
+      </div>
+      <div class="mlib-body"><div class="mlib-topic">KIẾN THỨC CƠ BẢN · 8 PHÚT ĐỌC</div><h2>Thị trường chứng khoán vận hành như thế nào?</h2><p>Tìm hiểu vai trò của sở giao dịch, công ty chứng khoán, nhà đầu tư, bảng giá và vì sao mỗi nguồn dữ liệu cần có thời điểm cập nhật.</p><div class="mlib-source"><span class="mlib-source-mark mlib-source-acb">A</span><span><b>Market Learning Notes</b><small>Bài đọc khái niệm · ví dụ minh họa</small></span><button class="btn-app" data-open-article="market-basics">Đọc bài →</button></div></div>
+    </article>
+
+    <article class="mlib-card" data-mlib-category="charts" data-mlib-search="đọc biểu đồ nến candlestick open high low close">
+      <div class="mlib-image mlib-image-candles"><svg viewBox="0 0 900 300" aria-hidden="true"><rect width="900" height="300" fill="#09172c"/><g stroke="#243d5c"><path d="M0 50H900M0 100H900M0 150H900M0 200H900M0 250H900M90 0V300M180 0V300M270 0V300M360 0V300M450 0V300M540 0V300M630 0V300M720 0V300M810 0V300"/></g><g stroke-width="5"><g stroke="#3ce0b4" fill="#3ce0b4"><path d="M105 62V210M95 110H115V180H95Z"/><path d="M245 42V190M235 76H255V145H235Z"/><path d="M385 30V172M375 60H395V120H375Z"/><path d="M525 45V205M515 88H535V165H515Z"/><path d="M665 25V165M655 58H675V120H655Z"/></g><g stroke="#ff4cb3" fill="#ff4cb3"><path d="M175 50V230M165 92H185V170H165Z"/><path d="M315 55V240M305 95H325V190H305Z"/><path d="M455 70V230M445 112H465V190H445Z"/><path d="M595 60V220M585 92H605V180H585Z"/><path d="M735 48V245M725 102H745V200H725Z"/></g></g><path d="M25 245 Q160 185 265 205 T510 115 T870 70" fill="none" stroke="#ff3dbd" stroke-width="3"/><path d="M25 265 Q200 230 360 218 T870 120" fill="none" stroke="#f2d45c" stroke-width="3"/></svg><span class="mlib-image-caption">CANDLESTICK BASICS</span></div>
+      <div class="mlib-body"><div class="mlib-topic">BIỂU ĐỒ · 5 PHÚT ĐỌC</div><h2>Cách đọc một cây nến</h2><p>Phân biệt Open, High, Low, Close; hiểu thân nến và bóng nến phản ánh khoảng quan sát như thế nào.</p><div class="mlib-source"><span class="mlib-source-mark">CH</span><span><b>Chart Study</b><small>Minh họa OHLC · dữ liệu giả lập</small></span><button class="btn-app" data-open-article="candles">Đọc bài →</button></div></div>
+    </article>
+
+    <article class="mlib-card" data-mlib-category="data" data-mlib-search="giá cao nhất thấp nhất trung bình average min max">
+      <div class="mlib-image mlib-image-stats"><svg viewBox="0 0 900 300" aria-hidden="true"><rect width="900" height="300" fill="#08182a"/><g stroke="#25405d"><path d="M0 55H900M0 110H900M0 165H900M0 220H900M120 0V300M240 0V300M360 0V300M480 0V300M600 0V300M720 0V300M840 0V300"/></g><path d="M20 195L120 120 220 160 320 80 420 138 520 105 620 166 720 82 870 115" fill="none" stroke="#37dce4" stroke-width="5"/><path d="M20 151H880" stroke="#f3d45c" stroke-width="3" stroke-dasharray="12 8"/><path d="M20 60H880" stroke="#ff49b5" stroke-width="2" stroke-dasharray="7 8"/><path d="M20 250H880" stroke="#48dfb5" stroke-width="2" stroke-dasharray="7 8"/><g fill="#f3d45c" font-size="15" font-family="Arial"><text x="32" y="140">AVERAGE</text></g><g fill="#ff74cb" font-size="15" font-family="Arial"><text x="32" y="48">HIGH</text></g><g fill="#68e9c8" font-size="15" font-family="Arial"><text x="32" y="238">LOW</text></g></svg><span class="mlib-image-caption">HIGH · LOW · AVERAGE</span></div>
+      <div class="mlib-body"><div class="mlib-topic">PHÂN TÍCH DỮ LIỆU · 7 PHÚT ĐỌC</div><h2>Giá cao nhất, thấp nhất và trung bình</h2><p>Học cách lọc một khoảng thời gian, tìm min/max, xác định thời điểm tương ứng và tính trung bình từ các quan sát hợp lệ.</p><div class="mlib-source"><span class="mlib-source-mark">DA</span><span><b>Data Analysis Notes</b><small>Có công thức và bài tập tính toán</small></span><button class="btn-app" data-open-article="high-low-average">Đọc bài →</button></div></div>
+    </article>
+
+    <article class="mlib-card" data-mlib-category="data" data-mlib-search="nguồn dữ liệu timestamp timezone quote volume data quality">
+      <div class="mlib-image mlib-image-quality"><svg viewBox="0 0 900 300" aria-hidden="true"><rect width="900" height="300" fill="#0a1730"/><g fill="#1a4e67"><rect x="70" y="60" width="210" height="180" rx="13"/><rect x="345" y="60" width="210" height="180" rx="13"/><rect x="620" y="60" width="210" height="180" rx="13"/></g><g fill="#74eef0" font-family="Arial" font-size="22" font-weight="bold"><text x="115" y="110">SOURCE</text><text x="390" y="110">TIME</text><text x="670" y="110">UNIT</text></g><g fill="#bdd5e8" font-family="Arial" font-size="16"><text x="112" y="152">Origin</text><text x="390" y="152">Timezone</text><text x="674" y="152">Currency</text></g><path d="M280 150H345M555 150H620" stroke="#f1d45c" stroke-width="5"/><path d="M332 138L345 150 332 162M607 138L620 150 607 162" stroke="#f1d45c" stroke-width="5" fill="none"/></svg><span class="mlib-image-caption">DATA QUALITY CHECKLIST</span></div>
+      <div class="mlib-body"><div class="mlib-topic">DỮ LIỆU · 6 PHÚT ĐỌC</div><h2>Kiểm tra nguồn giá trước khi tin biểu đồ</h2><p>Đối chiếu nguồn, thời gian, múi giờ, đơn vị, loại giá và dữ liệu bị thiếu hoặc trùng lặp.</p><div class="mlib-source"><span class="mlib-source-mark">DQ</span><span><b>Data Quality Guide</b><small>Checklist kiểm chứng dữ liệu</small></span><button class="btn-app" data-open-article="data-quality">Đọc bài →</button></div></div>
+    </article>
+
+    <article class="mlib-card" data-mlib-category="python" data-mlib-search="python pandas csv thống kê dữ liệu biểu đồ">
+      <div class="mlib-image mlib-image-python"><svg viewBox="0 0 900 300" aria-hidden="true"><rect width="900" height="300" fill="#0a1427"/><g fill="#18324d"><rect x="70" y="45" width="360" height="210" rx="14"/><rect x="470" y="45" width="360" height="210" rx="14"/></g><g fill="#80dff0" font-family="monospace" font-size="21"><text x="100" y="92">import pandas as pd</text><text x="100" y="132">df = pd.read_csv(...)</text><text x="100" y="172">df['close'].mean()</text><text x="100" y="212">df['close'].max()</text></g><g stroke="#39ddc6" stroke-width="6" fill="none"><path d="M520 200L580 153 636 173 690 112 750 128 795 76"/><path d="M770 76H795V101"/></g></svg><span class="mlib-image-caption">PYTHON · DATA ANALYSIS</span></div>
+      <div class="mlib-body"><div class="mlib-topic">PYTHON · 9 PHÚT ĐỌC</div><h2>Phân tích dữ liệu OHLCV bằng Python</h2><p>Đọc CSV với pandas, kiểm tra kiểu dữ liệu và tính giá trị thấp nhất, cao nhất cùng trung bình.</p><div class="mlib-source"><span class="mlib-source-mark">Py</span><span><b>Python Practice Lab</b><small>Có lệnh mẫu và nhiệm vụ thực hành</small></span><button class="btn-app" data-open-article="python-market">Đọc bài →</button></div></div></div>
+    </article>
+  </div>
+  <div id="marketLibraryEmpty" class="callout" style="display:none;margin-top:12px">Không tìm thấy bài phù hợp. Hãy thử từ khóa khác.</div>
+  <div class="panel-app panel-pad" style="margin-top:14px"><div class="panel-head"><h3>READING PROGRESS</h3><small id="libraryProgressText">0 / 6 COMPLETE</small></div><div class="progress-track-app"><span id="libraryProgressBar"></span></div><p class="page-subtitle" style="margin-top:9px">Bài đọc được đánh dấu hoàn thành trên thiết bị hiện tại. Bạn có thể mở lại bất kỳ lúc nào.</p></div>
+</section>
+
 <section class="page" id="page-missions">
   <div class="page-head"><div><div class="page-eyebrow">PRACTICE & BUILD</div><h1 class="page-title">Missions & Tasks</h1><p class="page-subtitle">Nhiệm vụ thực hành giúp chuyển kiến thức thành kỹ năng lập trình và phân tích dữ liệu.</p></div></div>
   <div class="grid-stats">
@@ -510,18 +613,56 @@ USDT: not connected
 <div class="modal-backdrop" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
   <div class="modal-card"><div class="panel-head"><span class="page-eyebrow" id="courseModalTag">COURSE</span><button class="btn-app" id="closeCourse">✕ Close</button></div><h2 id="courseModalTitle"></h2><div id="courseModalBody"></div><div class="learning-divider"></div><div class="field-app"><label>COMMAND / CODE REFERENCE</label><div class="code-block" id="courseCode"></div></div><div class="learning-divider"></div><div class="field-app"><label>MISSION</label><p id="courseMission" class="page-subtitle"></p></div><div class="head-actions" style="margin-top:16px"><button class="btn-app primary" id="completeCourse">✓ Mark course complete</button></div></div>
 </div>
+<div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle"><div class="modal-card"><div class="panel-head"><span class="page-eyebrow" id="articleModalTag">MARKET LESSON</span><button class="btn-app" id="closeArticle">✕ Đóng</button></div><h2 id="articleModalTitle"></h2><div id="articleModalBody"></div><div class="learning-divider"></div><div class="field-app"><label>LỆNH / CODE THAM KHẢO</label><div class="code-block" id="articleModalCode"></div></div><div class="learning-divider"></div><div class="field-app"><label>NHIỆM VỤ THỰC HÀNH</label><p id="articleModalMission" class="page-subtitle"></p></div><div class="head-actions" style="margin-top:16px"><button class="btn-app primary" id="completeArticle">✓ Đánh dấu đã học</button></div></div></div>
 <div class="toast-app" id="appToast" role="status" aria-live="polite"></div>
 
 <script>
 const STORE="market_lab_v1";
-const defaultState={missions:{},courses:{},notes:[],reducedMotion:false};
+const defaultState={missions:{},courses:{},articles:{},notes:[],reducedMotion:false};
 let appState=loadState();
-function loadState(){try{const x=JSON.parse(localStorage.getItem(STORE)||"null");return x&&typeof x==="object"?{...defaultState,...x,missions:x.missions||{},courses:x.courses||{},notes:Array.isArray(x.notes)?x.notes:[]}:structuredClone(defaultState)}catch(e){return structuredClone(defaultState)}}
+function loadState(){try{const x=JSON.parse(localStorage.getItem(STORE)||"null");return x&&typeof x==="object"?{...defaultState,...x,missions:x.missions||{},courses:x.courses||{},articles:x.articles||{},notes:Array.isArray(x.notes)?x.notes:[]}:structuredClone(defaultState)}catch(e){return structuredClone(defaultState)}}
 function saveState(){try{localStorage.setItem(STORE,JSON.stringify(appState));}catch(e){toast("Không thể lưu trên trình duyệt này.");}}
 function toast(text){const el=document.getElementById("appToast");el.textContent=text;el.classList.add("show");clearTimeout(window.__mlToast);window.__mlToast=setTimeout(()=>el.classList.remove("show"),2200);}
-const pageNames={dashboard:"Overview",chart:"Chart Studio",assets:"Asset Directory",data:"Data Playground",academy:"Learning Academy",missions:"Missions & Tasks",notebook:"Research Notebook",terminal:"Command Console",learning:"Learning Center",settings:"Settings & Backup"};
-function openPage(name){if(!pageNames[name])return;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.pageLink===name));document.getElementById("breadcrumbTitle").textContent=pageNames[name];document.getElementById("workspace").scrollTop=0;document.getElementById("sidebar").classList.remove("show");if(name==="missions")renderMissions();if(name==="notebook")renderNotes();if(name==="academy")renderCourses();}
+const pageNames={dashboard:"Overview",chart:"Chart Studio",assets:"Asset Directory",data:"Data Playground",academy:"Learning Academy",library:"Market Library",missions:"Missions & Tasks",notebook:"Research Notebook",terminal:"Command Console",learning:"Learning Center",settings:"Settings & Backup"};
+function openPage(name){if(!pageNames[name])return;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.pageLink===name));document.getElementById("breadcrumbTitle").textContent=pageNames[name];document.getElementById("workspace").scrollTop=0;document.getElementById("sidebar").classList.remove("show");if(name==="missions")renderMissions();if(name==="notebook")renderNotes();if(name==="academy")renderCourses();if(name==="library")renderMarketLibrary();}
+
+const marketArticles={
+ "stock-basics":{tag:"KIẾN THỨC CƠ BẢN",title:"Cổ phiếu là gì?",body:"<p>Cổ phiếu là chứng khoán xác nhận quyền và lợi ích hợp pháp của người sở hữu đối với một phần vốn cổ phần của công ty cổ phần. Bài học này chỉ giới thiệu khái niệm và cách đọc thông tin, không hướng dẫn lựa chọn hay mua tài sản.</p><h4>Thuật ngữ cần nhớ</h4><ul><li><b>Mã chứng khoán:</b> ký hiệu dùng để nhận diện một chứng khoán.</li><li><b>Giá tham chiếu:</b> mốc so sánh do thị trường quy định theo từng phiên.</li><li><b>Khối lượng:</b> số lượng đơn vị được ghi nhận theo định nghĩa của nguồn.</li><li><b>Thời điểm:</b> dữ liệu luôn cần ngày, giờ và múi giờ đi kèm.</li></ul><p>Khi đọc một trang dữ liệu, hãy xác định nguồn, thời gian cập nhật, đơn vị tiền tệ và loại dữ liệu trước khi so sánh.</p>",code:"Symbol: ABC\nSource: official exchange feed\nTimestamp: 2026-01-01 09:00 UTC+7\nQuote unit: VND\nData type: historical close",mission:"Viết lại bằng lời của bạn 4 thuật ngữ: mã chứng khoán, giá tham chiếu, khối lượng và thời điểm cập nhật."},
+ "market-basics":{tag:"KIẾN THỨC CƠ BẢN",title:"Thị trường chứng khoán vận hành như thế nào?",body:"<p>Thị trường chứng khoán là nơi các bên tham gia trao đổi chứng khoán thông qua hạ tầng giao dịch và các tổ chức được quản lý. Bảng giá chỉ là một cách trình bày dữ liệu; muốn hiểu số liệu cần đọc chú thích và nguồn gốc.</p><ul><li><b>Sở giao dịch:</b> tổ chức hạ tầng giao dịch theo quy định.</li><li><b>Công ty chứng khoán:</b> cung cấp dịch vụ theo giấy phép.</li><li><b>Dữ liệu thị trường:</b> có thể là giá khớp, giá tham khảo, giá đóng cửa hoặc dữ liệu trễ.</li></ul><p>Không so sánh hai con số nếu chúng khác đơn vị, thời gian hoặc phương pháp ghi nhận.</p>",code:"DATA CHECK\n1. Identify the publisher\n2. Check timestamp and timezone\n3. Confirm currency and unit\n4. Identify price type\n5. Record data delay",mission:"Tạo checklist 5 dòng giúp bạn kiểm tra một bảng giá có nguồn, thời gian, đơn vị và loại dữ liệu rõ ràng."},
+ "candles":{tag:"BIỂU ĐỒ",title:"Cách đọc một cây nến",body:"<p>Một cây nến tóm tắt bốn giá trị trong một khoảng thời gian: Open, High, Low và Close.</p><ul><li><b>Open:</b> giá ở đầu khoảng.</li><li><b>High:</b> mức cao nhất được ghi nhận trong khoảng.</li><li><b>Low:</b> mức thấp nhất được ghi nhận trong khoảng.</li><li><b>Close:</b> giá ở cuối khoảng.</li></ul><p>Thân nến biểu diễn khoảng cách giữa Open và Close. Bóng nến cho biết biên độ đến High và Low. Nến chỉ mô tả dữ liệu đã ghi nhận, không dự báo chắc chắn điều gì sẽ xảy ra tiếp theo.</p>",code:"bar = {'open': 100, 'high': 108, 'low': 97, 'close': 105}\nbody = abs(bar['close'] - bar['open'])\nrange_size = bar['high'] - bar['low']\nprint(body, range_size)  # 5, 11",mission:"Mở Chart Studio, chọn 5 cây nến khác nhau và ghi bốn giá trị OHLC của mỗi cây."},
+ "high-low-average":{tag:"PHÂN TÍCH DỮ LIỆU",title:"Giá cao nhất, thấp nhất và trung bình",body:"<p>Với một bộ quan sát trong khoảng thời gian đã chọn, có thể tính mức cao nhất, thấp nhất và trung bình số học. Phải ghi rõ cách lấy mẫu: trung bình các lần ghi nhận hay trung bình theo từng nến.</p><ul><li><b>Maximum:</b> giá trị lớn nhất trong danh sách.</li><li><b>Minimum:</b> giá trị nhỏ nhất trong danh sách.</li><li><b>Average:</b> tổng các giá trị chia cho số quan sát hợp lệ.</li><li><b>Timestamp:</b> thời điểm gắn với từng quan sát cao nhất/thấp nhất.</li></ul><p>Nếu dữ liệu có khoảng trống hoặc lấy mẫu không đều, trung bình đơn giản có thể không đại diện cho toàn bộ thời gian. Hãy công khai cách tính và số điểm dữ liệu.</p>",code:"values = [101, 104, 99, 106, 100]\nhighest = max(values)\nlowest = min(values)\naverage = sum(values) / len(values)\nprint(highest, lowest, average)  # 106, 99, 102.0",mission:"Dùng 5 số tự chọn trong dữ liệu mô phỏng, tính max, min, mean; ghi rõ số lượng quan sát và khoảng thời gian giả lập."},
+ "data-quality":{tag:"DỮ LIỆU",title:"Kiểm tra nguồn giá trước khi tin biểu đồ",body:"<p>Một biểu đồ chỉ hữu ích khi dữ liệu có nguồn gốc và định nghĩa rõ ràng.</p><ul><li>Đối chiếu tên nhà cung cấp và địa chỉ nguồn.</li><li>Kiểm tra ngày giờ, múi giờ và độ trễ.</li><li>Ghi rõ tiền tệ, đơn vị và loại giá.</li><li>Phát hiện timestamp trùng hoặc bị thiếu.</li><li>Không tự tạo điểm dữ liệu để lấp khoảng trống.</li></ul>",code:"required = ['time','open','high','low','close','volume']\nmissing = [name for name in required if name not in df.columns]\nif missing:\n    raise ValueError(f'Missing columns: {missing}')",mission:"Mô tả 3 cách phát hiện dữ liệu thiếu, trùng và sai đơn vị trong một file CSV."},
+ "python-market":{tag:"PYTHON",title:"Phân tích dữ liệu OHLCV bằng Python",body:"<p>pandas giúp đọc bảng dữ liệu và tính thống kê mô tả. Trước khi tính, hãy xác nhận cột giá là dạng số và hàng dữ liệu đã được kiểm tra.</p><ul><li>Đọc CSV bằng <code>read_csv</code>.</li><li>Kiểm tra số hàng và giá trị thiếu.</li><li>Tính max, min và mean cho cột close.</li><li>Giữ lại timestamp gắn với điểm cao nhất và thấp nhất.</li></ul><p>Đây là phép thực hành trên dữ liệu bài học, không phải công cụ ra quyết định giao dịch.</p>",code:"import pandas as pd\ndf = pd.read_csv('sample.csv')\ndf['time'] = pd.to_datetime(df['time'])\nprint('max:', df['close'].max())\nprint('min:', df['close'].min())\nprint('avg:', df['close'].mean())\nprint('max time:', df.loc[df['close'].idxmax(), 'time'])",mission:"Tạo sample.csv có cột time và close, chạy lệnh trên Python rồi ghi lại max/min/average cùng timestamp."}
+};
+let activeArticle=null;
+function openMarketArticle(id){
+ const item=marketArticles[id];if(!item)return;activeArticle=id;
+ document.getElementById("articleModalTag").textContent=item.tag;
+ document.getElementById("articleModalTitle").textContent=item.title;
+ document.getElementById("articleModalBody").innerHTML=item.body;
+ document.getElementById("articleModalCode").textContent=item.code;
+ document.getElementById("articleModalMission").textContent=item.mission;
+ document.getElementById("completeArticle").textContent=appState.articles[id]?"✓ Đã hoàn thành · Bỏ đánh dấu":"✓ Đánh dấu đã học";
+ document.getElementById("articleModal").classList.add("show");
+}
+function renderMarketLibrary(){
+ const cards=[...document.querySelectorAll(".mlib-card")],query=(document.getElementById("marketLibrarySearch").value||"").trim().toLowerCase();
+ const active=document.querySelector("[data-mlib-filter].active")?.dataset.mlibFilter||"all";let shown=0;
+ cards.forEach(card=>{const okCat=active==="all"||card.dataset.mlibCategory===active;const okText=!query||(card.dataset.mlibSearch+" "+card.textContent).toLowerCase().includes(query);card.style.display=okCat&&okText?"block":"none";if(okCat&&okText)shown++;});
+ document.getElementById("marketLibraryEmpty").style.display=shown?"none":"block";
+ const done=Object.values(appState.articles).filter(Boolean).length;
+ document.getElementById("libraryProgressText").textContent=done+" / "+Object.keys(marketArticles).length+" COMPLETE";
+ document.getElementById("libraryProgressBar").style.width=(done/Object.keys(marketArticles).length*100)+"%";
+}
+document.getElementById("marketLibraryFeed").addEventListener("click",event=>{const b=event.target.closest("[data-open-article]");if(b)openMarketArticle(b.dataset.openArticle);});
+document.getElementById("marketLibrarySearch").addEventListener("input",renderMarketLibrary);
+document.getElementById("marketLibraryFilters").addEventListener("click",event=>{const b=event.target.closest("[data-mlib-filter]");if(!b)return;document.querySelectorAll("[data-mlib-filter]").forEach(x=>x.classList.toggle("active",x===b));renderMarketLibrary();});
+document.getElementById("closeArticle").addEventListener("click",()=>document.getElementById("articleModal").classList.remove("show"));
+document.getElementById("articleModal").addEventListener("click",e=>{if(e.target.id==="articleModal")e.currentTarget.classList.remove("show");});
+document.getElementById("completeArticle").addEventListener("click",()=>{if(!activeArticle)return;appState.articles[activeArticle]=!appState.articles[activeArticle];saveState();document.getElementById("completeArticle").textContent=appState.articles[activeArticle]?"✓ Đã hoàn thành · Bỏ đánh dấu":"✓ Đánh dấu đã học";renderMarketLibrary();toast("Đã cập nhật tiến độ bài đọc.");});
+
 document.querySelectorAll("[data-page-link]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openPage(el.dataset.pageLink);}));
+
 document.getElementById("mobileToggle").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("show"));
 const RANGE_COUNTS={"1D":48,"1W":72,"1M":84,"3M":100};
 function generateDemo(n){const bars=[];let previous=103.2;for(let i=0;i<n;i++){const drift=Math.sin(i*.31)*.34+Math.cos(i*.13)*.22+Math.sin(i*.79)*.13;const open=previous;const close=Math.max(90,open+drift);const high=Math.max(open,close)+.18+Math.abs(Math.sin(i*1.7))*.34;const low=Math.min(open,close)-.16-Math.abs(Math.cos(i*1.21))*.31;const volume=380+Math.abs(Math.sin(i*.39)*650)+Math.abs(Math.cos(i*.16)*350);bars.push({time:"S"+String(i+1).padStart(3,"0"),open,high,low,close,volume});previous=close;}return bars;}
